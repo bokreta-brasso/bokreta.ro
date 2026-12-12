@@ -1,0 +1,25 @@
+---
+// Adatvédelmi okból a YouTube csak kattintásra töltődik be (youtube-nocookie.com),
+// addig csak az előnézeti kép látszik.
+interface Props { id: string; cim: string }
+const { id, cim } = Astro.props;
+const elonezet = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+---
+<button type="button" class="yt" data-yt={id} aria-label={`${cim} – lejátszás`} style={`background-image:url(${elonezet})`}>
+  <span class="play" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 14 14" fill="currentColor"><path d="M4 1.5v11l9-5.5z" /></svg>
+  </span>
+</button>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-yt]');
+    if (!b || b.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label') || 'YouTube-videó';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    b.replaceChildren(f);
+  });
+</script>

@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Alap from '../layouts/Alap.astro';
+import Fotofal from '../components/Fotofal.astro';
+import YouTube from '../components/YouTube.astro';
+import { kep } from '../lib/kepek';
+import site from '../data/site.json';
+import fotok from '../data/fotok.json';
+import videok from '../data/videok.json';
+import interjuk from '../data/interjuk.json';
+import albumok from '../data/albumok.json';
+
+const keszVideok = [
+  ...videok.filter((v) => v.youtube).map((v) => ({ cim: v.cim, leiras: v.leiras, youtube: v.youtube })),
+  ...interjuk.filter((i) => i.youtube).map((i) => ({ cim: `Csokorba kötve – ${i.nev}`, leiras: i.szerep, youtube: i.youtube })),
+];
+---
+<Alap cim="Médiatár – fotók, videók, albumok" leiras="A Bokréta fotói, videói és albumai egy helyen: archív képek 1976-tól, a jubileumi év borkóstolói, gálája és nagytalálkozója." ogKep="archiv-szinpadon-bartok.jpg">
+  <section class="kont szakasz">
+    <div class="fej" style="max-width:760px">
+      <span class="felso">Médiatár</span>
+      <h1 style="font-size:clamp(40px,7vw,64px)">Fotók, videók, albumok</h1>
+      <p class="lead">Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.</p>
+    </div>
+    <Fotofal fotok={fotok} galeria="mediatar" />
+  </section>
+
+  <section id="videok" class="puder">
+    <div class="kont szakasz">
+      <div class="fej-sor">
+        <div class="fej" style="margin:0"><span class="felso">Videók</span><h2>Színpadon, próbán, úton</h2></div>
+        <a class="link-nyil" href={site.kozossegi.youtube} rel="noopener">YouTube: @BokretaBrasso →</a>
+      </div>
+      {keszVideok.length > 0 ? (
+        <div class="videok">
+          {keszVideok.map((v) => (
+            <div class="video">
+              <YouTube id={v.youtube} cim={v.cim} />
+              <span class="v-cim">{v.cim}</span>
+              {v.leiras && <span class="halvany">{v.leiras}</span>}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="lead">A jubileumi év videói és a Csokorba kötve interjúi hamarosan itt is megnézhetők. Addig a YouTube-csatornánkon és az Instagramon (<a href={site.kozossegi.instagram} rel="noopener">@brassoi.bokreta</a>) találod őket.</p>
+      )}
+    </div>
+  </section>
+
+  <section id="albumok" class="kont szakasz">
+    <div class="fej" style="max-width:640px">
+      <span class="felso">Albumok</span>
+      <h2>A tagok albumai</h2>
+      <p class="lead">Minden korszak bokrétásai összeállították a maguk albumát. A beszkennelt albumokat folyamatosan tesszük fel lapozható formában.</p>
+    </div>
+    <div class="albumok">
+      {albumok.map((a) => (
+        <a class="album" href={a.link} rel="noopener" target="_blank">
+          <span class="a-borito" style={`border-left-color:${a.gerinc}`}>
+            <Image src={kep(a.borito)} alt="" widths={[400, 800]} sizes="300px" />
+          </span>
+          <span class="a-cim">{a.cim}</span>
+          <span class="a-meta">{a.leiras} ↗</span>
+        </a>
+      ))}
+      <div class="album hamarosan"><span class="a-borito">További albumok hamarosan, évtizedenként</span></div>
+    </div>
+  </section>
+</Alap>

@@ -1,0 +1,108 @@
+[
+  {
+    "ev": "1976",
+    "rovid": "Alapítás",
+    "cim": "Megalakul a Bokréta",
+    "kep": "alapitok.jpg",
+    "illesztes": "cover",
+    "felirat": "Az alapítók – a kép alján a neveik",
+    "szoveg": "Brassói magyar egyetemisták megalapítják az együttest. A tagság az egyetemi évekhez kötődik: aki végzett, továbbadta a helyét az új diákoknak.",
+    "piszkozat": false
+  },
+  {
+    "ev": "1970-es évek",
+    "rovid": "Cîntarea României",
+    "cim": "Második hely az országos versenyen",
+    "kep": "archiv-utcai-tanc.jpg",
+    "illesztes": "cover",
+    "felirat": "Utcai tánc – archív felvétel",
+    "szoveg": "Az alapító csapat a Cîntarea României versenyen 2. helyezést ér el, egy tag pedig egyéni szólóénekben is helyezett lesz.",
+    "piszkozat": false
+  },
+  {
+    "ev": "",
+    "rovid": "Repülj madár, repülj",
+    "cim": "„Repülj madár, repülj” – bemutató",
+    "kep": "plakat-repulj-madar.jpg",
+    "illesztes": "contain",
+    "felirat": "Az előadás plakátja",
+    "szoveg": "Bemutatja: Tánczos András. Koreográfia és rendezés: Kelemen Dénes, a zenekart vezényli: Darvas Béla.",
+    "piszkozat": true,
+    "hianyzik": "Évszám és pár mondat az előadásról"
+  },
+  {
+    "ev": "1988",
+    "rovid": "Járd ki lábam…",
+    "cim": "„Járd ki lábam…” a Kultúrpalotában",
+    "kep": "plakat-1988.jpg",
+    "illesztes": "contain",
+    "felirat": "Kétnyelvű plakát, 1988. május 6.",
+    "szoveg": "A Bokréta önálló estje 1988. május 6-án, 19 órakor a brassói Kultúrpalotában.",
+    "piszkozat": false
+  },
+  {
+    "ev": "1989",
+    "rovid": "Rendszerváltás",
+    "cim": "Az 1989-es fordulat",
+    "kep": "",
+    "illesztes": "cover",
+    "felirat": "",
+    "szoveg": "",
+    "piszkozat": true,
+    "hianyzik": "Mit jelentett a rendszerváltás a Bokrétának – 2–3 mondat és egy fotó"
+  },
+  {
+    "ev": "1990-es évek",
+    "rovid": "Új lendület",
+    "cim": "Színes évek, saját zenekar",
+    "kep": "archiv-zenekar.jpg",
+    "illesztes": "cover",
+    "felirat": "Zenészek egy fellépés előtt",
+    "szoveg": "",
+    "piszkozat": true,
+    "hianyzik": "2–3 mondat a 90-es évekről: fesztiválok, turnék, zenekar"
+  },
+  {
+    "ev": "",
+    "rovid": "Évfordulók",
+    "cim": "10, 20, 25, 40 év",
+    "kep": "archiv-koccintas.jpg",
+    "illesztes": "cover",
+    "felirat": "Ünneplés fellépés után",
+    "szoveg": "",
+    "piszkozat": true,
+    "hianyzik": "A korábbi kerek évfordulók: mikor, hol, kik voltak ott"
+  },
+  {
+    "ev": "2020–21",
+    "rovid": "Covid-időszak",
+    "cim": "Amikor nem lehetett táncolni",
+    "kep": "",
+    "illesztes": "cover",
+    "felirat": "",
+    "szoveg": "",
+    "piszkozat": true,
+    "hianyzik": "Hogyan vészelte át az együttes a járványt, és hogyan indult újra"
+  },
+  {
+    "ev": "2026",
+    "rovid": "Ötven év",
+    "cim": "A jubileumi év",
+    "kep": "gala-finale.jpg",
+    "illesztes": "cover",
+    "felirat": "Jubileumi gála, Redut",
+    "szoveg": "Borkóstolók öt városban, gála a Redutban, nagytalálkozó Deságon és a Csokorba kötve bemutatója.",
+    "piszkozat": false
+  },
+  {
+    "ev": "Ma",
+    "rovid": "A tánc folytatódik",
+    "cim": "A Bokréta ma",
+    "kep": "mai-csapat-tel.jpg",
+    "illesztes": "cover",
+    "felirat": "A mai csapat",
+    "szoveg": "",
+    "piszkozat": true,
+    "hianyzik": "Rövid bemutatás a mai együttesről: próbák, fellépések, hogyan lehet csatlakozni"
+  }
+]

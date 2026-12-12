@@ -1,0 +1,19 @@
+{
+  "nev": "Bokréta",
+  "teljesNev": "Brassói Magyar Egyetemisták Néptáncegyüttese",
+  "alapitva": 1976,
+  "domain": "bokreta.ro",
+  "leiras": "A Bokréta, a Brassói Magyar Egyetemisták Néptáncegyüttese 1976 óta táncol. Ötven év története, fotók, albumok, a Csokorba kötve dokumentumfilm és a bokrétások névsora.",
+  "email": "",
+  "kozossegi": {
+    "facebook": "https://www.facebook.com/bokreta.neptancegyuttes",
+    "instagram": "https://www.instagram.com/brassoi.bokreta",
+    "youtube": "https://www.youtube.com/@BokretaBrasso"
+  },
+  "szamok": [
+    { "szam": "50", "felirat": "év" },
+    { "szam": "~500", "felirat": "bokrétás" },
+    { "szam": "5", "felirat": "város a jubileumi borkóstolón" },
+    { "szam": "12", "felirat": "életút-interjú" }
+  ]
+}

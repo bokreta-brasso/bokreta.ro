@@ -1,0 +1,46 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { kep } from '../lib/kepek';
+
+interface Foto { kep: string; felirat: string; kategoria: string; meret?: string }
+interface Props { fotok: Foto[]; galeria: string; szurokkel?: boolean }
+const { fotok, galeria, szurokkel = true } = Astro.props;
+
+const kategoriak = ['Mind', ...new Set(fotok.map((f) => f.kategoria))];
+const elemek = await Promise.all(
+  fotok.map(async (f) => ({
+    ...f,
+    nagy: (await getImage({ src: kep(f.kep), width: 1800, format: 'webp' })).src,
+  }))
+);
+---
+{szurokkel && kategoriak.length > 2 && (
+  <div class="szurok" role="group" aria-label="Szűrés" data-szurok={galeria}>
+    {kategoriak.map((k, i) => (
+      <button type="button" class="szuro" aria-pressed={i === 0 ? 'true' : 'false'} data-kat={k}>{k}</button>
+    ))}
+  </div>
+)}
+<div class="fotofal" data-fal={galeria}>
+  {elemek.map((f) => (
+    <a href={f.nagy} class={f.meret || undefined} data-galeria={galeria} data-felirat={f.felirat} data-kat={f.kategoria}>
+      <Image src={kep(f.kep)} alt={f.felirat} widths={[400, 800]} sizes="(max-width: 560px) 50vw, 400px" />
+      <span class="cap">{f.felirat}</span>
+    </a>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-szurok]').forEach((csoport) => {
+    const fal = document.querySelector<HTMLElement>(`[data-fal="${csoport.dataset.szurok}"]`);
+    csoport.addEventListener('click', (e) => {
+      const gomb = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-kat]');
+      if (!gomb || !fal) return;
+      csoport.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === gomb)));
+      const kat = gomb.dataset.kat;
+      fal.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
+        a.hidden = kat !== 'Mind' && a.dataset.kat !== kat;
+      });
+    });
+  });
+</script>

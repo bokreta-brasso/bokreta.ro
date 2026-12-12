@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import site from '../data/site.json';
+import { kep } from '../lib/kepek';
+import Lightbox from '../components/Lightbox.astro';
+
+interface Props {
+  cim?: string;
+  leiras?: string;
+  ogKep?: string;
+}
+const { cim, leiras = site.leiras, ogKep = 'gala-finale.jpg' } = Astro.props;
+const teljesCim = cim ? `${cim} · Bokréta` : `Bokréta – ${site.teljesNev} · 1976–2026`;
+const og = await getImage({ src: kep(ogKep), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+const kanonikus = new URL(Astro.url.pathname, Astro.site).href;
+const ut = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const menu = [
+  { href: '/#tortenet', felirat: 'Történetünk' },
+  { href: '/otven-ev/', felirat: 'Fél évszázad' },
+  { href: '/mediatar/', felirat: 'Médiatár' },
+  { href: '/bokretasok/', felirat: 'Bokrétások' },
+  { href: '/#film', felirat: 'Csokorba kötve' },
+];
+const aktiv = (href: string) => href !== '/' && !href.startsWith('/#') && ut === href.replace(/\/$/, '');
+const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
+---
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{teljesCim}</title>
+    <meta name="description" content={leiras} />
+    <link rel="canonical" href={kanonikus} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#D81E25" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:site_name" content="Bokréta" />
+    <meta property="og:title" content={teljesCim} />
+    <meta property="og:description" content={leiras} />
+    <meta property="og:url" content={kanonikus} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'PerformingGroup',
+      name: `Bokréta – ${site.teljesNev}`,
+      foundingDate: String(site.alapitva),
+      url: 'https://bokreta.ro/',
+      logo: new URL('/favicon.png', Astro.site).href,
+      location: { '@type': 'Place', name: 'Brassó (Brașov), Románia' },
+      sameAs: Object.values(site.kozossegi),
+    })} />
+  </head>
+  <body>
+    <a class="sr-only" href="#tartalom">Ugrás a tartalomra</a>
+    <header class="fejlec">
+      <div class="kont">
+        <a class="logo" href="/" aria-label="Bokréta – kezdőlap">
+          <Image src={kep('logo.png')} alt={`Bokréta – ${site.teljesNev}`} height={128} loading="eager" />
+        </a>
+        <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="fomenu" aria-label="Menü">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <nav id="fomenu" class="menu" aria-label="Főmenü">
+          {menu.map((m) => <a href={m.href} aria-current={aktiv(m.href) ? 'page' : undefined}>{m.felirat}</a>)}
+          <a class="kapcsolat" href="/#kapcsolat">Kapcsolat</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="tartalom">
+      <slot />
+    </main>
+
+    <footer class="lablec">
+      <div class="kont">
+        <div>
+          <span class="nev">Bokréta</span>
+          <span>{site.teljesNev} · {site.alapitva} óta · {site.domain}</span>
+        </div>
+        <nav aria-label="Közösségi oldalak">
+          <a href={site.kozossegi.facebook} rel="noopener">Facebook</a>
+          <a href={site.kozossegi.instagram} rel="noopener">Instagram</a>
+          <a href={site.kozossegi.youtube} rel="noopener">YouTube</a>
+          <a href={kapcsolat} rel="noopener">Írj nekünk</a>
+        </nav>
+      </div>
+    </footer>
+
+    <Lightbox />
+
+    <script>
+      const gomb = document.querySelector<HTMLButtonElement>('.menu-gomb');
+      const menu = document.getElementById('fomenu');
+      gomb?.addEventListener('click', () => {
+        const nyitva = menu!.classList.toggle('nyitva');
+        gomb.setAttribute('aria-expanded', String(nyitva));
+      });
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+        menu.classList.remove('nyitva');
+        gomb?.setAttribute('aria-expanded', 'false');
+      }));
+    </script>
+  </body>
+</html>

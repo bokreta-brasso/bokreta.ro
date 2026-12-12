@@ -1,0 +1,81 @@
+---
+// Egyetlen közös képnagyító az egész oldalon.
+// Bármely <a data-galeria="nev" href="nagy-kep.webp" data-felirat="..."> link megnyitja;
+// az azonos data-galeria értékű, éppen látható linkek között lehet lapozni.
+---
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Kép nagyítva" hidden>
+  <button class="lb-zar" type="button" aria-label="Bezárás">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+  </button>
+  <div class="lb-sor">
+    <button class="lb-elo" type="button" aria-label="Előző kép">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <div class="lb-kep"><img alt="" /></div>
+    <button class="lb-kov" type="button" aria-label="Következő kép">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+  <span class="lb-felirat"></span>
+  <span class="lb-szam"></span>
+</div>
+
+<script>
+  const lb = document.querySelector<HTMLElement>('.lightbox')!;
+  const img = lb.querySelector('img')!;
+  const felirat = lb.querySelector('.lb-felirat')!;
+  const szam = lb.querySelector('.lb-szam')!;
+  let lista: HTMLAnchorElement[] = [];
+  let i = 0;
+  let elozoFokusz: HTMLElement | null = null;
+
+  const mutat = () => {
+    const a = lista[i];
+    img.src = a.href;
+    img.alt = a.dataset.felirat || '';
+    felirat.textContent = a.dataset.felirat || '';
+    szam.textContent = lista.length > 1 ? `${i + 1} / ${lista.length}` : '';
+  };
+  const nyit = (a: HTMLAnchorElement) => {
+    const g = a.dataset.galeria;
+    lista = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-galeria="${g}"]`)].filter((x) => !x.closest('[hidden]') && !x.hidden);
+    i = Math.max(0, lista.indexOf(a));
+    elozoFokusz = document.activeElement as HTMLElement;
+    lb.hidden = false;
+    lb.classList.add('nyitva');
+    document.body.style.overflow = 'hidden';
+    mutat();
+    lb.querySelector<HTMLButtonElement>('.lb-zar')!.focus();
+  };
+  const zar = () => {
+    lb.classList.remove('nyitva');
+    lb.hidden = true;
+    img.removeAttribute('src');
+    document.body.style.overflow = '';
+    elozoFokusz?.focus();
+  };
+  const lep = (d: number) => { i = (i + d + lista.length) % lista.length; mutat(); };
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-galeria]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    nyit(a);
+  });
+  lb.querySelector('.lb-zar')!.addEventListener('click', zar);
+  lb.querySelector('.lb-elo')!.addEventListener('click', () => lep(-1));
+  lb.querySelector('.lb-kov')!.addEventListener('click', () => lep(1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) zar(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') zar();
+    if (e.key === 'ArrowLeft') lep(-1);
+    if (e.key === 'ArrowRight') lep(1);
+  });
+  let x0 = 0;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) lep(dx < 0 ? 1 : -1);
+  });
+</script>

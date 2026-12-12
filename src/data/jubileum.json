@@ -1,0 +1,46 @@
+{
+  "bevezeto": "Egy év, négy nagy találkozás: borkóstolók öt városban, ünnepi gála a Redutban, egy dokumentumfilm és a desági nagytalálkozó. Így ünnepeltük az ötvenet.",
+  "borkostolo": {
+    "cim": "Öt város, egy pohár, fél évszázad története",
+    "hogyan": "Az ötlet egy tagoknak szóló kérdőívből indult. Czirmai Levente, a Czirmai Family Winery tulajdonosa, maga is bokrétás, a válaszában felajánlotta, hogy a borai mellett ünnepeljünk. Ebből lett a jubileumi év első rendezvénysorozata.",
+    "zajlas": "Augusztus 19. és 30. között öt székelyföldi és brassói helyszínen koccintottunk. Minden bokrétást és mindenkit vártunk, akit érdekel a Bokréta ötvenéves története: válogatott küküllőmenti fehérborok, jó beszélgetések, régi történetek és friss hírek az októberi jubileumi eseményekről. A bevétel a jubileumi évet támogatta.",
+    "varosok": [
+      { "nev": "Sepsiszentgyörgy", "datum": "Augusztus 19. · 19:00", "helyszin": "Vállalkozói Inkubátorház", "cim": "Sajtó utca 4." },
+      { "nev": "Brassó", "datum": "Augusztus 20. · 19:30", "helyszin": "Pilvax Vendéglő & Wine Bar", "cim": "Michael Weiss utca 16." },
+      { "nev": "Kézdivásárhely", "datum": "Augusztus 21. · 19:00", "helyszin": "Kanta Szakképző Központ", "cim": "Kanta utca 10." },
+      { "nev": "Csíkszereda", "datum": "Augusztus 29. · 19:00", "helyszin": "Zengő Tér", "cim": "Petőfi Sándor utca 35." },
+      { "nev": "Székelyudvarhely", "datum": "Augusztus 30. · 18:00", "helyszin": "Park Étterem", "cim": "Mihail Kogălniceanu utca 1." }
+    ],
+    "borok": [
+      { "nev": "Királyleányka", "fajta": "Fetească Regală", "leiras": "Friss, finoman aromás, sokféle ételhez illik." },
+      { "nev": "Rajnai Riesling", "fajta": "Rhein Riesling", "leiras": "Szalmasárga, zöldes csillogással; fiatal és friss." },
+      { "nev": "Szürkebarát", "fajta": "Pinot Gris", "leiras": "Egyensúlyos, élénk aromák, a borvidék terroirjával." },
+      { "nev": "Sauvignon Blanc", "fajta": "Sauvignon Blanc", "leiras": "Citrus és trópusi gyümölcs, bodza- és akácvirág-jegyek, élénk sav." },
+      { "nev": "Neuburger", "fajta": "Neuburger", "leiras": "Osztrák eredetű, Erdélyben meggyökeresedett; friss és elegáns." }
+    ],
+    "plakatok": [
+      { "varos": "Sepsiszentgyörgy", "kep": "plakat-sepsiszentgyorgy.jpg" },
+      { "varos": "Brassó", "kep": "plakat-brasso.jpg" },
+      { "varos": "Kézdivásárhely", "kep": "plakat-kezdivasarhely.jpg" },
+      { "varos": "Csíkszereda", "kep": "plakat-csikszereda.jpg" },
+      { "varos": "Székelyudvarhely", "kep": "plakat-szekelyudvarhely.jpg" }
+    ]
+  },
+  "gala": {
+    "cim": "Ötvenéves gála a Redutban",
+    "hogyan": "A gála ötlete egy borkertben, egy pohár bor mellett fogalmazódott meg.",
+    "este": "2026. október 1-jén telt ház előtt léptünk színpadra a brassói Redut Kulturális Központban, a Heveder zenekar kíséretével.",
+    "cimkek": ["Redut Kulturális Központ", "Heveder zenekar", "Telt ház"]
+  },
+  "film": {
+    "cim": "Csokorba kötve – a film",
+    "hogyan": "A Covid utáni első találkozón, a brassói Csíki Sörözőben merült fel, hogy a jubileumra készüljön valami maradandó. Eredetileg nyomtatott kiadványnak indult, végül dokumentumfilm lett belőle.",
+    "film": "Három szálon fut: zenészek, táncosok és a Bokrétában született családok. Az alapítóktól a mai fiatalokig, amatőröktől hivatásos táncosokig mesélnek, mit jelentett nekik az együttes. A premier október 17-én, a desági nagytalálkozó hétvégéjén volt, november 14-én pedig a 36. NNT keretében Sepsiszentgyörgyön, a Sepsi Aréna konferenciatermében is levetítettük, a Háromszék Táncszínház és a Lajtha László Alapítvány közreműködésével.",
+    "idezet": "„…táncolva jártunk egyetemre, vagy egyetemre jártunk és táncoltunk…”",
+    "keszitette": "Blendem Production"
+  },
+  "desag": {
+    "cim": "A desági nagytalálkozó",
+    "szoveg": "Október 16. és 18. között Deságon, Zetevárlaján gyűltünk össze. Nagyon sokan eljöttünk a Bokréta minden nemzedékéből: alapítók, a 80-as és 90-es évek táncosai, a mai csapat, és sokan a családjukkal. Erre a hétvégére esett október 17-én a Csokorba kötve premierje is."
+  }
+}

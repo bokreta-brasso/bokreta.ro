@@ -1,0 +1,108 @@
+---
+import Alap from '../layouts/Alap.astro';
+import site from '../data/site.json';
+import tagok from '../data/tagok.json';
+import vezetok from '../data/vezetok.json';
+
+// Adatvédelem: a nyilvános névsorban csak név, évek, szerep és forrás szerepel – elérhetőség soha.
+const evtizedek = ['Mind', ...[...new Set(tagok.map((t) => t.evtized))].sort()];
+const rendezett = [...tagok].sort((a, b) => a.evtized.localeCompare(b.evtized) || a.nev.localeCompare(b.nev, 'hu'));
+const kapcsolat = site.email ? `mailto:${site.email}?subject=Névsor` : site.kozossegi.facebook;
+const monogram = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+---
+<Alap cim="A bokrétások névsora" leiras="Mindenki, aki valaha a Bokrétában táncolt vagy zenélt. Keresd meg magad, a párodat, a régi csapatodat." ogKep="alapitok.jpg">
+  <section class="kont szakasz">
+    <div class="fej" style="max-width:780px">
+      <span class="felso">Névsor · 1976 óta</span>
+      <h1 style="font-size:clamp(40px,7vw,64px)">A bokrétások névsora</h1>
+      <p class="lead">Mindenki, aki valaha a Bokrétában táncolt vagy zenélt. Keresd meg magad, a párodat, a régi csapatodat. A lista folyamatosan bővül – az első nevek az alapítók csoportképéről valók.</p>
+    </div>
+
+    <div class="kereso">
+      <label class="sr-only" for="kereses">Keresés név szerint</label>
+      <input id="kereses" type="search" placeholder="Keresés név szerint…" autocomplete="off" />
+      <span class="halvany" id="talalat">{tagok.length} név</span>
+    </div>
+    {evtizedek.length > 2 && (
+      <div class="szurok" role="group" aria-label="Évtized" id="evtized">
+        {evtizedek.map((d, i) => <button type="button" class="szuro" aria-pressed={i === 0 ? 'true' : 'false'} data-d={d}>{d === 'Mind' ? 'Mind' : `${d}-es évek`}</button>)}
+      </div>
+    )}
+    <div class="tablazat-doboz">
+      <table>
+        <thead><tr><th scope="col">Név</th><th scope="col">Időszak</th><th scope="col">Szerep</th><th scope="col">Forrás</th></tr></thead>
+        <tbody>
+          {rendezett.map((t) => (
+            <tr data-nev={t.nev.toLowerCase()} data-d={t.evtized}>
+              <td class="nev">{t.nev}</td>
+              <td>{t.csatlakozott || `${t.evtized}-es évek`}</td>
+              <td>{t.szerep || '–'}</td>
+              <td class="halvany">{t.forras}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p id="nincs" class="lead" style="padding:20px 0" hidden>Nincs találat. Próbálj más névrészletet, vagy jelezd nekünk, ha hiányzik valaki.</p>
+  </section>
+
+  {vezetok.length > 0 && (
+    <section class="sotet">
+      <div class="kont szakasz">
+        <div class="fej" style="max-width:760px">
+          <span class="felso">Akik vezették</span>
+          <h2>A Bokréta vezetői</h2>
+          <p class="lead">Elnökök, művészeti vezetők, koreográfusok és zenekarvezetők. A lista bővül.</p>
+        </div>
+        <div class="vezetok">
+          {vezetok.map((v) => (
+            <div class="vezeto">
+              <span class="mono" aria-hidden="true">{monogram(v.nev)}</span>
+              <div>
+                <small>{v.szerep}{v.idoszak && ` · ${v.idoszak}`}</small>
+                <b>{v.nev}</b>
+                {v.megjegyzes && <p>{v.megjegyzes}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="kont szakasz">
+    <div class="felhivas">
+      <h2>Hiányzol a listáról?</h2>
+      <p class="lead">Ha nem találod magad, rossz az adat, vagy nem szeretnéd, hogy a neved szerepeljen, írj nekünk, és javítjuk.</p>
+      <a class="gomb" href={kapcsolat} rel="noopener">Adat beküldése vagy javítása</a>
+    </div>
+  </section>
+</Alap>
+
+<script>
+  const input = document.getElementById('kereses') as HTMLInputElement;
+  const sorok = [...document.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+  const talalat = document.getElementById('talalat')!;
+  const nincs = document.getElementById('nincs')!;
+  let d = 'Mind';
+  const ekezet = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const szur = () => {
+    const q = ekezet(input.value.trim());
+    let n = 0;
+    sorok.forEach((s) => {
+      const ok = (d === 'Mind' || s.dataset.d === d) && (!q || ekezet(s.dataset.nev || '').includes(q));
+      s.hidden = !ok;
+      if (ok) n++;
+    });
+    talalat.textContent = `${n} név`;
+    nincs.hidden = n > 0;
+  };
+  input.addEventListener('input', szur);
+  document.getElementById('evtized')?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-d]');
+    if (!b) return;
+    d = b.dataset.d!;
+    b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    szur();
+  });
+</script>
