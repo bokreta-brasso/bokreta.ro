@@ -12,8 +12,8 @@ import albumok from '../data/albumok.json';
 
 const keszVideok = [
   ...videok.filter((v) => v.youtube).map((v) => ({ cim: v.cim, leiras: v.leiras, youtube: v.youtube })),
-  ...interjuk.filter((i) => i.youtube).map((i) => ({ cim: `Csokorba kötve – ${i.nev}`, leiras: i.szerep, youtube: i.youtube })),
 ];
+const keszInterjuk = interjuk.filter((i) => i.youtube);
 ---
 <Alap cim="Médiatár – fotók, videók, albumok" leiras="A Bokréta fotói, videói és albumai egy helyen: archív képek 1976-tól, a jubileumi év borkóstolói, gálája és nagytalálkozója." ogKep="archiv-szinpadon-bartok.jpg">
   <section class="kont szakasz">
@@ -29,7 +29,7 @@ const keszVideok = [
     <div class="kont szakasz">
       <div class="fej-sor">
         <div class="fej" style="margin:0"><span class="felso">Videók</span><h2>Színpadon, próbán, úton</h2></div>
-        <a class="link-nyil" href={site.kozossegi.youtube} rel="noopener">YouTube: @BokretaBrasso →</a>
+        <a class="link-nyil" href={site.lejatszasiListak.jubileum} rel="noopener">Lejátszási lista a YouTube-on →</a>
       </div>
       {keszVideok.length > 0 ? (
         <div class="videok">
@@ -46,6 +46,24 @@ const keszVideok = [
       )}
     </div>
   </section>
+
+  {keszInterjuk.length > 0 && (
+    <section id="interjuk" class="kont szakasz">
+      <div class="fej-sor">
+        <div class="fej" style="margin:0"><span class="felso">Csokorba kötve</span><h2>A teljes interjúk</h2></div>
+        <a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">Lejátszási lista →</a>
+      </div>
+      <div class="videok">
+        {keszInterjuk.map((v) => (
+          <div class="video">
+            <YouTube id={v.youtube} cim={v.nev} />
+            <span class="v-cim">{v.nev}</span>
+            {v.szerep && <span class="halvany">{v.szerep}</span>}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section id="albumok" class="kont szakasz">
     <div class="fej" style="max-width:640px">

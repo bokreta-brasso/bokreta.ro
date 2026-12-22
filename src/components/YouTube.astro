@@ -1,9 +1,14 @@
 ---
 // Adatvédelmi okból a YouTube csak kattintásra töltődik be (youtube-nocookie.com),
 // addig csak az előnézeti kép látszik.
-interface Props { id: string; cim: string }
-const { id, cim } = Astro.props;
-const elonezet = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+import { getImage } from 'astro:assets';
+import { kep } from '../lib/kepek';
+interface Props { id: string; cim: string; poszter?: string }
+const { id, cim, poszter } = Astro.props;
+// Saját előnézeti kép (src/assets/kepek), vagy a YouTube saját indexképe
+const elonezet = poszter
+  ? (await getImage({ src: kep(poszter), width: 1400, format: 'webp' })).src
+  : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 ---
 <button type="button" class="yt" data-yt={id} aria-label={`${cim} – lejátszás`} style={`background-image:url(${elonezet})`}>
   <span class="play" aria-hidden="true">

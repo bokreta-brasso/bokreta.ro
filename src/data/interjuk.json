@@ -1,14 +1,62 @@
 [
-  { "nev": "Ivacsony László", "szerep": "", "youtube": "" },
-  { "nev": "Zenészek I.", "szerep": "A Bokréta zenészei", "youtube": "" },
-  { "nev": "Bálint Ferenc", "szerep": "Rendező, filmes · 1976–", "youtube": "" },
-  { "nev": "Magyar Árpád", "szerep": "", "youtube": "" },
-  { "nev": "Lőrincz Anna", "szerep": "", "youtube": "" },
-  { "nev": "Vitályos Dorottya", "szerep": "", "youtube": "" },
-  { "nev": "Kelemen-Fehér Dénes és Éva", "szerep": "Alapítók · 1976–1980", "youtube": "" },
-  { "nev": "Domokos Tamás és Ilona", "szerep": "", "youtube": "" },
-  { "nev": "Balázs Nándor és Benedek Zsófia", "szerep": "", "youtube": "" },
-  { "nev": "Deák Andrea és Fejér András", "szerep": "", "youtube": "" },
-  { "nev": "Zenészek II.", "szerep": "A Bokréta zenészei", "youtube": "" },
-  { "nev": "Fazakas Levente", "szerep": "", "youtube": "" }
+  {
+    "nev": "Ivacsony László",
+    "szerep": "Vezető · 1990–1993",
+    "youtube": "n6SczqXp6eE"
+  },
+  {
+    "nev": "Fazakas Zoltán, Keresztes László, Kelemen Alpár",
+    "szerep": "A Bokréta zenészei",
+    "youtube": "sZ9V8i6GmqQ"
+  },
+  {
+    "nev": "Bálint Ferenc",
+    "szerep": "Rendező, filmes · 1976 óta",
+    "youtube": "338d9y5NgtM"
+  },
+  {
+    "nev": "Magyar Árpád",
+    "szerep": "Táncos · 2010–2013",
+    "youtube": "RBknhkAqYAw"
+  },
+  {
+    "nev": "Lőrincz Anna",
+    "szerep": "Vezető",
+    "youtube": "BVTs_TDcuHY"
+  },
+  {
+    "nev": "Vitályos Dorottya",
+    "szerep": "",
+    "youtube": ""
+  },
+  {
+    "nev": "Kelemen-Fehér Dénes és Éva",
+    "szerep": "Alapítók · 1976–1980",
+    "youtube": "edx4pyczQYE"
+  },
+  {
+    "nev": "Domokos Tamás és Ilona",
+    "szerep": "",
+    "youtube": ""
+  },
+  {
+    "nev": "Balázs Nándor és Benedek Zsófia",
+    "szerep": "",
+    "youtube": ""
+  },
+  {
+    "nev": "Deák Andrea és Fejér András",
+    "szerep": "",
+    "youtube": ""
+  },
+  {
+    "nev": "A Bokréta zenészei II.",
+    "szerep": "",
+    "youtube": ""
+  },
+  {
+    "nev": "Fazakas Levente",
+    "szerep": "Zenekarvezető",
+    "youtube": "G--nNlEKLl8"
+  }
 ]

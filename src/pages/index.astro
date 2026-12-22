@@ -15,7 +15,8 @@ import jub from '../data/jubileum.json';
 // Ami piszkozat vagy hiányos, az nem jelenik meg (a JSON-ban "piszkozat": true).
 const merfoldkovek = tortenet.filter((e) => !e.piszkozat && e.ev && e.szoveg);
 const kiemelt = fotok.filter((f) => f.kezdolap);
-const keszVideok = videok.filter((v) => v.youtube);
+const film = videok.find((v) => v.tipus === 'film' && v.youtube);
+const keszVideok = videok.filter((v) => v.youtube && v.tipus !== 'film');
 const keszInterjuk = interjuk.filter((i) => i.youtube);
 const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
 
@@ -142,7 +143,11 @@ const jubileumKartyak = [
     <div class="kont szakasz">
       <div class="film">
         <div class="borito">
-          <Image src={kep('csokorba-kotve-borito.jpg')} alt="Csokorba kötve – a Bokréta 50 éves jubileumi dokumentumfilmje" widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
+          {film ? (
+            <YouTube id={film.youtube} cim={film.cim} poszter="csokorba-kotve-borito.jpg" />
+          ) : (
+            <Image src={kep('csokorba-kotve-borito.jpg')} alt="Csokorba kötve – a Bokréta 50 éves jubileumi dokumentumfilmje" widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
+          )}
         </div>
         <div class="szoveg">
           <span class="felso">A jubileumi film</span>
@@ -151,7 +156,7 @@ const jubileumKartyak = [
           <p class="lead">Alapítók, zenészek, táncosok és a Bokrétában született családok mesélnek arról, mit jelent nekik az együttes.</p>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
             <a class="gomb" href="/otven-ev/#film">A film története</a>
-            <a class="link-nyil" href={site.kozossegi.youtube} rel="noopener">YouTube-csatorna →</a>
+            <a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">A teljes interjúk a YouTube-on →</a>
           </div>
           <span class="halvany" style="font-size:14px">Készítette: {jub.film.keszitette}</span>
         </div>
@@ -159,7 +164,10 @@ const jubileumKartyak = [
 
       {keszInterjuk.length > 0 && (
         <div style="margin-top:56px">
-          <h3 style="margin-bottom:20px">Az interjúk</h3>
+          <div class="fej-sor" style="margin-bottom:20px">
+            <h3>A teljes interjúk</h3>
+            <a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">Lejátszási lista →</a>
+          </div>
           <div class="videok">
             {keszInterjuk.map((it) => (
               <div class="video">
@@ -177,8 +185,8 @@ const jubileumKartyak = [
   {keszVideok.length > 0 && (
     <section id="videok" class="kont szakasz">
       <div class="fej">
-        <span class="felso">Videótár</span>
-        <h2>Színpadon, próbán, úton</h2>
+        <span class="felso">Videók</span>
+        <h2>A jubileumi év színpadon</h2>
       </div>
       <div class="videok">
         {keszVideok.map((v) => (

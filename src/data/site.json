@@ -11,9 +11,25 @@
     "youtube": "https://www.youtube.com/@BokretaBrasso"
   },
   "szamok": [
-    { "szam": "50", "felirat": "év" },
-    { "szam": "~500", "felirat": "bokrétás" },
-    { "szam": "5", "felirat": "város a jubileumi borkóstolón" },
-    { "szam": "12", "felirat": "életút-interjú" }
-  ]
+    {
+      "szam": "50",
+      "felirat": "év"
+    },
+    {
+      "szam": "~500",
+      "felirat": "bokrétás"
+    },
+    {
+      "szam": "5",
+      "felirat": "város a jubileumi borkóstolón"
+    },
+    {
+      "szam": "12",
+      "felirat": "életút-interjú"
+    }
+  ],
+  "lejatszasiListak": {
+    "interjuk": "https://www.youtube.com/playlist?list=PLYh1J9qGQ1YY",
+    "jubileum": "https://www.youtube.com/playlist?list=PLHzzaG0UAZA8"
+  }
 }

@@ -5,6 +5,11 @@ import Fotofal from '../components/Fotofal.astro';
 import { kep } from '../lib/kepek';
 import jub from '../data/jubileum.json';
 import fotok from '../data/fotok.json';
+import videok from '../data/videok.json';
+import site from '../data/site.json';
+import YouTube from '../components/YouTube.astro';
+const video = (t: string) => videok.find((v) => v.tipus === t && v.youtube);
+const galaV = video('gala'), filmV = video('film'), desagV = video('desag');
 
 const nagy = async (n: string) => (await getImage({ src: kep(n), width: 1800, format: 'webp' })).src;
 const plakatok = await Promise.all(jub.borkostolo.plakatok.map(async (p) => ({ ...p, nagy: await nagy(p.kep) })));
@@ -72,13 +77,19 @@ const fejezetek = [
     <div class="kont szakasz">
       <div class="fej"><span class="felso">II. fejezet · Redut, 2026. október 1.</span><h2>{jub.gala.cim}</h2></div>
       <div class="ket-has" style="margin-bottom:36px">
-        <div class="blokk"><h4 style="color:var(--rozsa)">Hogyan született?</h4><p class="lead">{jub.gala.hogyan}</p></div>
+        <div class="blokk"><h4 style="color:var(--rozsa)">Hogyan született?</h4><p class="lead">{jub.gala.hogyan}</p><p class="lead">Az est előadása a <b>Lélekindulás</b> volt, Tamási Áron novellája nyomán.</p></div>
         <div class="blokk">
           <h4 style="color:var(--rozsa)">Az este</h4>
           <p class="lead">{jub.gala.este}</p>
           <div class="cimkek">{jub.gala.cimkek.map((c) => <span>{c}</span>)}</div>
         </div>
       </div>
+      {galaV && (
+        <div style="max-width:960px;margin:0 auto 40px">
+          <YouTube id={galaV.youtube} cim={galaV.cim} />
+          <p style="margin-top:10px;color:#E8DCD6"><b>{galaV.cim}</b> · {galaV.leiras}</p>
+        </div>
+      )}
       <Fotofal fotok={galaFotok} galeria="gala" szurokkel={false} />
     </div>
   </section>
@@ -87,7 +98,12 @@ const fejezetek = [
     <div class="fej"><span class="felso">III. fejezet</span><h2>{jub.film.cim}</h2></div>
     <div class="film">
       <div class="borito">
-        <Image src={kep('csokorba-kotve-borito.jpg')} alt="Csokorba kötve – dokumentumfilm plakát" widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
+        {filmV ? (
+          <YouTube id={filmV.youtube} cim={filmV.cim} poszter="csokorba-kotve-borito.jpg" />
+        ) : (
+          <Image src={kep('csokorba-kotve-borito.jpg')} alt="Csokorba kötve – dokumentumfilm plakát" widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
+        )}
+        <p style="margin-top:12px"><a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">A film interjúi teljes hosszban →</a></p>
       </div>
       <div class="szoveg">
         <div class="blokk"><h4>Hogyan született?</h4><p class="lead">{jub.film.hogyan}</p></div>
@@ -106,6 +122,12 @@ const fejezetek = [
   <section id="desag" class="puder">
     <div class="kont szakasz">
       <div class="fej" style="max-width:820px"><span class="felso">IV. fejezet · Deság, Zetevárlaja</span><h2>{jub.desag.cim}</h2><p class="lead">{jub.desag.szoveg}</p></div>
+      {desagV && (
+        <div style="max-width:960px;margin:0 auto 40px">
+          <YouTube id={desagV.youtube} cim={desagV.cim} />
+          <p style="margin-top:10px"><b>{desagV.cim}</b> · <span class="halvany">{desagV.leiras}</span></p>
+        </div>
+      )}
       <Fotofal fotok={desagFotok} galeria="desag" szurokkel={false} />
       <div class="felhivas" style="margin-top:56px">
         <h2>Köszönjük mindenkinek, aki velünk ünnepelt!</h2>
