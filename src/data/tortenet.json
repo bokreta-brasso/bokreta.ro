@@ -3,7 +3,6 @@
   "ev": "1976",
   "rovid": "Alapítás",
   "cim": "Megalakul a Bokréta",
-  "tanev": 1976,
   "kepek": [
    {
     "kep": "alapitok.jpg",
@@ -18,7 +17,6 @@
   "ev": "1976–80",
   "rovid": "Repülj madár, repülj",
   "cim": "Az első nagy bemutató",
-  "tanev": 1977,
   "kepek": [
    {
     "kep": "plakat-repulj-madar.jpg",
@@ -33,7 +31,6 @@
   "ev": "1987",
   "rovid": "Laureátus Iașiban",
   "cim": "II. díj és Laureátus cím",
-  "tanev": 1986,
   "kepek": [
    {
     "kep": "diploma-1987.jpg",
@@ -48,7 +45,6 @@
   "ev": "1988",
   "rovid": "Járd ki lábam…",
   "cim": "„Járd ki lábam…” a Kultúrpalotában",
-  "tanev": 1987,
   "kepek": [
    {
     "kep": "plakat-1988.jpg",
@@ -63,7 +59,6 @@
   "ev": "1990–91",
   "rovid": "Új korszak",
   "cim": "Fordulat és új lendület",
-  "tanev": 1990,
   "kepek": [
    {
     "kep": "vezetovaltas-domokos-tamas.jpg",
@@ -102,7 +97,6 @@
   "ev": "2003",
   "rovid": "Ez a kicsi szeglet",
   "cim": "„Ez a kicsi szeglet”",
-  "tanev": 2002,
   "kepek": [
    {
     "kep": "archiv-2003-szeglet.jpg",
@@ -141,7 +135,6 @@
   "ev": "2020–22",
   "rovid": "Covid-időszak",
   "cim": "Amikor nem volt hol táncolni",
-  "tanev": 2021,
   "kepek": [
    {
     "kep": "covid-proba-templom.jpg",
@@ -156,7 +149,6 @@
   "ev": "2026",
   "rovid": "Ötven év",
   "cim": "A jubileumi év",
-  "tanev": 2025,
   "kepek": [
    {
     "kep": "gala-finale.jpg",
@@ -171,7 +163,6 @@
   "ev": "2026",
   "rovid": "Desági nagytalálkozó",
   "cim": "Minden nemzedék egy körben",
-  "tanev": 2026,
   "kepek": [
    {
     "kep": "desag-csoportkep.jpg",
@@ -182,11 +173,6 @@
     "kep": "desag-kortanc.jpg",
     "illesztes": "cover",
     "felirat": "Közös kör"
-   },
-   {
-    "kep": "mai-csapat-tel.jpg",
-    "illesztes": "cover",
-    "felirat": "A mai csapat"
    }
   ],
   "szoveg": "2026. október 16–18. között Deságon, Zetevárlaján gyűlt össze a Bokréta minden nemzedéke: alapítók, a 80-as és 90-es évek táncosai, a mai csapat, sokan a családjukkal. A tánc folytatódik.",
