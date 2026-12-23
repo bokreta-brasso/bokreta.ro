@@ -8,42 +8,42 @@
   },
   {
     "kep": "alapitok.jpg",
-    "felirat": "Az alapító nemzedék, 1976",
+    "felirat": "Az alapítók, 1976",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": "magas"
   },
   {
     "kep": "archiv-uton-hoban.jpg",
-    "felirat": "Télen, a busz mellett",
+    "felirat": "Úton, télen",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
   },
   {
     "kep": "archiv-koccintas.jpg",
-    "felirat": "Egészségünkre! Koccintás népviseletben",
+    "felirat": "Egészségünkre!",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
   },
   {
     "kep": "archiv-zenekar.jpg",
-    "felirat": "A zenekar egy szabadtéri fellépésen",
+    "felirat": "A zenekar a szabad ég alatt",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
   },
   {
     "kep": "plakat-1988.jpg",
-    "felirat": "Plakát, 1988",
+    "felirat": "Kétnyelvű plakát, 1988",
     "kategoria": "Archív",
     "kezdolap": false,
     "meret": "magas"
   },
   {
     "kep": "archiv-utcai-tanc.jpg",
-    "felirat": "Táncolunk az utcán",
+    "felirat": "Tánc az utcán",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": "szeles"
@@ -64,7 +64,7 @@
   },
   {
     "kep": "archiv-1992-paros.jpg",
-    "felirat": "Páros tánc egy hajókiránduláson, 1992",
+    "felirat": "Páros tánc a hajón, 1992",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
@@ -78,7 +78,7 @@
   },
   {
     "kep": "plakat-repulj-madar.jpg",
-    "felirat": "„Repülj madár, repülj”",
+    "felirat": "„Repülj madár, repülj” – plakát",
     "kategoria": "Archív",
     "kezdolap": false,
     "meret": "magas"
@@ -204,7 +204,7 @@
   },
   {
     "kep": "bokreta-stand.jpg",
-    "felirat": "Bokréta-stand",
+    "felirat": "A Bokréta standja",
     "kategoria": "Ma",
     "kezdolap": false,
     "meret": "szeles"
