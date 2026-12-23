@@ -211,7 +211,49 @@
     "gondolat": [
       "Egy ötvenéves történetet nem lehet egyetlen filmbe sűríteni, de csokorba kötni meg lehet próbálni.",
       "Az interjúkban mindenki a saját Bokrétáját mesélte el, és mégis ugyanarról beszéltek: a közösségről, amely egyetemistaként befogadta őket, és amely azóta is elkíséri őket. A film nem lezárás. Inkább emlékeztető arra, hogy mindannyian ennek a történetnek a részei vagyunk."
-    ]
+    ],
+    "alcim": "A Bokréta 50 éves dokumentumfilmje",
+    "leiras": [
+      "1976-ban néhány brassói magyar egyetemista néptáncegyüttest alapított. Ötven év alatt több mint négyszáz fiatal táncolt, zenélt és nőtt fel a Bokrétában. Volt, aki csak néhány évig maradt, volt, akit egy életre elkísért, és olyan is, aki itt találta meg a párját.",
+      "A Csokorba kötve az ő történetüket meséli el. Tizenkét beszélgetésben szólalnak meg az alapítók, a különböző korszakok vezetői, táncosai és zenészei, egészen a mai fiatalokig. Amatőrök és hivatásos táncosok mesélik el, mit jelentett nekik az együttes egyetemistaként, és mit jelent ma."
+    ],
+    "szalak": [
+      {
+        "cim": "Zenészek",
+        "szoveg": "A muzsikusok, akik nélkül nincs tánc: a Bokréta zenekarainak tagjai különböző évtizedekből."
+      },
+      {
+        "cim": "Táncosok",
+        "szoveg": "Az alapítóktól a mai csapatig: hogyan lett a próbaterem második otthon, és mit adott a színpad."
+      },
+      {
+        "cim": "Családok",
+        "szoveg": "Akik a Bokrétában találtak egymásra, és ma már családként tartoznak a közösséghez."
+      }
+    ],
+    "utvonal": [
+      {
+        "mikor": "A Covid után",
+        "mi": "Az első találkozón, a brassói Csíki Sörözőben felmerül, hogy a jubileumra készüljön valami maradandó."
+      },
+      {
+        "mikor": "Az ötlet",
+        "mi": "Nyomtatott kiadványnak indul, végül dokumentumfilm lesz belőle."
+      },
+      {
+        "mikor": "A forgatás",
+        "mi": "Tizenkét interjú készül alapítókkal, vezetőkkel, táncosokkal és zenészekkel."
+      },
+      {
+        "mikor": "2026. október 17.",
+        "mi": "Premier Deságon, a nagytalálkozó hétvégéjén, telt ház előtt."
+      },
+      {
+        "mikor": "2026. november 14.",
+        "mi": "Vetítés Sepsiszentgyörgyön, a 36. NNT keretében, a Sepsi Aréna konferenciatermében."
+      }
+    ],
+    "keszitoLink": "https://www.facebook.com/blendemproduction/"
   },
   "desag": {
     "cim": "A desági nagytalálkozó",
