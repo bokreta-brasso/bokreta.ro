@@ -63,8 +63,11 @@ const jubileumKartyak = [
     <div class="fej">
       <span class="felso">Történetünk</span>
       <h2>Ötven év, mérföldkőről mérföldkőre</h2>
-      <p class="halvany">Kattints egy évszámra az idővonalon.</p>
     </div>
+    <div class="roviden">
+      {site.tortenetRoviden.map((b) => <p>{b}</p>)}
+    </div>
+    <p class="halvany roviden-tipp">Kattints egy évszámra az idővonalon.</p>
     <div class="idovonal-fulek" role="tablist" aria-label="Idővonal">
       {merfoldkovek.map((e, i) => (
         <button type="button" role="tab" id={`tab-${i}`} aria-controls={`mk-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
@@ -189,46 +192,16 @@ const jubileumKartyak = [
             <a class="gomb gomb-vonal" href="/csokorba-kotve/">A filmről bővebben</a>
           </div>
           <span class="halvany" style="font-size:14px">Készítette: {jub.film.keszitette}</span>
+          <div class="film-linkek">
+            <a class="link-nyil" href="/csokorba-kotve/#interjuk">A {interjuk.length} teljes interjú →</a>
+            <a class="link-nyil" href="/mediatar/#videok">Az ötvenedik év videói →</a>
+          </div>
         </div>
       </div>
 
-      {interjuk.length > 0 && (
-        <div style="margin-top:56px">
-          <div class="fej-sor" style="margin-bottom:20px">
-            <h3>A teljes interjúk</h3>
-            <a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">Lejátszási lista →</a>
-          </div>
-          <div class="videok">
-            {interjuk.map((it) => (
-              <div class={`video ${it.youtube ? '' : 'hamarosan'}`}>
-                {it.youtube ? <YouTube id={it.youtube} cim={it.nev} /> : <span class="hamarosan-kep" aria-hidden="true"><span>Hamarosan</span></span>}
-                <span class="v-cim">{it.nev}</span>
-                {it.szerep && <span class="halvany">{it.szerep}</span>}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   </section>
 
-  {keszVideok.length > 0 && (
-    <section id="videok" class="kont szakasz">
-      <div class="fej">
-        <span class="felso">Videók</span>
-        <h2>A jubileumi év színpadon</h2>
-      </div>
-      <div class="videok">
-        {keszVideok.map((v) => (
-          <div class="video">
-            <YouTube id={v.youtube} cim={v.cim} />
-            <span class="v-cim">{v.cim}</span>
-            <span class="halvany">{v.leiras}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
 
   <section class="kont szakasz">
     <div class="fej-sor">

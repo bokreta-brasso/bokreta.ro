@@ -19,12 +19,16 @@ const elonezet = poszter
 <script>
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-yt]');
-    if (!b || b.querySelector('iframe')) return;
+    if (!b) return;
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
     f.title = b.getAttribute('aria-label') || 'YouTube-videó';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
-    b.replaceChildren(f);
+    // Az iframe nem lehet gombon belül, és semmi nem takarhatja: különben nem lehet megállítani, tekerni, és a YouTube-logó sem működik.
+    const d = document.createElement('div');
+    d.className = 'yt fut';
+    d.appendChild(f);
+    b.replaceWith(d);
   });
 </script>

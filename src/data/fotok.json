@@ -1,35 +1,35 @@
 [
   {
     "kep": "archiv-szinpadon-bartok.jpg",
-    "felirat": "Színpadon, Bartók-portré alatt",
+    "felirat": "Színpadon, Bartók Béla portréja alatt",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": "nagy"
   },
   {
     "kep": "alapitok.jpg",
-    "felirat": "Az alapítók",
+    "felirat": "Az alapító nemzedék, 1976",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": "magas"
   },
   {
     "kep": "archiv-uton-hoban.jpg",
-    "felirat": "Úton, hóban",
+    "felirat": "Télen, a busz mellett",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
   },
   {
     "kep": "archiv-koccintas.jpg",
-    "felirat": "Egészségünkre!",
+    "felirat": "Egészségünkre! Koccintás népviseletben",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
   },
   {
     "kep": "archiv-zenekar.jpg",
-    "felirat": "A zenekar",
+    "felirat": "A zenekar egy szabadtéri fellépésen",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
@@ -43,7 +43,7 @@
   },
   {
     "kep": "archiv-utcai-tanc.jpg",
-    "felirat": "Utcai tánc",
+    "felirat": "Táncolunk az utcán",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": "szeles"
@@ -57,14 +57,14 @@
   },
   {
     "kep": "archiv-1991-unnepi.jpg",
-    "felirat": "Halászbástya, 1991",
+    "felirat": "A budapesti Halászbástyánál, 1991",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": "szeles"
   },
   {
     "kep": "archiv-1992-paros.jpg",
-    "felirat": "Hajókirándulás, 1992",
+    "felirat": "Páros tánc egy hajókiránduláson, 1992",
     "kategoria": "Archív",
     "kezdolap": true,
     "meret": ""
@@ -134,7 +134,7 @@
   },
   {
     "kep": "gala-legenyes.jpg",
-    "felirat": "Legényes a jubileumi gálán",
+    "felirat": "Legényes a jubileumi gálán, Redut",
     "kategoria": "Gála",
     "kezdolap": true,
     "meret": "nagy"
@@ -148,7 +148,7 @@
   },
   {
     "kep": "gala-forgos.jpg",
-    "felirat": "Forgós a reflektorfényben",
+    "felirat": "Széki négyes a reflektorfényben",
     "kategoria": "Gála",
     "kezdolap": true,
     "meret": ""
@@ -169,14 +169,14 @@
   },
   {
     "kep": "desag-kortanc.jpg",
-    "felirat": "Körtánc Deságon",
+    "felirat": "Körtánc a desági nagytalálkozón",
     "kategoria": "Deság",
     "kezdolap": true,
     "meret": "magas"
   },
   {
     "kep": "desag-legenyes.jpg",
-    "felirat": "Legényes a nagytalálkozón",
+    "felirat": "Balázstelki legények, Deság",
     "kategoria": "Deság",
     "kezdolap": true,
     "meret": ""
@@ -190,7 +190,7 @@
   },
   {
     "kep": "desag-jubileumi-tabla.jpg",
-    "felirat": "Az Arany Jubileum tábla előtt",
+    "felirat": "Az Arany Jubileum tábla előtt, Deság",
     "kategoria": "Deság",
     "kezdolap": true,
     "meret": ""

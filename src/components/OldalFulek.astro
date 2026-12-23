@@ -1,0 +1,54 @@
+---
+// Az oldal részeit fülekre bontja: egyszerre csak a kiválasztott rész látszik.
+// A részek: <section data-panel="azonosító">. A fülek a #azonosító címmel megoszthatók.
+interface Props { fulek: { id: string; cim: string; db?: number | string }[]; cimke?: string }
+const { fulek, cimke = 'Az oldal részei' } = Astro.props;
+---
+<nav class="oldal-fulek" aria-label={cimke} data-oldal-fulek>
+  <div class="kont of-belso">
+    {fulek.map((f, i) => (
+      <a href={`#${f.id}`} data-ful={f.id} aria-current={i === 0 ? 'true' : undefined}>{f.cim}{f.db !== undefined && <span class="of-db">{f.db}</span>}</a>
+    ))}
+  </div>
+</nav>
+
+<script>
+  const sav = document.querySelector<HTMLElement>('[data-oldal-fulek]');
+  if (sav) {
+    const fulek = [...sav.querySelectorAll<HTMLAnchorElement>('[data-ful]')];
+    const panelek = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+    const ids = fulek.map((f) => f.dataset.ful!);
+    const mutat = (id: string, gorget: boolean) => {
+      panelek.forEach((p) => (p.hidden = p.dataset.panel !== id));
+      fulek.forEach((f) => (f.dataset.ful === id ? f.setAttribute('aria-current', 'true') : f.removeAttribute('aria-current')));
+      const akt = fulek.find((f) => f.dataset.ful === id);
+      if (akt) sav.querySelector('.of-belso')!.scrollTo({ left: akt.offsetLeft - 24, behavior: 'smooth' });
+      if (gorget) {
+        const y = sav.getBoundingClientRect().top + scrollY - (document.querySelector('.fejlec')?.getBoundingClientRect().height ?? 0);
+        if (scrollY > y) scrollTo({ top: y, behavior: 'smooth' });
+      }
+    };
+    // Melyik panelhez tartozik egy hash (lehet maga a panel, vagy egy elem benne)
+    const panelje = (hash: string) => {
+      if (!hash) return null;
+      if (ids.includes(hash)) return hash;
+      const el = document.getElementById(hash);
+      return el?.closest<HTMLElement>('[data-panel]')?.dataset.panel ?? null;
+    };
+    const kezd = panelje(decodeURIComponent(location.hash.slice(1)));
+    mutat(kezd ?? ids[0], false);
+    if (kezd && !ids.includes(location.hash.slice(1))) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    fulek.forEach((f) => f.addEventListener('click', (e) => {
+      e.preventDefault();
+      mutat(f.dataset.ful!, true);
+      history.replaceState(null, '', `#${f.dataset.ful}`);
+    }));
+    // Az oldalon belüli linkek (pl. a fejléc fejezetkockái) is váltsanak fület
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+      if (a.closest('[data-oldal-fulek]')) return;
+      const id = a.getAttribute('href')!.slice(1);
+      if (!ids.includes(id)) return;
+      a.addEventListener('click', (e) => { e.preventDefault(); mutat(id, false); history.replaceState(null, '', `#${id}`); sav.scrollIntoView({ behavior: 'smooth' }); });
+    });
+  }
+</script>

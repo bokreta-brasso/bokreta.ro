@@ -5,6 +5,7 @@ import Fotofal from '../components/Fotofal.astro';
 import YouTube from '../components/YouTube.astro';
 import { kep, mappaKepei } from '../lib/kepek';
 import MediaGaleria from '../components/MediaGaleria.astro';
+import OldalFulek from '../components/OldalFulek.astro';
 import media from '../data/mediatar.json';
 import site from '../data/site.json';
 import fotok from '../data/fotok.json';
@@ -30,8 +31,18 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
     <div class="fej" style="max-width:760px">
       <span class="felso">Médiatár</span>
       <h1 style="font-size:clamp(40px,7vw,64px)">Fotók, videók, albumok</h1>
-      <p class="lead">{osszesFoto} válogatott fotó ötven évből. Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.</p>
+      <p class="lead">Fotók, videók, interjúk és albumok ötven évből. Válassz fent egy részt.</p>
     </div>
+  </section>
+  <OldalFulek fulek={[
+    { id: 'fotok', cim: 'Fotók', db: osszesFoto },
+    { id: 'videok', cim: 'Videók' },
+    { id: 'interjuk', cim: 'Interjúk', db: interjuk.length },
+    ...(archiv.length ? [{ id: 'archiv-videok', cim: 'Régi előadások', db: archiv.length }] : []),
+    { id: 'albumok', cim: 'Albumok', db: albumok.length },
+  ]} />
+  <section class="kont szakasz" id="fotok" data-panel="fotok">
+    <p class="halvany" style="margin:0 0 14px">Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.</p>
     <div class="media-fulek" role="tablist" aria-label="Események">
       {galeriak.map((g, i) => (
         <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`galeria-${g.id}`} data-fül={g.id}>
@@ -61,7 +72,7 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
     </script>
   </section>
 
-  <section id="videok" class="puder">
+  <section id="videok" class="puder" data-panel="videok">
     <div class="kont szakasz">
       <div class="fej-sor">
         <div class="fej" style="margin:0"><span class="felso">Videók</span><h2>Az ötvenedik év videói</h2></div>
@@ -90,7 +101,7 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
     </div>
   </section>
 
-  <section id="interjuk" class="kont szakasz">
+  <section id="interjuk" class="kont szakasz" data-panel="interjuk">
     <div class="fej-sor">
       <div class="fej" style="margin:0;max-width:680px"><span class="felso">Csokorba kötve</span><h2>A teljes interjúk</h2><p class="lead">A film tizenkét beszélgetése teljes hosszban, a Bokréta indulásától napjainkig, időrendben.</p></div>
       <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">Lejátszási lista →</a>
@@ -107,7 +118,7 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
   </section>
 
   {archiv.length > 0 && (
-    <section id="archiv-videok" class="puder">
+    <section id="archiv-videok" class="puder" data-panel="archiv-videok">
       <div class="kont szakasz">
         <div class="fej-sor">
           <div class="fej" style="margin:0;max-width:680px"><span class="felso">Archív felvételek</span><h2>Régi előadások</h2><p class="lead">Válogatás a Bokréta régi színpadi felvételeiből, a kilencvenes évektől.</p></div>
@@ -125,7 +136,7 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
     </section>
   )}
 
-  <section id="albumok" class="kont szakasz">
+  <section id="albumok" class="kont szakasz" data-panel="albumok">
     <div class="fej" style="max-width:680px">
       <span class="felso">Albumok</span>
       <h2>A Bokréta albumai</h2>

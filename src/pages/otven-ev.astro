@@ -7,6 +7,7 @@ import jub from '../data/jubileum.json';
 import videok from '../data/videok.json';
 import site from '../data/site.json';
 import YouTube from '../components/YouTube.astro';
+import OldalFulek from '../components/OldalFulek.astro';
 const video = (t: string) => videok.find((v) => v.tipus === t && v.youtube);
 const galaV = video('gala'), filmV = video('film'), desagV = video('desag');
 
@@ -41,7 +42,9 @@ const fejezetek = [
     </div>
   </section>
 
-  <section id="borkostolok" class="kont szakasz">
+  <OldalFulek cimke="Fejezetek" fulek={fejezetek.map((f) => ({ id: f.id, cim: f.cim }))} />
+
+  <section id="borkostolok" class="kont szakasz" data-panel="borkostolok">
     <div class="fej"><span class="felso">I. fejezet</span><h2>{jub.borkostolo.cim}</h2><div class="fejezet-szamok">{jub.borkostolo.szamok.map((x) => <span>{x}</span>)}</div></div>
     <div class="ket-has">
       <div class="blokk"><h4>Hogyan született?</h4><p class="lead">{jub.borkostolo.hogyan}</p></div>
@@ -83,7 +86,7 @@ const fejezetek = [
     </div>
   </section>
 
-  <section id="gala" class="sotet">
+  <section id="gala" class="sotet" data-panel="gala">
     <div class="kont szakasz">
       <div class="fej"><span class="felso">II. fejezet · Redut, 2026. október 1.</span><h2>{jub.gala.cim}</h2><div class="fejezet-szamok">{jub.gala.szamok.map((x) => <span>{x}</span>)}</div></div>
       <div class="ket-has" style="margin-bottom:36px">
@@ -110,7 +113,7 @@ const fejezetek = [
     </div>
   </section>
 
-  <section id="desag" class="puder">
+  <section id="desag" class="puder" data-panel="desag">
     <div class="kont szakasz">
       <div class="fej" style="max-width:820px"><span class="felso">III. fejezet · Deság, Zetevárlaja</span><h2>{jub.desag.cim}</h2><p class="lead">{jub.desag.szoveg}</p><div class="fejezet-szamok">{jub.desag.szamok.map((x) => <span>{x}</span>)}</div></div>
       {desagV && (
@@ -128,7 +131,7 @@ const fejezetek = [
       <div class="ek-sor"><span class="ek-cim">{jub.emlekkonyv.cim} <small>· {jub.emlekkonyv.bevezeto}</small></span><div class="ek-lapok">{ek('desag').map((q) => <figure class="ek-lap"><p>{q.szoveg}</p><figcaption>{q.nev}</figcaption></figure>)}</div></div>
     </div>
   </section>
-  <section id="film" class="kont szakasz">
+  <section id="film" class="kont szakasz" data-panel="film">
     <div class="fej"><span class="felso">IV. fejezet</span><h2>{jub.film.cim}</h2></div>
     <div class="film">
       <div class="borito">
