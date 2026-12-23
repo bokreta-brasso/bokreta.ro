@@ -281,3 +281,13 @@ td.nev { font-weight: 700; }
   .hero-kepek .f1 figcaption { display: none; }
   .hero-gombok .gomb { flex: 1 1 100%; }
 }
+
+/* Névsor-csík a kezdőlapon */
+.nevsor-csik { background: var(--puder); margin-bottom: clamp(40px, 7vw, 72px); }
+.nevsor-csik .kont { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding-top: clamp(40px, 6vw, 64px); padding-bottom: clamp(40px, 6vw, 64px); }
+.nevsor-csik h2 { font-family: var(--serif); font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 8px 0 12px; }
+.mini-kereso { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mini-kereso input { flex: 1 1 220px; min-height: 52px; border: 2px solid var(--barna); border-radius: 2px; padding: 0 16px; font-size: 18px; font-family: var(--sans); background: #fff; }
+.mini-kereso input:focus { outline: 0; border-color: var(--piros); }
+.mini-kereso .link-nyil { flex-basis: 100%; }
+@media (max-width: 860px) { .nevsor-csik .kont { grid-template-columns: 1fr; gap: 20px; } }
