@@ -4,7 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import site from '../data/site.json';
 import { kep } from '../lib/kepek';
 import Lightbox from '../components/Lightbox.astro';
-import { nyelvUrl, forditas, link, alapUt, NYELVEK, FORDITOTT, adat } from '../i18n/i18n';
+import { nyelvUrl, forditas, link, alapUt, NYELVEK, FORDITOTT, KERETES, adat } from '../i18n/i18n';
 
 interface Props {
   cim?: string;
@@ -18,17 +18,18 @@ const { cim, leiras = s.leiras, ogKep = 'gala-finale.jpg' } = Astro.props;
 const teljesCim = cim ? `${cim} · Bokréta` : `Bokréta – ${s.teljesNev} · 1976–2026`;
 const hu = alapUt(Astro.url);
 const vanForditas = FORDITOTT.includes(hu);
-const valtozat = (kod: string) => (kod === 'hu' ? hu : vanForditas ? `/${kod}${hu}` : `/${kod}/`);
+const keretes = KERETES.includes(hu);
+const valtozat = (kod: string) => (kod === 'hu' ? hu : vanForditas || keretes ? `/${kod}${hu}` : `/${kod}/`);
 const og = await getImage({ src: kep(ogKep), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site).href;
-const kanonikus = new URL(Astro.url.pathname, Astro.site).href;
+const kanonikus = new URL(keretes ? hu : Astro.url.pathname, Astro.site).href;
 const ut = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const menu = [
   { href: link(ny, '/#tortenet'), felirat: t('Történetünk') },
   { href: link(ny, '/otven-ev/'), felirat: t('Fél évszázad') },
-  { href: '/mediatar/', felirat: t('Médiatár') },
-  { href: '/bokretasok/', felirat: t('Bokrétások') },
+  { href: link(ny, '/mediatar/'), felirat: t('Médiatár') },
+  { href: link(ny, '/bokretasok/'), felirat: t('Bokrétások') },
   { href: link(ny, '/csokorba-kotve/'), felirat: t('Csokorba kötve') },
 ];
 const aktiv = (href: string) => !href.includes('#') && ut === href.replace(/\/$/, '') && href !== `/${ny}/`;
