@@ -54,7 +54,7 @@ const jubileumKartyak = [
 
   <section class="szamok" aria-label="Számokban">
     <div class="kont">
-      {site.szamok.map((s) => <div><b>{s.felirat === 'bokrétás' ? `${tagok.length}+` : s.szam}</b><span>{s.felirat}</span></div>)}
+      {site.szamok.map((s) => <div><b>{s.felirat === 'bokrétás' ? `${tagok.length}+` : s.felirat === 'vezető' ? new Set(vezetok.filter((v) => v.kategoria === 'egyuttes').flatMap((v) => v.nevek)).size : s.szam}</b><span>{s.felirat}</span></div>)}
     </div>
   </section>
 
@@ -67,8 +67,7 @@ const jubileumKartyak = [
     <div class="idovonal-fulek" role="tablist" aria-label="Idővonal">
       {merfoldkovek.map((e, i) => (
         <button type="button" role="tab" id={`tab-${i}`} aria-controls={`mk-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-          <span class="pont"></span>
-          <span class="ev">{e.ev}</span>
+          <span class="ev"><svg class="virag" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.5" cy="12" r="4"/><circle cx="12" cy="18.5" r="4"/><circle cx="5.5" cy="12" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--piros)"/></svg>{e.ev}</span>
           <span class="rovid">{e.rovid}</span>
         </button>
       ))}
