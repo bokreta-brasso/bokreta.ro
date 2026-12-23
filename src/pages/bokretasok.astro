@@ -4,6 +4,10 @@ import site from '../data/site.json';
 import tagok from '../data/tagok.json';
 import vezetok from '../data/vezetok.json';
 import interjuk from '../data/interjuk.json';
+import { nyelvUrl, forditas } from '../i18n/i18n';
+const ny = nyelvUrl(Astro.url);
+const t = forditas(ny);
+const tt_ = t;
 
 // Adatvédelem: a nyilvános névsorban csak név, csatlakozás éve és szerep szerepel – elérhetőség soha.
 // A névsor a scripts/import_tagok.py szkripttel frissíthető a Bokréta-táblázatból.
@@ -11,7 +15,7 @@ import interjuk from '../data/interjuk.json';
 type Tag = { nev: string; ev: number | null; evek: number[]; szerep: string; ma?: string };
 const lista = tagok as Tag[];
 
-const kapcsolat = site.email ? `mailto:${site.email}?subject=Névsor` : site.kozossegi.facebook;
+const kapcsolat = site.email ? `mailto:${site.email}?subject=${encodeURIComponent(t('Névsor'))}` : site.kozossegi.facebook;
 
 // Vezetői szerepek tagonként
 const vezetoje = new Map<string, { kat: string; idoszak: string }[]>();
@@ -46,17 +50,17 @@ const zenekarSzam = new Set(zenekarV.flatMap((v) => v.nevek)).size;
 
 const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 ---
-<Alap cim="A bokrétások névsora" leiras={`${lista.length} név, ${elso}-tól ${utolso}-ig. Keresd meg magad, a párodat, a régi évfolyamodat – és nézd meg, kik vezették a Bokrétát ötven év alatt.`} ogKep="alapitok.jpg">
+<Alap cim={t('A bokrétások névsora')} leiras={t('{n} név, {a}-tól {b}-ig. Keresd meg magad, a párodat, a régi évfolyamodat – és nézd meg, kik vezették a Bokrétát ötven év alatt.', { n: lista.length, a: elso, b: utolso })} ogKep="alapitok.jpg">
   <section class="nevsor-hero">
     <div class="kont">
-      <span class="felso">Névsor · {elso} óta</span>
-      <h1>Akik a Bokrétában<br /><em>táncoltak és zenéltek</em></h1>
-      <p class="lead">Ötven év alatt több száz egyetemista fordult meg a Bokrétában. Keresd meg magad, a táncpárodat, a régi évfolyamodat.</p>
+      <span class="felso">{t('Névsor · {ev} óta', { ev: elso })}</span>
+      <h1>{t('Akik a Bokrétában')}<br /><em>{t('táncoltak és zenéltek')}</em></h1>
+      <p class="lead">{t('Ötven év alatt több száz egyetemista fordult meg a Bokrétában. Keresd meg magad, a táncpárodat, a régi évfolyamodat.')}</p>
       <div class="nagy-szamok">
-        <div><b data-szamlal={lista.length}>{lista.length}</b><span>bokrétás a listán</span></div>
-        <div><b data-szamlal={evek.length}>{evek.length}</b><span>évfolyam</span></div>
-        <div><b data-szamlal={vezetoSzam}>{vezetoSzam}</b><span>együttesvezető</span></div>
-        <div><b data-szamlal={zenekarSzam}>{zenekarSzam}</b><span>zenekarvezető</span></div>
+        <div><b data-szamlal={lista.length}>{lista.length}</b><span>{t('bokrétás a listán')}</span></div>
+        <div><b data-szamlal={evek.length}>{evek.length}</b><span>{t('évfolyam')}</span></div>
+        <div><b data-szamlal={vezetoSzam}>{vezetoSzam}</b><span>{t('együttesvezető')}</span></div>
+        <div><b data-szamlal={zenekarSzam}>{zenekarSzam}</b><span>{t('zenekarvezető')}</span></div>
       </div>
     </div>
   </section>
@@ -64,21 +68,21 @@ const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   <section class="kont kereso-blokk" id="kereso">
     <div class="kereso nagy">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      <label class="sr-only" for="kereses">Keresés név szerint</label>
-      <input id="kereses" type="search" placeholder="Név vagy évszám…" autocomplete="off" />
-      <span class="halvany" id="talalat" aria-live="polite">{lista.length} név</span>
+      <label class="sr-only" for="kereses">{t('Keresés név szerint')}</label>
+      <input id="kereses" type="search" placeholder={t('Név vagy évszám…')} data-nev-db={t('{n} név')} data-latszik={t('{l} / {n} név látszik')} autocomplete="off" />
+      <span class="halvany" id="talalat" aria-live="polite">{t('{n} név', { n: lista.length })}</span>
     </div>
-    <div class="szurok evtized-sor" role="group" aria-label="Évtized" id="evtized">
-      <button type="button" class="szuro" aria-pressed="true" data-d="">Mind</button>
-      {evtizedek.map((d) => <button type="button" class="szuro" aria-pressed="false" data-d={d}>{`${String(d).slice(2)}-es évek`}</button>)}
-      <button type="button" class="szuro" aria-pressed="false" data-v="1">★ Vezetők</button>
+    <div class="szurok evtized-sor" role="group" aria-label={t('Évtized')} id="evtized">
+      <button type="button" class="szuro" aria-pressed="true" data-d="">{t('Mind')}</button>
+      {evtizedek.map((d) => <button type="button" class="szuro" aria-pressed="false" data-d={d}>{t('{d}-es évek', { d: String(d).slice(2) })}</button>)}
+      <button type="button" class="szuro" aria-pressed="false" data-v="1">★ {t('Vezetők')}</button>
     </div>
-    <p class="halvany jelmagyarazat">Az évszám azt jelzi, mikor csatlakozott valaki a Bokrétához. ★ = később az együttes vagy a zenekar vezetője lett.</p>
+    <p class="halvany jelmagyarazat">{t('Az évszám azt jelzi, mikor csatlakozott valaki a Bokrétához. ★ = később az együttes vagy a zenekar vezetője lett.')}</p>
 
     <div id="evfolyamok">
       {szamozott.map(({ ev, tagok: tt }) => (
         <section class="evfolyam" data-ev={ev} id={`ev-${ev}`}>
-          <h2><span>{ev}</span><small><b data-db>{tt.length}</b> fő</small></h2>
+          <h2><span>{ev}</span><small><b data-db>{tt.length}</b> {t('fő')}</small></h2>
           <ol class="nevlista">
             {tt.map((t) => {
               const v = vezetoje.get(t.nev) ?? [];
@@ -87,11 +91,11 @@ const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
                 <li data-k={ekezet(`${t.nev} ${t.ma ?? ''} ${t.evek.join(' ')}`)} data-v={v.length ? '1' : ''}>
                   <span class="sorsz">{t.sz}.</span>
                   <span class="nl-nev">
-                    {t.nev}{t.ma && <span class="nl-ma"> (ma: {t.ma})</span>}
-                    {v.length > 0 && <span class="nl-vez" title={v.map((x) => `${x.kat === 'zenekar' ? 'Zenekarvezető' : 'Vezető'} ${x.idoszak}`).join(', ')}> ★</span>}
-                    {iv?.youtube && <a class="nl-int" href={`https://www.youtube.com/watch?v=${iv.youtube}`} target="_blank" rel="noopener" title={`Interjú: ${iv.cim}`}>▶</a>}
+                    {t.nev}{t.ma && <span class="nl-ma"> ({tt_('ma')}: {t.ma})</span>}
+                    {v.length > 0 && <span class="nl-vez" title={v.map((x) => `${x.kat === 'zenekar' ? tt_('Zenekarvezető') : tt_('Vezető')} ${x.idoszak}`).join(', ')}> ★</span>}
+                    {iv?.youtube && <a class="nl-int" href={`https://www.youtube.com/watch?v=${iv.youtube}`} target="_blank" rel="noopener" title={`${tt_('Interjú')}: ${iv.cim}`}>▶</a>}
                   </span>
-                  <span class="nl-sz">{t.szerep}</span>
+                  <span class="nl-sz">{t.szerep.split(', ').map((x) => tt_(x)).join(', ')}</span>
                 </li>
               );
             })}
@@ -99,22 +103,22 @@ const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         </section>
       ))}
     </div>
-    <div class="tobb-sor" id="tobbSor"><button type="button" class="gomb gomb-vonal" id="tobb">Még több bokrétás ↓</button><span class="halvany" id="tobbInfo"></span></div>
+    <div class="tobb-sor" id="tobbSor"><button type="button" class="gomb gomb-vonal" id="tobb">{t('Még több bokrétás ↓')}</button><span class="halvany" id="tobbInfo"></span></div>
     <div id="nincs" class="nincs" hidden>
-      <p class="lead">Nincs találat. Próbálj más névrészletet (ékezet nélkül is működik), vagy írd meg nekünk, ha hiányzik valaki.</p>
-      <a class="gomb" href={kapcsolat} rel="noopener">Hiányzó név beküldése</a>
+      <p class="lead">{t('Nincs találat. Próbálj más névrészletet (ékezet nélkül is működik), vagy írd meg nekünk, ha hiányzik valaki.')}</p>
+      <a class="gomb" href={kapcsolat} rel="noopener">{t('Hiányzó név beküldése')}</a>
     </div>
   </section>
 
   <section class="sotet" id="vezetok">
     <div class="kont szakasz">
       <div class="fej" style="max-width:760px">
-        <span class="felso">Akik vezették</span>
-        <h2>Ötven év, {egyuttesV.length} vezetői időszak</h2>
-        <p class="lead">A Bokréta élén évről évre egyetemisták álltak: ők szervezték a próbákat, a fellépéseket és a táborokat. Kattints egy névre, és megmutatjuk az évfolyamát.</p>
+        <span class="felso">{t('Akik vezették')}</span>
+        <h2>{t('Ötven év, {n} vezetői időszak', { n: egyuttesV.length })}</h2>
+        <p class="lead">{t('A Bokréta élén évről évre egyetemisták álltak: ők szervezték a próbákat, a fellépéseket és a táborokat. Kattints egy névre, és megmutatjuk az évfolyamát.')}</p>
       </div>
       <div class="vonal-tabla">
-        <h3>Az együttes vezetői</h3>
+        <h3>{t('Az együttes vezetői')}</h3>
         <ol class="vezeto-idovonal">
           {egyuttesV.map((v) => (
             <li>
@@ -123,7 +127,7 @@ const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             </li>
           ))}
         </ol>
-        <h3>A zenekar vezetői</h3>
+        <h3>{t('A zenekar vezetői')}</h3>
         <ol class="vezeto-idovonal zenekar">
           {zenekarV.map((v) => (
             <li>
@@ -138,9 +142,9 @@ const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
   <section class="kont szakasz">
     <div class="felhivas">
-      <h2>Hiányzol, vagy elírtuk a neved?</h2>
-      <p class="lead">A névsort régi jegyzékekből és emlékezetből állítottuk össze, ezért biztosan van benne hiány és hiba. Ha nem találod magad, rossz az évszám, a neved azóta megváltozott, vagy nem szeretnéd, hogy szerepelj, írj nekünk, és javítjuk.</p>
-      <a class="gomb" href={kapcsolat} rel="noopener">Adat beküldése vagy javítása</a>
+      <h2>{t('Hiányzol, vagy elírtuk a neved?')}</h2>
+      <p class="lead">{t('A névsort régi jegyzékekből és emlékezetből állítottuk össze, ezért biztosan van benne hiány és hiba. Ha nem találod magad, rossz az évszám, a neved azóta megváltozott, vagy nem szeretnéd, hogy szerepelj, írj nekünk, és javítjuk.')}</p>
+      <a class="gomb" href={kapcsolat} rel="noopener">{t('Adat beküldése vagy javítása')}</a>
     </div>
   </section>
 </Alap>
@@ -238,8 +242,8 @@ const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     }
     const marad = n - lathato;
     tobbSor.hidden = szurve || marad <= 0;
-    tobbInfo.textContent = `${lathato} / ${n} név látszik`;
-    talalat.textContent = `${n} név`;
+    tobbInfo.textContent = input.dataset.latszik!.replace('{l}', String(lathato)).replace('{n}', String(n));
+    talalat.textContent = input.dataset.nevDb!.replace('{n}', String(n));
     nincs.hidden = n > 0;
   }
 

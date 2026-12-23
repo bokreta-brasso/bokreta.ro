@@ -6,12 +6,18 @@ import YouTube from '../components/YouTube.astro';
 import { kep, mappaKepei } from '../lib/kepek';
 import MediaGaleria from '../components/MediaGaleria.astro';
 import OldalFulek from '../components/OldalFulek.astro';
-import media from '../data/mediatar.json';
+import mediaHu from '../data/mediatar.json';
 import site from '../data/site.json';
 import fotok from '../data/fotok.json';
-import videok from '../data/videok.json';
-import interjuk from '../data/interjuk.json';
+import videokHu from '../data/videok.json';
+import interjukHu from '../data/interjuk.json';
 import albumok from '../data/albumok.json';
+import { nyelvUrl, forditas, adat } from '../i18n/i18n';
+const ny = nyelvUrl(Astro.url);
+const t = forditas(ny);
+const videok = adat(ny, 'videok', videokHu);
+const interjuk = adat(ny, 'interjuk', interjukHu);
+const media = adat(ny, 'mediatar', mediaHu);
 
 const vid = (t: string) => videok.find((v) => v.tipus === t && v.youtube);
 const film = vid('film'), elozetes = vid('elozetes');
@@ -26,24 +32,24 @@ const galeriak = media.galeriak.map((g) => ({
 })).filter((g) => g.elemek.length > 0);
 const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
 ---
-<Alap cim="Médiatár – fotók, videók, albumok" leiras="A Bokréta fotói, videói és albumai egy helyen: archív képek 1976-tól, a jubileumi év borkóstolói, gálája és nagytalálkozója." ogKep="archiv-szinpadon-bartok.jpg">
+<Alap cim={t('Médiatár – fotók, videók, albumok')} leiras={t('A Bokréta fotói, videói és albumai egy helyen: archív képek 1976-tól, a jubileumi év borkóstolói, gálája és nagytalálkozója.')} ogKep="archiv-szinpadon-bartok.jpg">
   <section class="kont szakasz">
     <div class="fej" style="max-width:760px">
-      <span class="felso">Médiatár</span>
-      <h1 style="font-size:clamp(40px,7vw,64px)">Fotók, videók, albumok</h1>
-      <p class="lead">Fotók, videók, interjúk és albumok ötven évből. Válassz fent egy részt.</p>
+      <span class="felso">{t('Médiatár')}</span>
+      <h1 style="font-size:clamp(40px,7vw,64px)">{t('Fotók, videók, albumok')}</h1>
+      <p class="lead">{t('Fotók, videók, interjúk és albumok ötven évből. Válassz fent egy részt.')}</p>
     </div>
   </section>
   <OldalFulek fulek={[
-    { id: 'fotok', cim: 'Fotók', db: osszesFoto },
-    { id: 'videok', cim: 'Videók' },
-    { id: 'interjuk', cim: 'Interjúk', db: interjuk.length },
-    ...(archiv.length ? [{ id: 'archiv-videok', cim: 'Régi előadások', db: archiv.length }] : []),
-    { id: 'albumok', cim: 'Albumok', db: albumok.length },
-  ]} />
+    { id: 'fotok', cim: t('Fotók'), db: osszesFoto },
+    { id: 'videok', cim: t('Videók') },
+    { id: 'interjuk', cim: t('Interjúk'), db: interjuk.length },
+    ...(archiv.length ? [{ id: 'archiv-videok', cim: t('Régi előadások'), db: archiv.length }] : []),
+    { id: 'albumok', cim: t('Albumok'), db: albumok.length },
+  ]} cimke={t('Az oldal részei')} />
   <section class="kont szakasz" id="fotok" data-panel="fotok">
-    <p class="halvany" style="margin:0 0 14px">Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.</p>
-    <div class="media-fulek" role="tablist" aria-label="Események">
+    <p class="halvany" style="margin:0 0 14px">{t('Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.')}</p>
+    <div class="media-fulek" role="tablist" aria-label={t('Események')}>
       {galeriak.map((g, i) => (
         <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`galeria-${g.id}`} data-fül={g.id}>
           <span class="mf-cim">{g.cim}</span><span class="mf-db">{g.elemek.length}</span>
@@ -53,8 +59,8 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
     {galeriak.map((g, i) => (
       <div class="media-blokk" data-blokk={g.id} hidden={i !== 0}>
         <div class="media-fej">
-          <p class="halvany">{g.alcim} · {g.elemek.length} válogatott fotó</p>
-          {g.osszesLink && <a class="gomb gomb-vonal" href={g.osszesLink} target="_blank" rel="noopener">Az összes fotó →</a>}
+          <p class="halvany">{g.alcim} · {t('{n} válogatott fotó', { n: g.elemek.length })}</p>
+          {g.osszesLink && <a class="gomb gomb-vonal" href={g.osszesLink} target="_blank" rel="noopener">{t('Az összes fotó →')}</a>}
         </div>
         <MediaGaleria id={g.id} elemek={g.elemek} />
       </div>
@@ -75,17 +81,17 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
   <section id="videok" class="puder" data-panel="videok">
     <div class="kont szakasz">
       <div class="fej-sor">
-        <div class="fej" style="margin:0"><span class="felso">Videók</span><h2>Az ötvenedik év videói</h2></div>
-        <a class="link-nyil" href={site.lejatszasiListak.jubileum} target="_blank" rel="noopener">Lejátszási lista a YouTube-on →</a>
+        <div class="fej" style="margin:0"><span class="felso">{t('Videók')}</span><h2>{t('Az ötvenedik év videói')}</h2></div>
+        <a class="link-nyil" href={site.lejatszasiListak.jubileum} target="_blank" rel="noopener">{t('Lejátszási lista a YouTube-on →')}</a>
       </div>
       {film && (
         <div class="video-fo">
           <YouTube id={film.youtube} cim={film.cim} />
           <div class="video-fo-szoveg">
-            <span class="felso">Dokumentumfilm</span>
+            <span class="felso">{t('Dokumentumfilm')}</span>
             <h3>{film.cim}</h3>
             <p class="halvany">{film.leiras}</p>
-            {elozetes && <a class="gomb gomb-vonal" href={`https://www.youtube.com/watch?v=${elozetes.youtube}`} target="_blank" rel="noopener">▶ Az előzetes</a>}
+            {elozetes && <a class="gomb gomb-vonal" href={`https://www.youtube.com/watch?v=${elozetes.youtube}`} target="_blank" rel="noopener">{t('▶ Az előzetes')}</a>}
           </div>
         </div>
       )}
@@ -103,13 +109,13 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
 
   <section id="interjuk" class="kont szakasz" data-panel="interjuk">
     <div class="fej-sor">
-      <div class="fej" style="margin:0;max-width:680px"><span class="felso">Csokorba kötve</span><h2>A teljes interjúk</h2><p class="lead">A film tizenkét beszélgetése teljes hosszban, a Bokréta indulásától napjainkig, időrendben.</p></div>
-      <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">Lejátszási lista →</a>
+      <div class="fej" style="margin:0;max-width:680px"><span class="felso">Csokorba kötve</span><h2>{t('A teljes interjúk')}</h2><p class="lead">{t('A film tizenkét beszélgetése teljes hosszban, a Bokréta indulásától napjainkig, időrendben.')}</p></div>
+      <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">{t('Lejátszási lista →')}</a>
     </div>
     <div class="videok">
       {interjuk.map((v) => (
         <div class={v.youtube ? 'video' : 'video hamarosan'}>
-          {v.youtube ? <YouTube id={v.youtube} cim={v.nev} /> : <span class="hamarosan-kep"><span>Hamarosan</span></span>}
+          {v.youtube ? <YouTube id={v.youtube} cim={v.nev} /> : <span class="hamarosan-kep"><span>{t('Hamarosan')}</span></span>}
           <span class="v-cim">{v.nev}</span>
           {v.szerep && <span class="halvany">{v.szerep}</span>}
         </div>
@@ -121,8 +127,8 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
     <section id="archiv-videok" class="puder" data-panel="archiv-videok">
       <div class="kont szakasz">
         <div class="fej-sor">
-          <div class="fej" style="margin:0;max-width:680px"><span class="felso">Archív felvételek</span><h2>Régi előadások</h2><p class="lead">Válogatás a Bokréta régi színpadi felvételeiből, a kilencvenes évektől.</p></div>
-          {site.lejatszasiListak.archiv && <a class="link-nyil" href={site.lejatszasiListak.archiv} target="_blank" rel="noopener">Lejátszási lista →</a>}
+          <div class="fej" style="margin:0;max-width:680px"><span class="felso">{t('Archív felvételek')}</span><h2>{t('Régi előadások')}</h2><p class="lead">{t('Válogatás a Bokréta régi színpadi felvételeiből, a kilencvenes évektől.')}</p></div>
+          {site.lejatszasiListak.archiv && <a class="link-nyil" href={site.lejatszasiListak.archiv} target="_blank" rel="noopener">{t('Lejátszási lista →')}</a>}
         </div>
         <div class="videok">
           {archiv.map((v) => (
@@ -138,16 +144,16 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
 
   <section id="albumok" class="kont szakasz" data-panel="albumok">
     <div class="fej" style="max-width:680px">
-      <span class="felso">Albumok</span>
-      <h2>A Bokréta albumai</h2>
-      <p class="lead">A Bokrétának 1976 óta szinte minden korszakáról van albuma, tele fotókkal, emlékekkel és aláírásokkal. Mind a {albumok.length} albumot beszkenneltük, ez összesen {albumLapok} oldal. Kattints egy borítóra, és lapozz bele online.</p>
+      <span class="felso">{t('Albumok')}</span>
+      <h2>{t('A Bokréta albumai')}</h2>
+      <p class="lead">{t('A Bokrétának 1976 óta szinte minden korszakáról van albuma, tele fotókkal, emlékekkel és aláírásokkal. Mind a {n} albumot beszkenneltük, ez összesen {o} oldal. Kattints egy borítóra, és lapozz bele online.', { n: albumok.length, o: albumLapok })}</p>
     </div>
     <div class="albumpolc">
       {albumok.map((a) => (
-        <a class="polc-album" href={a.link} target="_blank" rel="noopener" title={`${a.cim} ${a.evek} – lapozd online`}>
-          <span class="pa-borito"><Image src={kep(a.borito)} alt={`${a.cim} ${a.evek} – borító`} widths={[300, 600]} sizes="220px" /></span>
+        <a class="polc-album" href={a.link} target="_blank" rel="noopener" title={`${t(a.cim)} ${a.evek} – ${t('lapozd online')}`}>
+          <span class="pa-borito"><Image src={kep(a.borito)} alt={`${t(a.cim)} ${a.evek} – ${t('borító')}`} widths={[300, 600]} sizes="220px" /></span>
           <span class="pa-ev">{a.evek}</span>
-          <span class="pa-meta">{a.cim === 'Bokrétás Album' ? '' : `${a.cim} · `}{a.oldal} oldal ↗</span>
+          <span class="pa-meta">{a.cim === 'Bokrétás Album' ? '' : `${t(a.cim)} · `}{t('{n} oldal', { n: a.oldal })} ↗</span>
         </a>
       ))}
     </div>
