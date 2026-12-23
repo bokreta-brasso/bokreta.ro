@@ -5,42 +5,284 @@
     "hogyan": "Az ötlet egy tagoknak szóló kérdőívből indult. Czirmai Levente, a Czirmai Family Winery tulajdonosa, maga is bokrétás, a válaszában felajánlotta, hogy a borai mellett ünnepeljünk. Ebből lett a jubileumi év első rendezvénysorozata.",
     "zajlas": "Augusztus 19. és 30. között öt székelyföldi és brassói helyszínen koccintottunk. Minden bokrétást és mindenkit vártunk, akit érdekel a Bokréta ötvenéves története: válogatott küküllőmenti fehérborok, jó beszélgetések, régi történetek és friss hírek az októberi jubileumi eseményekről. A bevétel a jubileumi évet támogatta.",
     "varosok": [
-      { "nev": "Sepsiszentgyörgy", "datum": "Augusztus 19. · 19:00", "helyszin": "Vállalkozói Inkubátorház", "cim": "Sajtó utca 4." },
-      { "nev": "Brassó", "datum": "Augusztus 20. · 19:30", "helyszin": "Pilvax Vendéglő & Wine Bar", "cim": "Michael Weiss utca 16." },
-      { "nev": "Kézdivásárhely", "datum": "Augusztus 21. · 19:00", "helyszin": "Kanta Szakképző Központ", "cim": "Kanta utca 10." },
-      { "nev": "Csíkszereda", "datum": "Augusztus 29. · 19:00", "helyszin": "Zengő Tér", "cim": "Petőfi Sándor utca 35." },
-      { "nev": "Székelyudvarhely", "datum": "Augusztus 30. · 18:00", "helyszin": "Park Étterem", "cim": "Mihail Kogălniceanu utca 1." }
+      {
+        "nev": "Sepsiszentgyörgy",
+        "datum": "Augusztus 19. · 19:00",
+        "helyszin": "Vállalkozói Inkubátorház",
+        "cim": "Sajtó utca 4."
+      },
+      {
+        "nev": "Brassó",
+        "datum": "Augusztus 20. · 19:30",
+        "helyszin": "Pilvax Vendéglő & Wine Bar",
+        "cim": "Michael Weiss utca 16."
+      },
+      {
+        "nev": "Kézdivásárhely",
+        "datum": "Augusztus 21. · 19:00",
+        "helyszin": "Kanta Szakképző Központ",
+        "cim": "Kanta utca 10."
+      },
+      {
+        "nev": "Csíkszereda",
+        "datum": "Augusztus 29. · 19:00",
+        "helyszin": "Zengő Tér",
+        "cim": "Petőfi Sándor utca 35."
+      },
+      {
+        "nev": "Székelyudvarhely",
+        "datum": "Augusztus 30. · 18:00",
+        "helyszin": "Park Étterem",
+        "cim": "Mihail Kogălniceanu utca 1."
+      }
     ],
     "borok": [
-      { "nev": "Királyleányka", "fajta": "Fetească Regală", "leiras": "Friss, finoman aromás, sokféle ételhez illik." },
-      { "nev": "Rajnai Riesling", "fajta": "Rhein Riesling", "leiras": "Szalmasárga, zöldes csillogással; fiatal és friss." },
-      { "nev": "Szürkebarát", "fajta": "Pinot Gris", "leiras": "Egyensúlyos, élénk aromák, a borvidék terroirjával." },
-      { "nev": "Sauvignon Blanc", "fajta": "Sauvignon Blanc", "leiras": "Citrus és trópusi gyümölcs, bodza- és akácvirág-jegyek, élénk sav." },
-      { "nev": "Neuburger", "fajta": "Neuburger", "leiras": "Osztrák eredetű, Erdélyben meggyökeresedett; friss és elegáns." }
+      {
+        "nev": "Királyleányka",
+        "fajta": "Fetească Regală",
+        "leiras": "Friss, finoman aromás, sokféle ételhez illik."
+      },
+      {
+        "nev": "Rajnai Riesling",
+        "fajta": "Rhein Riesling",
+        "leiras": "Szalmasárga, zöldes csillogással; fiatal és friss."
+      },
+      {
+        "nev": "Szürkebarát",
+        "fajta": "Pinot Gris",
+        "leiras": "Egyensúlyos, élénk aromák, a borvidék terroirjával."
+      },
+      {
+        "nev": "Sauvignon Blanc",
+        "fajta": "Sauvignon Blanc",
+        "leiras": "Citrus és trópusi gyümölcs, bodza- és akácvirág-jegyek, élénk sav."
+      },
+      {
+        "nev": "Neuburger",
+        "fajta": "Neuburger",
+        "leiras": "Osztrák eredetű, Erdélyben meggyökeresedett; friss és elegáns."
+      }
     ],
     "plakatok": [
-      { "varos": "Sepsiszentgyörgy", "kep": "plakat-sepsiszentgyorgy.jpg" },
-      { "varos": "Brassó", "kep": "plakat-brasso.jpg" },
-      { "varos": "Kézdivásárhely", "kep": "plakat-kezdivasarhely.jpg" },
-      { "varos": "Csíkszereda", "kep": "plakat-csikszereda.jpg" },
-      { "varos": "Székelyudvarhely", "kep": "plakat-szekelyudvarhely.jpg" }
+      {
+        "varos": "Sepsiszentgyörgy",
+        "kep": "plakat-sepsiszentgyorgy.jpg"
+      },
+      {
+        "varos": "Brassó",
+        "kep": "plakat-brasso.jpg"
+      },
+      {
+        "varos": "Kézdivásárhely",
+        "kep": "plakat-kezdivasarhely.jpg"
+      },
+      {
+        "varos": "Csíkszereda",
+        "kep": "plakat-csikszereda.jpg"
+      },
+      {
+        "varos": "Székelyudvarhely",
+        "kep": "plakat-szekelyudvarhely.jpg"
+      }
+    ],
+    "szamok": [
+      "5 város",
+      "5 bor",
+      "90 vendég"
+    ],
+    "fotok": [
+      {
+        "kep": "mediatar/bork/bork-szentgyorgy.jpg",
+        "felirat": "Terített asztal, Sepsiszentgyörgy",
+        "meret": "nagy"
+      },
+      {
+        "kep": "mediatar/bork/bork-kezdi-19.jpg",
+        "felirat": "Az első pohár, Kézdivásárhely",
+        "meret": "magas"
+      },
+      {
+        "kep": "mediatar/bork/bork-brasso-26.jpg",
+        "felirat": "A mai csapat a pult mögött, Brassó",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/bork/bork-dmi07738.jpg",
+        "felirat": "Egészségére! Székelyudvarhely",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/bork/bork-szentgyorgy-6.jpg",
+        "felirat": "Nevetés a kertben",
+        "meret": "szeles"
+      },
+      {
+        "kep": "mediatar/bork/bork-dmi07710.jpg",
+        "felirat": "A mai bokrétások, Székelyudvarhely",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/bork/bork-kezdi-26.jpg",
+        "felirat": "Nemzedékek egy asztalnál",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/bork/bork-szentgyorgy-27.jpg",
+        "felirat": "Régi képek a vásznon",
+        "meret": "szeles"
+      },
+      {
+        "kep": "mediatar/bork/bork-brasso-7.jpg",
+        "felirat": "Az öt bor",
+        "meret": "szeles"
+      }
+    ],
+    "gondolat": [
+      "Ötven év után azt hinné az ember, hogy a régi barátságokból már csak emlék maradt. Aztán leül egy asztalhoz, valaki tölt egy pohár bort, és kiderül, hogy semmi sem kopott meg.",
+      "A borkóstolókon nem az számított, ki melyik évben táncolt. A régi nemzedékek és a mai csapat egymás mellett ült, és ugyanazokon a történeteken nevetett. Öt este, öt város, és mindenhol ugyanaz az érzés: hazajöttünk."
     ]
   },
   "gala": {
     "cim": "Ötvenéves gála a Redutban",
     "hogyan": "A gála ötlete egy borkertben, egy pohár bor mellett fogalmazódott meg.",
     "este": "2026. október 1-jén telt ház előtt léptünk színpadra a brassói Redut Kulturális Központban, a Heveder zenekar kíséretével.",
-    "cimkek": ["Redut Kulturális Központ", "Heveder zenekar", "Telt ház"]
+    "cimkek": [
+      "Redut Kulturális Központ",
+      "Heveder zenekar",
+      "Telt ház"
+    ],
+    "szamok": [
+      "350 néző",
+      "telt ház"
+    ],
+    "fotok": [
+      {
+        "kep": "mediatar/gala/gala-4038.jpg",
+        "felirat": "Szoknyaforgás",
+        "meret": "nagy"
+      },
+      {
+        "kep": "mediatar/gala/gala-3631.jpg",
+        "felirat": "Telt ház a Redutban",
+        "meret": "szeles"
+      },
+      {
+        "kep": "mediatar/gala/gala-3910.jpg",
+        "felirat": "Piros fényben",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/gala/gala-3851.jpg",
+        "felirat": "Kék fényben",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/gala/gala-4110.jpg",
+        "felirat": "Pörgés",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/gala/gala-3970.jpg",
+        "felirat": "Páros tánc a reflektorfényben",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/gala/gala-3610.jpg",
+        "felirat": "Virággal a színpad mellett",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/gala/gala-4259.jpg",
+        "felirat": "Virágok a fináléban",
+        "meret": ""
+      }
+    ],
+    "gondolat": [
+      "Más dolog ötvenéves együttesként színpadra lépni, mint húszévesen. A gálán a mai táncosok léptek fel, de a nézőtéren ott ült sok olyan ember is, aki valaha ugyanezeket a lépéseket tanulta.",
+      "Minden forgás mögött ott volt az elődök munkája: a próbatermek, a hideg alagsorok, a hosszú utak. Az előadás címe nem véletlen: aznap este tényleg elindult valami. A következő ötven év."
+    ]
   },
   "film": {
     "cim": "Csokorba kötve – a film",
     "hogyan": "A Covid utáni első találkozón, a brassói Csíki Sörözőben merült fel, hogy a jubileumra készüljön valami maradandó. Eredetileg nyomtatott kiadványnak indult, végül dokumentumfilm lett belőle.",
     "film": "Három szálon fut: zenészek, táncosok és a Bokrétában született családok. Az alapítóktól a mai fiatalokig, amatőröktől hivatásos táncosokig mesélnek, mit jelentett nekik az együttes. A premier október 17-én, a desági nagytalálkozó hétvégéjén volt, november 14-én pedig a 36. NNT keretében Sepsiszentgyörgyön, a Sepsi Aréna konferenciatermében is levetítettük, a Háromszék Táncszínház és a Lajtha László Alapítvány közreműködésével.",
     "idezet": "„…táncolva jártunk egyetemre, vagy egyetemre jártunk és táncoltunk…”",
-    "keszitette": "Blendem Production"
+    "keszitette": "Blendem Production",
+    "gondolat": [
+      "Egy ötvenéves történetet nem lehet egyetlen filmbe sűríteni, de csokorba kötni meg lehet próbálni.",
+      "Az interjúkban mindenki a saját Bokrétáját mesélte el, és mégis ugyanarról beszéltek: a közösségről, amely egyetemistaként befogadta őket, és amely azóta is elkíséri őket. A film nem lezárás. Inkább emlékeztető arra, hogy mindannyian ennek a történetnek a részei vagyunk."
+    ]
   },
   "desag": {
     "cim": "A desági nagytalálkozó",
-    "szoveg": "Október 16. és 18. között Deságon, Zetevárlaján gyűltünk össze. Nagyon sokan eljöttünk a Bokréta minden nemzedékéből: alapítók, a 80-as és 90-es évek táncosai, a mai csapat, és sokan a családjukkal. Erre a hétvégére esett október 17-én a Csokorba kötve premierje is."
+    "szoveg": "Október 16. és 18. között Deságon, Zetevárlaján gyűltünk össze. Nagyon sokan eljöttünk a Bokréta minden nemzedékéből: alapítók, a 80-as és 90-es évek táncosai, a mai csapat, és sokan a családjukkal. Erre a hétvégére esett október 17-én a Csokorba kötve premierje is.",
+    "szamok": [
+      "170+ résztvevő",
+      "3 nap"
+    ],
+    "fotok": [
+      {
+        "kep": "mediatar/desag/desag-254.jpg",
+        "felirat": "Mindannyian, Deság 2026",
+        "meret": "szeles"
+      },
+      {
+        "kep": "mediatar/desag/desag-276.jpg",
+        "felirat": "Forgó szoknyák",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/desag/desag-326.jpg",
+        "felirat": "Pörgős",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/desag/desag-127.jpg",
+        "felirat": "Péntek esti mulatság",
+        "meret": "szeles"
+      },
+      {
+        "kep": "mediatar/desag/desag-332.jpg",
+        "felirat": "Énekelnek az asszonyok",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/desag/desag-353.jpg",
+        "felirat": "Muzsikál a zenekar",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/desag/desag-386.jpg",
+        "felirat": "Legényes",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/desag/desag-115.jpg",
+        "felirat": "A legkisebb bokrétás",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/desag/desag-362.jpg",
+        "felirat": "Ropják az asszonyok",
+        "meret": ""
+      },
+      {
+        "kep": "mediatar/desag/desag-302.jpg",
+        "felirat": "Köszöntő a nagyteremben",
+        "meret": ""
+      }
+    ],
+    "gondolat": [
+      "Deságon nem volt színpad és nézőtér. Volt egy nagy terem, egy zenekar és több mint százhetven ember, akiket egyetlen szó köt össze: Bokréta.",
+      "Péntek este még a névtáblákat olvasgattuk, szombatra már nem volt rájuk szükség. Évtizedek után újra egymással táncoltak a régi táncpartnerek, a kicsik pedig a szüleik és a nagyszüleik között járták. Talán ez a hétvége mutatta meg a legjobban, hogy a Bokréta nem csak egy együttes, hanem egy nagy család."
+    ]
+  },
+  "zaro": {
+    "cim": "Ötven év után",
+    "szoveg": [
+      "Ötven évvel ezelőtt néhány brassói egyetemista úgy döntött, hogy táncolni fog. Nem tudhatták, hogy amit elkezdenek, fél évszázadon át megmarad, nemzedékről nemzedékre száll, és több mint négyszáz ember életének része lesz.",
+      "2026 arról szólt, hogy megálljunk egy pillanatra és visszanézzünk. Koccintottunk, színpadra léptünk, újra körbe álltunk, és elmeséltük a történetünket.",
+      "Köszönjük mindenkinek, aki az elmúlt ötven évben a Bokrétát építette, és mindenkinek, aki ezután fogja. A kör nem zárul be, csak egyre nagyobb lesz."
+    ]
   }
 }
