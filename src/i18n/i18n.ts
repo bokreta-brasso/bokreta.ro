@@ -12,6 +12,8 @@ export const NYELVEK: { kod: Nyelv; nev: string; locale: string }[] = [
   { kod: 'en', nev: 'English', locale: 'en_GB' },
 ];
 export const FORDITOTT = ['/', '/otven-ev/', '/csokorba-kotve/'];
+// Ezek tartalma magyar marad, de /ro/ és /en/ alatt is megvannak, hogy a nyelv (menü, lábléc) ne váltson vissza.
+export const KERETES = ['/mediatar/', '/bokretasok/'];
 
 const szotar: Record<Nyelv, Record<string, string>> = { hu: {}, ro, en };
 
@@ -34,7 +36,7 @@ export function link(ny: Nyelv, href: string) {
   if (ny === 'hu' || !href.startsWith('/')) return href;
   const [ut, hash] = href.split('#');
   const p = ut || '/';
-  return FORDITOTT.includes(p) ? `/${ny}${p}${hash ? `#${hash}` : ''}` : href;
+  return FORDITOTT.includes(p) || KERETES.includes(p) ? `/${ny}${p}${hash ? `#${hash}` : ''}` : href;
 }
 
 /** Az aktuális oldal magyar útvonala (nyelvi előtag nélkül) */
