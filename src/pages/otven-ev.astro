@@ -4,27 +4,30 @@ import Alap from '../layouts/Alap.astro';
 import Fotofal from '../components/Fotofal.astro';
 import { kep } from '../lib/kepek';
 import jub from '../data/jubileum.json';
-import fotok from '../data/fotok.json';
 import videok from '../data/videok.json';
 import site from '../data/site.json';
 import YouTube from '../components/YouTube.astro';
 const video = (t: string) => videok.find((v) => v.tipus === t && v.youtube);
 const galaV = video('gala'), filmV = video('film'), desagV = video('desag');
 
+const premierNagy = (await getImage({ src: kep('mediatar/desag/desag-268.jpg'), width: 1800, format: 'webp' })).src;
 const nagy = async (n: string) => (await getImage({ src: kep(n), width: 1800, format: 'webp' })).src;
 const plakatok = await Promise.all(jub.borkostolo.plakatok.map(async (p) => ({ ...p, nagy: await nagy(p.kep) })));
-const borFotok = fotok.filter((f) => f.kategoria === 'Borkóstolók');
-const galaFotok = fotok.filter((f) => f.kategoria === 'Gála');
-const desagFotok = fotok.filter((f) => f.kategoria === 'Deság');
+const fal = (lista: { kep: string; felirat: string; meret: string }[], kat: string) => lista.map((f) => ({ ...f, kategoria: kat }));
+const borFotok = fal(jub.borkostolo.fotok, 'Borkóstolók');
+const galaFotok = fal(jub.gala.fotok, 'Gála');
+const desagFotok = fal(jub.desag.fotok, 'Deság');
+const elozetes = videok.find((v) => v.tipus === 'elozetes' && v.youtube);
 const fejezetek = [
   { id: 'borkostolok', sorszam: 'I. · Augusztus', cim: 'Borkóstolók' },
   { id: 'gala', sorszam: 'II. · Október 1.', cim: 'Jubileumi gála' },
-  { id: 'film', sorszam: 'III. · Október 17.', cim: 'Csokorba kötve' },
-  { id: 'desag', sorszam: 'IV. · Október 16–18.', cim: 'Desági nagytalálkozó' },
+  { id: 'desag', sorszam: 'III. · Október 16–18.', cim: 'Desági nagytalálkozó' },
+  { id: 'film', sorszam: 'IV. · Október 17. · November 14.', cim: 'Csokorba kötve' },
 ];
 ---
 <Alap cim="Fél évszázados Bokréta – a jubileumi év" leiras="Borkóstolók öt városban, ünnepi gála a brassói Redutban, a Csokorba kötve dokumentumfilm és a desági nagytalálkozó – így ünnepelte a Bokréta az 50. évét." ogKep="desag-csoportkep.jpg">
-  <section class="sotet">
+  <section class="sotet fejlec-kepes">
+    <Image class="fejlec-hatter" src={kep('mediatar/desag/desag-276.jpg')} alt="" widths={[900, 1800]} sizes="100vw" loading="eager" />
     <div class="kont szakasz">
       <div class="fej" style="max-width:820px">
         <span class="felso">1976–2026 · A jubileumi év</span>
@@ -38,7 +41,7 @@ const fejezetek = [
   </section>
 
   <section id="borkostolok" class="kont szakasz">
-    <div class="fej"><span class="felso">I. fejezet</span><h2>{jub.borkostolo.cim}</h2></div>
+    <div class="fej"><span class="felso">I. fejezet</span><h2>{jub.borkostolo.cim}</h2><div class="fejezet-szamok">{jub.borkostolo.szamok.map((x) => <span>{x}</span>)}</div></div>
     <div class="ket-has">
       <div class="blokk"><h4>Hogyan született?</h4><p class="lead">{jub.borkostolo.hogyan}</p></div>
       <div class="blokk"><h4>Így zajlott</h4><p class="lead">{jub.borkostolo.zajlas}</p></div>
@@ -54,6 +57,11 @@ const fejezetek = [
 
     <h3 style="margin:48px 0 18px">Pillanatok a borkóstolókról</h3>
     <Fotofal fotok={borFotok} galeria="borkostolo" szurokkel={false} />
+    <p class="tobb-foto"><a class="link-nyil" href="/mediatar/#borkostolok">Az összes válogatott fotó a Médiatárban →</a></p>
+    <figure class="gondolat">
+      <span class="gondolat-jel">Gondolatok</span>
+      {jub.borkostolo.gondolat.map((b) => <p>{b}</p>)}
+    </figure>
 
     <div class="fej" style="margin:56px 0 18px">
       <h3>A borok – Küküllő mentéről</h3>
@@ -75,7 +83,7 @@ const fejezetek = [
 
   <section id="gala" class="sotet">
     <div class="kont szakasz">
-      <div class="fej"><span class="felso">II. fejezet · Redut, 2026. október 1.</span><h2>{jub.gala.cim}</h2></div>
+      <div class="fej"><span class="felso">II. fejezet · Redut, 2026. október 1.</span><h2>{jub.gala.cim}</h2><div class="fejezet-szamok">{jub.gala.szamok.map((x) => <span>{x}</span>)}</div></div>
       <div class="ket-has" style="margin-bottom:36px">
         <div class="blokk"><h4 style="color:var(--rozsa)">Hogyan született?</h4><p class="lead">{jub.gala.hogyan}</p><p class="lead">Az est előadása a <b>Lélekindulás</b> volt, Tamási Áron novellája nyomán.</p></div>
         <div class="blokk">
@@ -91,19 +99,50 @@ const fejezetek = [
         </div>
       )}
       <Fotofal fotok={galaFotok} galeria="gala" szurokkel={false} />
+      <p class="tobb-foto"><a class="link-nyil" href="/mediatar/#gala">Az összes válogatott fotó a Médiatárban →</a></p>
+      <figure class="gondolat gondolat-sotet">
+        <span class="gondolat-jel">Gondolatok</span>
+        {jub.gala.gondolat.map((b) => <p>{b}</p>)}
+      </figure>
     </div>
   </section>
 
+  <section id="desag" class="puder">
+    <div class="kont szakasz">
+      <div class="fej" style="max-width:820px"><span class="felso">III. fejezet · Deság, Zetevárlaja</span><h2>{jub.desag.cim}</h2><p class="lead">{jub.desag.szoveg}</p><div class="fejezet-szamok">{jub.desag.szamok.map((x) => <span>{x}</span>)}</div></div>
+      {desagV && (
+        <div style="max-width:960px;margin:0 auto 40px">
+          <YouTube id={desagV.youtube} cim={desagV.cim} />
+          <p style="margin-top:10px"><b>{desagV.cim}</b> · <span class="halvany">{desagV.leiras}</span></p>
+        </div>
+      )}
+      <Fotofal fotok={desagFotok} galeria="desag" szurokkel={false} />
+      <p class="tobb-foto"><a class="link-nyil" href="/mediatar/#desag">Az összes válogatott fotó a Médiatárban →</a></p>
+      <figure class="gondolat">
+        <span class="gondolat-jel">Gondolatok</span>
+        {jub.desag.gondolat.map((b) => <p>{b}</p>)}
+      </figure>
+    </div>
+  </section>
   <section id="film" class="kont szakasz">
-    <div class="fej"><span class="felso">III. fejezet</span><h2>{jub.film.cim}</h2></div>
+    <div class="fej"><span class="felso">IV. fejezet</span><h2>{jub.film.cim}</h2></div>
     <div class="film">
       <div class="borito">
-        {filmV ? (
-          <YouTube id={filmV.youtube} cim={filmV.cim} poszter="csokorba-kotve-borito.jpg" />
+        {elozetes ? (
+          <YouTube id={elozetes.youtube} cim={elozetes.cim} />
         ) : (
           <Image src={kep('csokorba-kotve-borito.jpg')} alt="Csokorba kötve – dokumentumfilm plakát" widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
         )}
-        <p style="margin-top:12px"><a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">A film interjúi teljes hosszban →</a></p>
+        <div class="film-gombok">
+          {filmV && <a class="gomb" href={`https://www.youtube.com/watch?v=${filmV.youtube}`} target="_blank" rel="noopener">▶ A teljes film</a>}
+          <a class="gomb gomb-vonal" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">Az interjúk teljes hosszban</a>
+        </div>
+        <figure class="premier-kep">
+          <a href={premierNagy} data-galeria="film" data-felirat="Tele terem a premier előtt, Deság, október 17.">
+            <Image src={kep('mediatar/desag/desag-268.jpg')} alt="Tele terem a premier előtt" widths={[600, 1200]} sizes="(max-width: 900px) 92vw, 640px" />
+          </a>
+          <figcaption>Tele terem a premier előtt, Deság, október 17.</figcaption>
+        </figure>
       </div>
       <div class="szoveg">
         <div class="blokk"><h4>Hogyan született?</h4><p class="lead">{jub.film.hogyan}</p></div>
@@ -112,23 +151,25 @@ const fejezetek = [
         <div class="szamsor">
           <div><b>3</b><span>történetszál</span></div>
           <div><b>12</b><span>interjú</span></div>
-          <div><b>50</b><span>év</span></div>
+          <div><b>2</b><span>vetítés</span></div>
         </div>
         <span class="halvany" style="font-size:14px">Készítette: {jub.film.keszitette}</span>
       </div>
     </div>
+    <figure class="gondolat">
+      <span class="gondolat-jel">Gondolatok</span>
+      {jub.film.gondolat.map((b) => <p>{b}</p>)}
+    </figure>
   </section>
 
-  <section id="desag" class="puder">
+  <section class="zaro-szoveg puder">
     <div class="kont szakasz">
-      <div class="fej" style="max-width:820px"><span class="felso">IV. fejezet · Deság, Zetevárlaja</span><h2>{jub.desag.cim}</h2><p class="lead">{jub.desag.szoveg}</p></div>
-      {desagV && (
-        <div style="max-width:960px;margin:0 auto 40px">
-          <YouTube id={desagV.youtube} cim={desagV.cim} />
-          <p style="margin-top:10px"><b>{desagV.cim}</b> · <span class="halvany">{desagV.leiras}</span></p>
-        </div>
-      )}
-      <Fotofal fotok={desagFotok} galeria="desag" szurokkel={false} />
+      <div class="zaro-belso">
+        <span class="felso">2026</span>
+        <h2>{jub.zaro.cim}</h2>
+        {jub.zaro.szoveg.map((b) => <p>{b}</p>)}
+        <p class="zaro-alairas">A Bokréta Néptáncegyüttes</p>
+      </div>
       <div class="felhivas" style="margin-top:56px">
         <h2>Köszönjük mindenkinek, aki velünk ünnepelt!</h2>
         <a class="gomb" href="/mediatar/">Összes jubileumi fotó →</a>
