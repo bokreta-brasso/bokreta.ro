@@ -1,0 +1,115 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Alap from '../layouts/Alap.astro';
+import YouTube from '../components/YouTube.astro';
+import { kep } from '../lib/kepek';
+import jub from '../data/jubileum.json';
+import videok from '../data/videok.json';
+import interjuk from '../data/interjuk.json';
+import site from '../data/site.json';
+
+const f = jub.film;
+const film = videok.find((v) => v.tipus === 'film' && v.youtube);
+const elozetes = videok.find((v) => v.tipus === 'elozetes' && v.youtube);
+const keszInterju = interjuk.filter((i) => i.youtube).length;
+const premierNagy = (await getImage({ src: kep('mediatar/desag/desag-268.jpg'), width: 1800, format: 'webp' })).src;
+const plakatNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 1800, format: 'webp' })).src;
+---
+<Alap cim="Csokorba kötve – a Bokréta 50 éves dokumentumfilmje" leiras="Tizenkét beszélgetés, három történetszál, ötven év: a brassói Bokréta Néptáncegyüttes jubileumi dokumentumfilmje." ogKep="csokorba-kotve-borito.jpg">
+  <section class="sotet ck-hero">
+    <Image class="ck-hatter" src={kep('mediatar/desag/desag-268.jpg')} alt="" widths={[900, 1800]} sizes="100vw" loading="eager" />
+    <div class="kont szakasz">
+      <span class="felso">Dokumentumfilm · 2026</span>
+      <h1>Csokorba kötve</h1>
+      <p class="ck-alcim">{f.alcim}</p>
+      <p class="ck-meta">3 történetszál · 12 interjú · 2 vetítés · Készítette: {f.keszitoLink ? <a href={f.keszitoLink} target="_blank" rel="noopener">{f.keszitette}</a> : f.keszitette}</p>
+      <div class="ck-gombok">
+        {film && <a class="gomb" href="#film">▶ A teljes film</a>}
+        {elozetes && <a class="gomb gomb-vonal ck-vilagos" href={`https://www.youtube.com/watch?v=${elozetes.youtube}`} target="_blank" rel="noopener">Az előzetes</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="kont szakasz">
+    <div class="ck-leiras">
+      <div>
+        <span class="felso">A filmről</span>
+        {f.leiras.map((b, i) => <p class={i === 0 ? 'lead ck-elso' : 'lead'}>{b}</p>)}
+        <p class="idezet">{f.idezet}</p>
+      </div>
+      <a class="ck-plakat" href={plakatNagy} data-galeria="ck" data-felirat="A Csokorba kötve plakátja">
+        <Image src={kep('csokorba-kotve-borito.jpg')} alt="A Csokorba kötve plakátja" widths={[500, 1000]} sizes="(max-width: 900px) 80vw, 420px" />
+      </a>
+    </div>
+  </section>
+
+  {film && (
+    <section id="film" class="sotet">
+      <div class="kont szakasz">
+        <div class="ck-film">
+          <YouTube id={film.youtube} cim={film.cim} />
+          <p>{film.cim} · <span>{film.leiras}</span></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="kont szakasz">
+    <div class="fej"><span class="felso">Három szálon</span><h2>Akik mesélnek</h2></div>
+    <div class="ck-szalak">
+      {f.szalak.map((s, i) => (
+        <div class="ck-szal"><span class="ck-szam">{i + 1}</span><h3>{s.cim}</h3><p>{s.szoveg}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="puder">
+    <div class="kont szakasz">
+      <div class="fej"><span class="felso">A film története</span><h2>Egy söröző asztalától a vászonig</h2></div>
+      <ol class="ck-ut">
+        {f.utvonal.map((u) => <li><b>{u.mikor}</b><span>{u.mi}</span></li>)}
+      </ol>
+      <div class="ck-vetitesek">
+        <figure>
+          <a href={premierNagy} data-galeria="ck" data-felirat="Tele terem a premier előtt, Deság, 2026. október 17.">
+            <Image src={kep('mediatar/desag/desag-268.jpg')} alt="Tele terem a premier előtt" widths={[600, 1200]} sizes="(max-width: 760px) 92vw, 560px" />
+          </a>
+          <figcaption><b>Premier</b> · Deság, 2026. október 17.</figcaption>
+        </figure>
+        <figure>
+          <a href={plakatNagy} data-galeria="ck" data-felirat="Vetítés a 36. NNT-n, Sepsiszentgyörgy">
+            <Image src={kep('csokorba-kotve-borito.jpg')} alt="A sepsiszentgyörgyi vetítés plakátja" widths={[600, 1200]} sizes="(max-width: 760px) 92vw, 560px" />
+          </a>
+          <figcaption><b>36. NNT</b> · Sepsiszentgyörgy, 2026. november 14.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="kont szakasz" id="interjuk">
+    <div class="fej-sor">
+      <div class="fej" style="margin:0;max-width:680px"><span class="felso">Teljes hosszban</span><h2>A tizenkét interjú</h2><p class="lead">A filmhez készült beszélgetések vágatlanul is megnézhetők, időrendben.{keszInterju < interjuk.length && ` Eddig ${keszInterju} érhető el, a többi hamarosan.`}</p></div>
+      <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">Lejátszási lista →</a>
+    </div>
+    <div class="videok">
+      {interjuk.map((v) => (
+        <div class={v.youtube ? 'video' : 'video hamarosan'}>
+          {v.youtube ? <YouTube id={v.youtube} cim={v.nev} /> : <span class="hamarosan-kep"><span>Hamarosan</span></span>}
+          <span class="v-cim">{v.nev}</span>
+          {v.szerep && <span class="halvany">{v.szerep}</span>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sotet">
+    <div class="kont szakasz">
+      <a class="boraszat" href={f.keszitoLink || undefined} target={f.keszitoLink ? '_blank' : undefined} rel="noopener">
+        <span class="b-ikon" aria-hidden="true">🎬</span>
+        <span>A filmet a <b>{f.keszitette}</b> készítette. Köszönjük a munkájukat, és mindenkinek, aki mesélt nekünk.</span>
+        {f.keszitoLink && <span class="b-link">{f.keszitette} →</span>}
+      </a>
+      <p class="ck-koszonet">A sepsiszentgyörgyi vetítés a Háromszék Táncszínház és a Lajtha László Alapítvány közreműködésével valósult meg.</p>
+    </div>
+  </section>
+</Alap>

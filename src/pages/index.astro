@@ -27,7 +27,7 @@ const jubileumKartyak = [
   { mikor: 'Augusztus 19–30.', cim: 'Borkóstolók', kep: 'borkostolo-koszonto.jpg', diak: ['borkostolo-elso-pohar.jpg', 'borkostolo-tortenetek.jpg'], szamok: ['5 város', '5 bor', '90 vendég'], link: '/otven-ev/#borkostolok', szoveg: 'Öt erdélyi városban koccintottunk a Bokrétára a Czirmai Family Winery Küküllő-menti boraival.' },
   { mikor: 'Október 1.', cim: 'Jubileumi gála', kep: 'gala-legenyes.jpg', video: '/video/jub-gala.mp4', szamok: ['350 néző', 'telt ház'], link: '/otven-ev/#gala', szoveg: 'Ünnepi est a brassói Redutban, a Heveder zenekarral.' },
   { mikor: 'Október 16–18.', cim: 'Desági nagytalálkozó', kep: 'mediatar/desag/desag-278.jpg', diak: ['mediatar/desag/desag-326.jpg', 'mediatar/desag/desag-374.jpg'], szamok: ['170+ résztvevő', '3 nap'], link: '/otven-ev/#desag', szoveg: 'A Bokréta minden nemzedéke egy helyen. Erre a hétvégére esett a film premierje is.' },
-  { mikor: 'Október 17. · November 14.', cim: 'Csokorba kötve', kep: 'mediatar/desag/desag-268.jpg', video: '/video/jub-film.mp4', szamok: ['2 vetítés', '12 interjú'], link: '/otven-ev/#film', szoveg: 'A jubileumi dokumentumfilm premierje Deságon, majd vetítés Sepsiszentgyörgyön, a 36. NNT keretében.' },
+  { mikor: 'Október 17. · November 14.', cim: 'Csokorba kötve', kep: 'mediatar/desag/desag-268.jpg', video: '/video/jub-film.mp4', szamok: ['2 vetítés', '12 interjú'], link: '/csokorba-kotve/', szoveg: 'A jubileumi dokumentumfilm premierje Deságon, majd vetítés Sepsiszentgyörgyön, a 36. NNT keretében.' },
 ];
 ---
 <Alap>
@@ -186,7 +186,7 @@ const jubileumKartyak = [
           <p class="lead">Alapítók, zenészek, táncosok és a Bokrétában született családok mesélnek arról, mit jelent nekik az együttes.</p>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
             {film && <a class="gomb" href={`https://www.youtube.com/watch?v=${film.youtube}`} target="_blank" rel="noopener">▶ A teljes film</a>}
-            <a class="gomb gomb-vonal" href="/otven-ev/#film">A film története</a>
+            <a class="gomb gomb-vonal" href="/csokorba-kotve/">A filmről bővebben</a>
           </div>
           <span class="halvany" style="font-size:14px">Készítette: {jub.film.keszitette}</span>
         </div>
