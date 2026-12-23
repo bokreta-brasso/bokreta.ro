@@ -167,6 +167,26 @@
     "kep": "gala-finale.jpg",
     "illesztes": "cover",
     "felirat": "Jubileumi gála, Redut"
+   }
+  ],
+  "szoveg": "Borkóstolók öt városban, telt házas gála a brassói Redutban és a Csokorba kötve dokumentumfilm bemutatója.",
+  "piszkozat": false
+ },
+ {
+  "ev": "2026",
+  "rovid": "Desági nagytalálkozó",
+  "cim": "Minden nemzedék egy körben",
+  "tanev": 2026,
+  "kepek": [
+   {
+    "kep": "desag-csoportkep.jpg",
+    "illesztes": "cover",
+    "felirat": "Nagytalálkozó Deságon"
+   },
+   {
+    "kep": "desag-kortanc.jpg",
+    "illesztes": "cover",
+    "felirat": "Közös kör"
    },
    {
     "kep": "mai-csapat-tel.jpg",
@@ -174,7 +194,7 @@
     "felirat": "A mai csapat"
    }
   ],
-  "szoveg": "Borkóstolók öt városban, gála a Redutban, nagytalálkozó Deságon és a Csokorba kötve bemutatója. A Bokréta ma is egyetemistákból álló, élő együttes, és a tánc folytatódik.",
+  "szoveg": "2026. október 16–18. között Deságon, Zetevárlaján gyűlt össze a Bokréta minden nemzedéke: alapítók, a 80-as és 90-es évek táncosai, a mai csapat, sokan a családjukkal. A tánc folytatódik.",
   "piszkozat": false
  }
 ]
