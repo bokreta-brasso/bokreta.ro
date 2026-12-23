@@ -125,13 +125,16 @@ button { font: inherit; }
 .szamok span { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
 
 /* Idővonal */
-.idovonal-fulek { display: flex; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-.idovonal-fulek button { flex: 1 0 120px; min-height: 92px; border: 0; border-top: 3px solid var(--barna); background: transparent; cursor: pointer; padding: 0 8px 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; color: var(--barna); }
-.idovonal-fulek .pont { width: 16px; height: 16px; border-radius: 50%; margin-top: -10px; border: 3px solid var(--krem); background: var(--barna); }
-.idovonal-fulek .ev { font-family: var(--serif); font-size: 21px; font-weight: 700; font-style: italic; }
-.idovonal-fulek .rovid { font-size: 13px; font-weight: 600; color: var(--barna-2); line-height: 1.25; }
-.idovonal-fulek [aria-selected='true'] .pont { background: var(--piros); box-shadow: 0 0 0 3px var(--piros); }
-.idovonal-fulek [aria-selected='true'] .ev { color: var(--piros); }
+.idovonal-fulek { display: flex; gap: 0; overflow-x: auto; position: relative; padding: 8px 2px 6px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.idovonal-fulek button::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 19px; height: 2px; background: repeating-linear-gradient(90deg, var(--barna-2) 0 9px, transparent 9px 15px); }
+.idovonal-fulek button { isolation: isolate; flex: 1 0 auto; min-width: 0; border: 0; background: none; padding: 0 3px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 9px; position: relative; scroll-snap-align: center; }
+.idovonal-fulek .ev { display: inline-flex; align-items: center; gap: 6px; font-family: var(--serif); font-size: 16px; font-weight: 700; font-style: italic; white-space: nowrap; padding: 5px 11px; border-radius: 999px; background: var(--krem-vilagos); border: 2px solid var(--barna); color: var(--barna); transition: background .2s, color .2s, border-color .2s, box-shadow .2s; }
+.idovonal-fulek .virag { width: 0; height: 16px; opacity: 0; transition: width .2s, opacity .2s; color: #fff; flex: none; }
+.idovonal-fulek .rovid { font-size: 12.5px; font-weight: 600; color: var(--barna-2); line-height: 1.25; text-align: center; text-wrap: balance; max-width: 13ch; }
+.idovonal-fulek button:hover .ev { border-color: var(--piros); }
+.idovonal-fulek [aria-selected='true'] .ev { background: var(--piros); border-color: var(--piros); color: #fff; box-shadow: 0 6px 16px rgba(216,30,37,.28); }
+.idovonal-fulek [aria-selected='true'] .virag { width: 16px; opacity: 1; }
+.idovonal-fulek [aria-selected='true'] .rovid { color: var(--piros-szoveg); }
 .merfoldko { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding-top: 38px; align-items: center; }
 .merfoldko[hidden] { display: none; }
 .merfoldko figure { justify-self: center; width: fit-content; max-width: 100%; margin: 0; background: #fff; padding: 14px 14px 6px; box-shadow: 0 14px 34px rgba(35,26,23,.16); transform: rotate(-1deg); }
@@ -145,7 +148,7 @@ button { font: inherit; }
 .kep-pottyok button.aktiv { background: var(--piros); }
 .mk-vezeto { font-size: 15px; color: var(--barna-2); margin: 0; }
 .mk-vezeto a { color: var(--piros); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
-.merfoldko figcaption { width: 0; min-width: 100%; font-family: var(--kez); font-size: 26px; color: var(--barna-2); padding-top: 6px; }
+.merfoldko figcaption { width: 0; min-width: 100%; text-wrap: balance; line-height: 1.2; font-family: var(--kez); font-size: 25px; color: var(--barna-2); padding-top: 6px; }
 .merfoldko .nagy-ev { font-family: var(--serif); font-size: clamp(48px, 7vw, 80px); font-weight: 700; font-style: italic; color: var(--piros); line-height: 1; }
 .merfoldko .szoveg { display: flex; flex-direction: column; gap: 14px; }
 .lapozo { display: flex; gap: 12px; margin-top: 8px; }
