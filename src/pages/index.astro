@@ -43,7 +43,7 @@ const jubileumKartyak = [
           <span class="hv-sor"><span class="hv-betuk" style="--k:1.5s">Bokréta</span></span>
         </span>
       </h1>
-      <span class="hv-al hv-be" style="--k:1.9s">A Brassói Magyar Egyetemisták Néptáncegyüttese</span>
+      <span class="hv-al hv-be" style="--k:1.9s">Brassói Magyar Egyetemisták Néptáncegyüttese</span>
       <a class="gomb hv-be" style="--k:2.2s" href="#tortenet">Fedezd fel az 50 évet</a>
     </div>
     <button type="button" class="hv-szunet" id="hv-szunet" aria-label="Háttérvideó megállítása" aria-pressed="false">
@@ -282,8 +282,10 @@ const jubileumKartyak = [
 <script>
   // Háttérvideó: jelenetfeliratok a montázs idővonalához igazítva (8 jelenet, 3,6 mp, 0,6 mp áttűnés)
   const JELENETEK = [
-    ['1991', 'Ünnepi műsor'], ['1992', 'Páros tánc'], ['1995', 'Emike és a Bokréta'], ['1996', 'Legényes'],
-    ['2003', 'Ez a kicsi szeglet'], ['Ma', 'Próba'], ['2026', 'Lélekindulás'], ['2026', 'Közös kör – minden nemzedék'],
+    ['1991','Ünnepi műsor'],['1992','Páros tánc'],['1995','Emike és a Bokréta'],['1996','Legényes'],
+    ['2001','Stúdióterem'],['2003','Ez a kicsi szeglet'],['2008','Széchenyi-bál, palotás'],['2012','Székelyderzs'],
+    ['2015','Etnovember'],['2016','Etnovember'],['2019','Március 15.'],
+    ['2026','Lélekindulás'],['2026','Közös kör – minden nemzedék']
   ];
   const LEPES = 3.0, HOSSZ = 3.6;
   const v = document.getElementById('hero-v') as HTMLVideoElement;
@@ -294,7 +296,7 @@ const jubileumKartyak = [
   const csendes = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let akt = -1;
   if (!csendes) {
-    v.src = innerWidth < 760 ? '/video/bokreta-hero-480.mp4' : '/video/bokreta-hero-720.mp4';
+    v.src = innerWidth < 760 ? '/video/bokreta-hero-720.mp4' : '/video/bokreta-hero-1080.mp4';
     v.play().catch(() => {});
   } else { document.documentElement.classList.add('csendes'); jel.hidden = true; szunet.hidden = true; }
   const frissit = () => {
