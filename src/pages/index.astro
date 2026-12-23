@@ -16,6 +16,17 @@ import vezetok from '../data/vezetok.json';
 
 // Ami piszkozat vagy hiányos, az nem jelenik meg (a JSON-ban "piszkozat": true).
 const merfoldkovek = tortenet.filter((e) => !e.piszkozat && e.ev && e.szoveg);
+// Kik vezették az együttest abban a tanévben (a vezetőlistából, automatikusan)
+function vezetokTanev(ev?: number) {
+  if (!ev) return [];
+  const nevek: string[] = [];
+  for (const v of vezetok) {
+    if (v.kategoria !== 'egyuttes') continue;
+    const [k, z] = v.idoszak.split('–').map((x: string) => parseInt(x));
+    if (k <= ev && (isNaN(z) || z > ev)) nevek.push(...v.nevek);
+  }
+  return [...new Set(nevek)];
+}
 const kiemelt = fotok.filter((f) => f.kezdolap);
 const film = videok.find((v) => v.tipus === 'film' && v.youtube);
 const keszVideok = videok.filter((v) => v.youtube && v.tipus !== 'film');
@@ -77,14 +88,24 @@ const jubileumKartyak = [
       <div class="merfoldko" id={`mk-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`} hidden={i !== 0}>
         <figure>
           <div class="kepdoboz">
-            {e.kep && <Image src={kep(e.kep)} alt={e.cim} widths={[600, 1200]} sizes="(max-width: 800px) 92vw, 640px" style={`object-fit:${e.illesztes}`} />}
+            {e.kepek.map((k, j) => (
+              <Image src={kep(k.kep)} alt={k.felirat || e.cim} widths={[600, 1200]} sizes="(max-width: 800px) 92vw, 640px" style={`object-fit:${k.illesztes}`} data-felirat={k.felirat} class={j === 0 ? 'aktiv' : ''} loading={i === 0 && j === 0 ? 'eager' : 'lazy'} />
+            ))}
           </div>
-          {e.felirat && <figcaption>{e.felirat}</figcaption>}
+          <figcaption>{e.kepek[0]?.felirat}</figcaption>
+          {e.kepek.length > 1 && (
+            <div class="kep-pottyok">
+              {e.kepek.map((k, j) => <button type="button" data-kep={j} aria-label={`${j + 1}. kép: ${k.felirat}`} class={j === 0 ? 'aktiv' : ''}></button>)}
+            </div>
+          )}
         </figure>
         <div class="szoveg">
           <span class="nagy-ev">{e.ev}</span>
           <h3>{e.cim}</h3>
           <p class="lead">{e.szoveg}</p>
+          {vezetokTanev(e.tanev).length > 0 && (
+            <p class="mk-vezeto">Akkor vezette: {vezetokTanev(e.tanev).map((n, j) => <>{j > 0 && ', '}<a href={`/bokretasok/?q=${encodeURIComponent(n)}`}>{n}</a></>)}</p>
+          )}
           <div class="lapozo">
             <button type="button" data-lep="-1" aria-label="Előző mérföldkő"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
             <button type="button" class="kov" data-lep="1" aria-label="Következő mérföldkő"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
@@ -260,6 +281,21 @@ const jubileumKartyak = [
 
 <script>
   const fulek = [...document.querySelectorAll<HTMLButtonElement>('.idovonal-fulek [role="tab"]')];
+  document.querySelectorAll<HTMLElement>('.merfoldko figure').forEach((fig) => {
+    const kepek = [...fig.querySelectorAll<HTMLElement>('.kepdoboz img')];
+    const pottyok = [...fig.querySelectorAll<HTMLButtonElement>('.kep-pottyok button')];
+    const cap = fig.querySelector('figcaption');
+    const mutat = (n: number) => {
+      kepek.forEach((k, j) => k.classList.toggle('aktiv', j === n));
+      pottyok.forEach((p, j) => p.classList.toggle('aktiv', j === n));
+      if (cap) cap.textContent = kepek[n].dataset.felirat || '';
+    };
+    pottyok.forEach((p, j) => p.addEventListener('click', () => mutat(j)));
+    if (kepek.length > 1) fig.querySelector('.kepdoboz')?.addEventListener('click', () => {
+      const n = kepek.findIndex((k) => k.classList.contains('aktiv'));
+      mutat((n + 1) % kepek.length);
+    });
+  });
   const panelek = [...document.querySelectorAll<HTMLElement>('.merfoldko')];
   let akt = 0;
   const valt = (i: number, fokusz = false) => {

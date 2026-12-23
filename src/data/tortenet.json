@@ -1,108 +1,180 @@
 [
-  {
-    "ev": "1976",
-    "rovid": "Alapítás",
-    "cim": "Megalakul a Bokréta",
+ {
+  "ev": "1976",
+  "rovid": "Alapítás",
+  "cim": "Megalakul a Bokréta",
+  "tanev": 1976,
+  "kepek": [
+   {
     "kep": "alapitok.jpg",
-    "illesztes": "cover",
-    "felirat": "Az alapítók – a kép alján a neveik",
-    "szoveg": "Brassói magyar egyetemisták megalapítják az együttest. A tagság az egyetemi évekhez kötődik: aki végzett, továbbadta a helyét az új diákoknak.",
-    "piszkozat": false
-  },
-  {
-    "ev": "1970-es évek",
-    "rovid": "Cîntarea României",
-    "cim": "Második hely az országos versenyen",
-    "kep": "archiv-utcai-tanc.jpg",
-    "illesztes": "cover",
-    "felirat": "Utcai tánc – archív felvétel",
-    "szoveg": "Az alapító csapat a Cîntarea României versenyen 2. helyezést ér el, egy tag pedig egyéni szólóénekben is helyezett lesz.",
-    "piszkozat": false
-  },
-  {
-    "ev": "",
-    "rovid": "Repülj madár, repülj",
-    "cim": "„Repülj madár, repülj” – bemutató",
+    "illesztes": "contain",
+    "felirat": "Az alapítók – a kép alján a neveik"
+   }
+  ],
+  "szoveg": "Brassói magyar egyetemisták megalapítják az együttest. A tagság az egyetemi évekhez kötődik: aki végzett, továbbadta a helyét az új diákoknak.",
+  "piszkozat": false
+ },
+ {
+  "ev": "1976–80",
+  "rovid": "Repülj madár, repülj",
+  "cim": "Az első nagy bemutató",
+  "tanev": 1977,
+  "kepek": [
+   {
     "kep": "plakat-repulj-madar.jpg",
     "illesztes": "contain",
-    "felirat": "Az előadás plakátja",
-    "szoveg": "Bemutatja: Tánczos András. Koreográfia és rendezés: Kelemen Dénes, a zenekart vezényli: Darvas Béla.",
-    "piszkozat": true,
-    "hianyzik": "Évszám és pár mondat az előadásról"
-  },
-  {
-    "ev": "1988",
-    "rovid": "Járd ki lábam…",
-    "cim": "„Járd ki lábam…” a Kultúrpalotában",
+    "felirat": "A kétnyelvű plakát: Pasărea-n zbor – Repülj madár, repülj"
+   }
+  ],
+  "szoveg": "A Diákművelődési Ház bemutatja a „Repülj madár, repülj” című műsort. Koreográfia és rendezés: Kelemen Dénes, a zenekart Darvas Béla vezényli, a bemondó Tánczos András. Ezekben az években az alapító csapat egy országos versenyen második helyezést ér el, egy tag pedig szólóénekben lesz helyezett.",
+  "piszkozat": false
+ },
+ {
+  "ev": "1987",
+  "rovid": "Laureátus Iașiban",
+  "cim": "II. díj és Laureátus cím",
+  "tanev": 1986,
+  "kepek": [
+   {
+    "kep": "diploma-1987.jpg",
+    "illesztes": "contain",
+    "felirat": "A diploma – Iași, 1987. április 24–26."
+   }
+  ],
+  "szoveg": "A Diákművelődési Ház magyar vegyes tánccsoportjaként a Bokréta a Cîntarea României fesztivál diákművészeti szekciójának országos döntőjén II. díjat és Laureátus címet nyer Iașiban.",
+  "piszkozat": false
+ },
+ {
+  "ev": "1988",
+  "rovid": "Járd ki lábam…",
+  "cim": "„Járd ki lábam…” a Kultúrpalotában",
+  "tanev": 1987,
+  "kepek": [
+   {
     "kep": "plakat-1988.jpg",
     "illesztes": "contain",
-    "felirat": "Kétnyelvű plakát, 1988. május 6.",
-    "szoveg": "A Bokréta önálló estje 1988. május 6-án, 19 órakor a brassói Kultúrpalotában.",
-    "piszkozat": false
-  },
-  {
-    "ev": "1989",
-    "rovid": "Rendszerváltás",
-    "cim": "Az 1989-es fordulat",
-    "kep": "",
+    "felirat": "Kétnyelvű plakát, 1988. május 6."
+   }
+  ],
+  "szoveg": "A Bokréta önálló estje 1988. május 6-án, 19 órakor a brassói Kultúrpalotában.",
+  "piszkozat": false
+ },
+ {
+  "ev": "1990–91",
+  "rovid": "Új korszak",
+  "cim": "Fordulat és új lendület",
+  "tanev": 1990,
+  "kepek": [
+   {
+    "kep": "vezetovaltas-domokos-tamas.jpg",
     "illesztes": "cover",
-    "felirat": "",
-    "szoveg": "",
-    "piszkozat": true,
-    "hianyzik": "Mit jelentett a rendszerváltás a Bokrétának – 2–3 mondat és egy fotó"
-  },
-  {
-    "ev": "1990-es évek",
-    "rovid": "Új lendület",
-    "cim": "Színes évek, saját zenekar",
-    "kep": "archiv-zenekar.jpg",
+    "felirat": "Domokos Tamás átveszi a vezetést"
+   },
+   {
+    "kep": "ivacson-laszlo-szolo.jpg",
+    "illesztes": "contain",
+    "felirat": "Ivácson László szólója"
+   },
+   {
+    "kep": "archiv-1991-unnepi.jpg",
     "illesztes": "cover",
-    "felirat": "Zenészek egy fellépés előtt",
-    "szoveg": "",
-    "piszkozat": true,
-    "hianyzik": "2–3 mondat a 90-es évekről: fesztiválok, turnék, zenekar"
-  },
-  {
-    "ev": "",
-    "rovid": "Évfordulók",
-    "cim": "10, 20, 25, 40 év",
-    "kep": "archiv-koccintas.jpg",
+    "felirat": "Ünnepi műsor a tévében, 1991. március 14."
+   }
+  ],
+  "szoveg": "A rendszerváltás után az együttes új lendülettel folytatja: Domokos Tamás, majd Ivácson László vezetésével. 1991 márciusában a Bokréta a televízió ünnepi műsorában is táncol.",
+  "piszkozat": false
+ },
+ {
+  "ev": "1990-es évek",
+  "rovid": "Tévében és színpadon",
+  "cim": "Tévében és színpadon",
+  "kepek": [
+   {
+    "kep": "archiv-1992-paros.jpg",
     "illesztes": "cover",
-    "felirat": "Ünneplés fellépés után",
-    "szoveg": "",
-    "piszkozat": true,
-    "hianyzik": "A korábbi kerek évfordulók: mikor, hol, kik voltak ott"
-  },
-  {
-    "ev": "2020–21",
-    "rovid": "Covid-időszak",
-    "cim": "Amikor nem lehetett táncolni",
-    "kep": "",
+    "felirat": "Páros tánc, 1992"
+   },
+   {
+    "kep": "archiv-1995-emike.jpg",
     "illesztes": "cover",
-    "felirat": "",
-    "szoveg": "",
-    "piszkozat": true,
-    "hianyzik": "Hogyan vészelte át az együttes a járványt, és hogyan indult újra"
-  },
-  {
-    "ev": "2026",
-    "rovid": "Ötven év",
-    "cim": "A jubileumi év",
+    "felirat": "Emike és a Bokréta, 1995"
+   }
+  ],
+  "szoveg": "A kilencvenes években a Bokréta rendszeresen szerepel a tévében és saját estekkel: közös műsor a Góbéval (1993), az Emike és a Bokréta (1995), ünnepi műsorok március 15-én. Ezek a felvételek ma az archívum kincsei.",
+  "piszkozat": false
+ },
+ {
+  "ev": "2003",
+  "rovid": "Ez a kicsi szeglet",
+  "cim": "„Ez a kicsi szeglet”",
+  "tanev": 2002,
+  "kepek": [
+   {
+    "kep": "archiv-2003-szeglet.jpg",
+    "illesztes": "cover",
+    "felirat": "Ez a kicsi szeglet, 2003"
+   }
+  ],
+  "szoveg": "2003-ból fennmaradt az „Ez a kicsi szeglet” című műsor felvétele: a Bokréta akkori nemzedéke színpadon.",
+  "piszkozat": false
+ },
+ {
+  "ev": "2008–2019",
+  "rovid": "Bálok, fesztiválok",
+  "cim": "Bálok, fesztiválok, ünnepi estek",
+  "kepek": [
+   {
+    "kep": "archiv-2008-palotas.jpg",
+    "illesztes": "cover",
+    "felirat": "Palotás a Széchenyi-bálon, 2008"
+   },
+   {
+    "kep": "archiv-2015-etnovember.jpg",
+    "illesztes": "cover",
+    "felirat": "Etnovember, 2015"
+   },
+   {
+    "kep": "archiv-2019-marc15.jpg",
+    "illesztes": "cover",
+    "felirat": "Március 15-i előadás, 2019"
+   }
+  ],
+  "szoveg": "Palotás a Széchenyi-bálon (2008), bokrétás bankettek, fellépés Székelyderzsen (2012), az Etnovember fesztiválon (2015, 2016) és nagy, egész estés előadás március 15-én (2019). Évről évre új egyetemisták lépnek be, és a tánc továbbadódik.",
+  "piszkozat": false
+ },
+ {
+  "ev": "2020–22",
+  "rovid": "Covid-időszak",
+  "cim": "Amikor nem volt hol táncolni",
+  "tanev": 2021,
+  "kepek": [
+   {
+    "kep": "covid-proba-templom.jpg",
+    "illesztes": "cover",
+    "felirat": "Próba a járvány idején"
+   }
+  ],
+  "szoveg": "A járvány alatt bezártak az egyetemek, és az együttes elveszítette az egyetemi próbatermét. Új helyet kellett keresni: egy ideig egy templom alagsorában próbáltak, hidegben, sok lánnyal és kevés fiúval, de a Bokréta nem adta fel.",
+  "piszkozat": false
+ },
+ {
+  "ev": "2026",
+  "rovid": "Ötven év",
+  "cim": "A jubileumi év",
+  "tanev": 2025,
+  "kepek": [
+   {
     "kep": "gala-finale.jpg",
     "illesztes": "cover",
-    "felirat": "Jubileumi gála, Redut",
-    "szoveg": "Borkóstolók öt városban, gála a Redutban, nagytalálkozó Deságon és a Csokorba kötve bemutatója.",
-    "piszkozat": false
-  },
-  {
-    "ev": "Ma",
-    "rovid": "A tánc folytatódik",
-    "cim": "A Bokréta ma",
+    "felirat": "Jubileumi gála, Redut"
+   },
+   {
     "kep": "mai-csapat-tel.jpg",
     "illesztes": "cover",
-    "felirat": "A mai csapat",
-    "szoveg": "",
-    "piszkozat": true,
-    "hianyzik": "Rövid bemutatás a mai együttesről: próbák, fellépések, hogyan lehet csatlakozni"
-  }
+    "felirat": "A mai csapat"
+   }
+  ],
+  "szoveg": "Borkóstolók öt városban, gála a Redutban, nagytalálkozó Deságon és a Csokorba kötve bemutatója. A Bokréta ma is egyetemistákból álló, élő együttes, és a tánc folytatódik.",
+  "piszkozat": false
+ }
 ]
