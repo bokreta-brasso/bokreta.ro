@@ -102,14 +102,23 @@ const nntNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 
       <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">{t('Lejátszási lista →')}</a>
     </div>
     <div class="videok">
-      {interjuk.map((v) => (
-        <div class={v.youtube ? 'video' : 'video hamarosan'}>
+      {interjuk.map((v, i) => (
+        <div class={v.youtube ? 'video' : 'video hamarosan'} hidden={i >= 6} data-tobb-interju={i >= 6 ? '' : undefined}>
           {v.youtube ? <YouTube id={v.youtube} cim={v.nev} /> : <span class="hamarosan-kep"><span>{t('Hamarosan')}</span></span>}
           <span class="v-cim">{v.nev}</span>
           {v.szerep && <span class="halvany">{v.szerep}</span>}
         </div>
       ))}
     </div>
+    {interjuk.length > 6 && (
+      <p class="tobb-foto"><button type="button" class="gomb gomb-vonal" id="osszesInterju">{t('Mind a {n} interjú ↓', { n: interjuk.length })}</button></p>
+    )}
+    <script>
+      document.getElementById('osszesInterju')?.addEventListener('click', (e) => {
+        document.querySelectorAll<HTMLElement>('[data-tobb-interju]').forEach((d) => (d.hidden = false));
+        (e.currentTarget as HTMLElement).parentElement!.remove();
+      });
+    </script>
   </section>
 
   <section class="sotet">
