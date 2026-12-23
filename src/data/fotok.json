@@ -1,34 +1,212 @@
 [
-  { "kep": "archiv-szinpadon-bartok.jpg", "felirat": "Színpadon, Bartók-portré alatt", "kategoria": "Archív", "kezdolap": true, "meret": "nagy" },
-  { "kep": "alapitok.jpg", "felirat": "Az alapítók", "kategoria": "Archív", "kezdolap": true, "meret": "magas" },
-  { "kep": "archiv-uton-hoban.jpg", "felirat": "Úton, hóban", "kategoria": "Archív", "kezdolap": true, "meret": "" },
-  { "kep": "archiv-koccintas.jpg", "felirat": "Egészségünkre!", "kategoria": "Archív", "kezdolap": true, "meret": "szeles" },
-  { "kep": "archiv-zenekar.jpg", "felirat": "A zenekar", "kategoria": "Archív", "kezdolap": true, "meret": "" },
-  { "kep": "plakat-1988.jpg", "felirat": "Plakát, 1988", "kategoria": "Archív", "kezdolap": true, "meret": "magas" },
-  { "kep": "archiv-utcai-tanc.jpg", "felirat": "Utcai tánc", "kategoria": "Archív", "kezdolap": true, "meret": "szeles" },
-  { "kep": "archiv-kartyaparti.jpg", "felirat": "Kártyaparti", "kategoria": "Archív", "kezdolap": true, "meret": "" },
-  { "kep": "archiv-nota-az-asztalnal.jpg", "felirat": "Nóta az asztalnál", "kategoria": "Archív", "kezdolap": false, "meret": "szeles" },
-  { "kep": "plakat-repulj-madar.jpg", "felirat": "„Repülj madár, repülj”", "kategoria": "Archív", "kezdolap": false, "meret": "magas" },
-  { "kep": "bokretas-eskuvo.jpg", "felirat": "Bokrétás esküvő", "kategoria": "Archív", "kezdolap": false, "meret": "" },
-
-  { "kep": "borkostolo-koszonto.jpg", "felirat": "Köszöntő a borkóstolón", "kategoria": "Borkóstolók", "kezdolap": true, "meret": "szeles" },
-  { "kep": "borkostolo-elso-pohar.jpg", "felirat": "Az első pohár", "kategoria": "Borkóstolók", "kezdolap": false, "meret": "magas" },
-  { "kep": "borkostolo-mai-csapat.jpg", "felirat": "A mai csapat a pult mögött", "kategoria": "Borkóstolók", "kezdolap": false, "meret": "" },
-  { "kep": "borkostolo-tortenetek.jpg", "felirat": "Történetek a régi időkből", "kategoria": "Borkóstolók", "kezdolap": false, "meret": "" },
-  { "kep": "borkostolo-figyelo.jpg", "felirat": "Figyelő tekintetek", "kategoria": "Borkóstolók", "kezdolap": false, "meret": "szeles" },
-  { "kep": "borkostolo-borsor.jpg", "felirat": "A borsor", "kategoria": "Borkóstolók", "kezdolap": false, "meret": "" },
-
-  { "kep": "gala-legenyes.jpg", "felirat": "Legényes a jubileumi gálán", "kategoria": "Gála", "kezdolap": true, "meret": "nagy" },
-  { "kep": "gala-finale.jpg", "felirat": "Finálé, Redut 2026", "kategoria": "Gála", "kezdolap": true, "meret": "szeles" },
-  { "kep": "gala-forgos.jpg", "felirat": "Forgós a reflektorfényben", "kategoria": "Gála", "kezdolap": true, "meret": "" },
-  { "kep": "gala-meghajlas.jpg", "felirat": "Meghajlás, október 1.", "kategoria": "Gála", "kezdolap": true, "meret": "" },
-
-  { "kep": "desag-csoportkep.jpg", "felirat": "Mindannyian, Deság 2026", "kategoria": "Deság", "kezdolap": true, "meret": "nagy" },
-  { "kep": "desag-kortanc.jpg", "felirat": "Körtánc Deságon", "kategoria": "Deság", "kezdolap": true, "meret": "magas" },
-  { "kep": "desag-legenyes.jpg", "felirat": "Legényes a nagytalálkozón", "kategoria": "Deság", "kezdolap": true, "meret": "szeles" },
-  { "kep": "desag-zeneszek.jpg", "felirat": "A zenészek", "kategoria": "Deság", "kezdolap": false, "meret": "magas" },
-  { "kep": "desag-jubileumi-tabla.jpg", "felirat": "Az Arany Jubileum tábla előtt", "kategoria": "Deság", "kezdolap": true, "meret": "szeles" },
-
-  { "kep": "mai-csapat-tel.jpg", "felirat": "A mai csapat, télen", "kategoria": "Ma", "kezdolap": true, "meret": "" },
-  { "kep": "bokreta-stand.jpg", "felirat": "Bokréta-stand", "kategoria": "Ma", "kezdolap": true, "meret": "szeles" }
+  {
+    "kep": "archiv-szinpadon-bartok.jpg",
+    "felirat": "Színpadon, Bartók-portré alatt",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": "nagy"
+  },
+  {
+    "kep": "alapitok.jpg",
+    "felirat": "Az alapítók",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": "magas"
+  },
+  {
+    "kep": "archiv-uton-hoban.jpg",
+    "felirat": "Úton, hóban",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "archiv-koccintas.jpg",
+    "felirat": "Egészségünkre!",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "archiv-zenekar.jpg",
+    "felirat": "A zenekar",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "plakat-1988.jpg",
+    "felirat": "Plakát, 1988",
+    "kategoria": "Archív",
+    "kezdolap": false,
+    "meret": "magas"
+  },
+  {
+    "kep": "archiv-utcai-tanc.jpg",
+    "felirat": "Utcai tánc",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": "szeles"
+  },
+  {
+    "kep": "archiv-kartyaparti.jpg",
+    "felirat": "Kártyaparti",
+    "kategoria": "Archív",
+    "kezdolap": false,
+    "meret": ""
+  },
+  {
+    "kep": "archiv-1991-unnepi.jpg",
+    "felirat": "Halászbástya, 1991",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": "szeles"
+  },
+  {
+    "kep": "archiv-1992-paros.jpg",
+    "felirat": "Hajókirándulás, 1992",
+    "kategoria": "Archív",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "archiv-nota-az-asztalnal.jpg",
+    "felirat": "Nóta az asztalnál",
+    "kategoria": "Archív",
+    "kezdolap": false,
+    "meret": "szeles"
+  },
+  {
+    "kep": "plakat-repulj-madar.jpg",
+    "felirat": "„Repülj madár, repülj”",
+    "kategoria": "Archív",
+    "kezdolap": false,
+    "meret": "magas"
+  },
+  {
+    "kep": "bokretas-eskuvo.jpg",
+    "felirat": "Bokrétás esküvő",
+    "kategoria": "Archív",
+    "kezdolap": false,
+    "meret": ""
+  },
+  {
+    "kep": "borkostolo-koszonto.jpg",
+    "felirat": "Köszöntő a borkóstolón",
+    "kategoria": "Borkóstolók",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "borkostolo-elso-pohar.jpg",
+    "felirat": "Az első pohár",
+    "kategoria": "Borkóstolók",
+    "kezdolap": false,
+    "meret": "magas"
+  },
+  {
+    "kep": "borkostolo-mai-csapat.jpg",
+    "felirat": "A mai csapat a pult mögött",
+    "kategoria": "Borkóstolók",
+    "kezdolap": false,
+    "meret": ""
+  },
+  {
+    "kep": "borkostolo-tortenetek.jpg",
+    "felirat": "Történetek a régi időkből",
+    "kategoria": "Borkóstolók",
+    "kezdolap": false,
+    "meret": ""
+  },
+  {
+    "kep": "borkostolo-figyelo.jpg",
+    "felirat": "Figyelő tekintetek",
+    "kategoria": "Borkóstolók",
+    "kezdolap": false,
+    "meret": "szeles"
+  },
+  {
+    "kep": "borkostolo-borsor.jpg",
+    "felirat": "A borsor",
+    "kategoria": "Borkóstolók",
+    "kezdolap": false,
+    "meret": ""
+  },
+  {
+    "kep": "gala-legenyes.jpg",
+    "felirat": "Legényes a jubileumi gálán",
+    "kategoria": "Gála",
+    "kezdolap": true,
+    "meret": "nagy"
+  },
+  {
+    "kep": "gala-finale.jpg",
+    "felirat": "Finálé, Redut 2026",
+    "kategoria": "Gála",
+    "kezdolap": false,
+    "meret": "szeles"
+  },
+  {
+    "kep": "gala-forgos.jpg",
+    "felirat": "Forgós a reflektorfényben",
+    "kategoria": "Gála",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "gala-meghajlas.jpg",
+    "felirat": "Meghajlás, október 1.",
+    "kategoria": "Gála",
+    "kezdolap": false,
+    "meret": ""
+  },
+  {
+    "kep": "desag-csoportkep.jpg",
+    "felirat": "Mindannyian, Deság 2026",
+    "kategoria": "Deság",
+    "kezdolap": false,
+    "meret": "nagy"
+  },
+  {
+    "kep": "desag-kortanc.jpg",
+    "felirat": "Körtánc Deságon",
+    "kategoria": "Deság",
+    "kezdolap": true,
+    "meret": "magas"
+  },
+  {
+    "kep": "desag-legenyes.jpg",
+    "felirat": "Legényes a nagytalálkozón",
+    "kategoria": "Deság",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "desag-zeneszek.jpg",
+    "felirat": "A zenészek",
+    "kategoria": "Deság",
+    "kezdolap": false,
+    "meret": "magas"
+  },
+  {
+    "kep": "desag-jubileumi-tabla.jpg",
+    "felirat": "Az Arany Jubileum tábla előtt",
+    "kategoria": "Deság",
+    "kezdolap": true,
+    "meret": ""
+  },
+  {
+    "kep": "mai-csapat-tel.jpg",
+    "felirat": "A mai csapat, télen",
+    "kategoria": "Ma",
+    "kezdolap": false,
+    "meret": ""
+  },
+  {
+    "kep": "bokreta-stand.jpg",
+    "felirat": "Bokréta-stand",
+    "kategoria": "Ma",
+    "kezdolap": false,
+    "meret": "szeles"
+  }
 ]

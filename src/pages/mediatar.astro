@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import Alap from '../layouts/Alap.astro';
 import Fotofal from '../components/Fotofal.astro';
 import YouTube from '../components/YouTube.astro';
-import { kep } from '../lib/kepek';
+import { kep, mappaKepei } from '../lib/kepek';
+import MediaGaleria from '../components/MediaGaleria.astro';
+import media from '../data/mediatar.json';
 import site from '../data/site.json';
 import fotok from '../data/fotok.json';
 import videok from '../data/videok.json';
@@ -14,15 +16,48 @@ const keszVideok = [
   ...videok.filter((v) => v.youtube).map((v) => ({ cim: v.cim, leiras: v.leiras, youtube: v.youtube })),
 ];
 const keszInterjuk = interjuk.filter((i) => i.youtube);
+const galeriak = media.galeriak.map((g) => ({
+  ...g,
+  elemek: g.forras === 'fotok'
+    ? fotok.filter((f) => g.kategoriak?.includes(f.kategoria)).map((f) => ({ kep: kep(f.kep), felirat: f.felirat }))
+    : mappaKepei(g.mappa!).map((k) => ({ kep: k.kep })),
+})).filter((g) => g.elemek.length > 0);
+const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
 ---
 <Alap cim="Médiatár – fotók, videók, albumok" leiras="A Bokréta fotói, videói és albumai egy helyen: archív képek 1976-tól, a jubileumi év borkóstolói, gálája és nagytalálkozója." ogKep="archiv-szinpadon-bartok.jpg">
   <section class="kont szakasz">
     <div class="fej" style="max-width:760px">
       <span class="felso">Médiatár</span>
       <h1 style="font-size:clamp(40px,7vw,64px)">Fotók, videók, albumok</h1>
-      <p class="lead">Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.</p>
+      <p class="lead">{osszesFoto} válogatott fotó ötven évből. Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.</p>
     </div>
-    <Fotofal fotok={fotok} galeria="mediatar" />
+    <div class="media-fulek" role="tablist" aria-label="Események">
+      {galeriak.map((g, i) => (
+        <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`galeria-${g.id}`} data-fül={g.id}>
+          <span class="mf-cim">{g.cim}</span><span class="mf-db">{g.elemek.length}</span>
+        </button>
+      ))}
+    </div>
+    {galeriak.map((g, i) => (
+      <div class="media-blokk" data-blokk={g.id} hidden={i !== 0}>
+        <div class="media-fej">
+          <p class="halvany">{g.alcim} · {g.elemek.length} válogatott fotó</p>
+          {g.osszesLink && <a class="gomb gomb-vonal" href={g.osszesLink} target="_blank" rel="noopener">Az összes fotó →</a>}
+        </div>
+        <MediaGaleria id={g.id} elemek={g.elemek} />
+      </div>
+    ))}
+    <script>
+      const fulek = [...document.querySelectorAll<HTMLButtonElement>('.media-fulek button')];
+      const valt = (id: string, push = true) => {
+        fulek.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.fül === id)));
+        document.querySelectorAll<HTMLElement>('[data-blokk]').forEach((d) => (d.hidden = d.dataset.blokk !== id));
+        if (push) history.replaceState(null, '', `#${id}`);
+      };
+      fulek.forEach((b) => b.addEventListener('click', () => valt(b.dataset.fül!)));
+      const h = location.hash.slice(1);
+      if (fulek.some((b) => b.dataset.fül === h)) valt(h, false);
+    </script>
   </section>
 
   <section id="videok" class="puder">

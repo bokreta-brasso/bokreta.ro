@@ -160,7 +160,20 @@ button { font: inherit; }
 .kartyak { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .kartya { display: flex; flex-direction: column; text-decoration: none; color: #fff; background: #2E2320; border: 1px solid #5E4A44; overflow: hidden; transition: border-color .2s, transform .2s; }
 .kartya:hover { border-color: var(--piros); color: #fff; transform: translateY(-3px); }
-.kartya img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.kartya .k-media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #1c1513; }
+.kartya .k-dia, .kartya .k-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s, transform 6s ease-out; }
+.kartya .k-dia.aktiv { opacity: 1; }
+.kartya.megy .k-dia.aktiv { transform: scale(1.12); }
+.kartya.megy .k-video { opacity: 1; }
+.kartya .k-lejatszas { position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; transition: opacity .3s; }
+.kartya.megy .k-lejatszas { opacity: 0; }
+.kartya .k-szamok { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+.kartya .k-szamok span { font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(216,30,37,.18); color: #FFD9DA; border: 1px solid rgba(240,138,142,.35); }
+.boraszat { margin-top: 18px; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border: 1px solid #5E4A44; background: linear-gradient(90deg, rgba(142,16,21,.35), rgba(46,35,32,.6)); color: #F3E7E1; text-decoration: none; font-size: 15px; transition: border-color .2s; }
+.boraszat:hover { border-color: var(--rozsa); color: #fff; }
+.boraszat .b-ikon { font-size: 22px; }
+.boraszat .b-link { margin-left: auto; white-space: nowrap; color: var(--rozsa); font-weight: 700; }
+@media (max-width: 600px) { .boraszat { flex-wrap: wrap; } .boraszat .b-link { margin-left: 0; } }
 .kartya .k-szoveg { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
 .kartya .mikor { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--rozsa); }
 .kartya .k-cim { font-family: var(--serif); font-size: 23px; font-weight: 600; }
@@ -287,6 +300,7 @@ td.nev { font-weight: 700; }
 .lablec-logo { display: flex; align-items: center; gap: 18px; }
 .lablec-logo img { height: 80px; width: auto; }
 .kartya .poszter { object-position: 0 50%; }
+@media (prefers-reduced-motion: reduce) { .kartya .k-dia, .kartya .k-video { transition: none; } }
 @media (max-width: 600px) {
   .szamok .kont { grid-template-columns: 1fr 1fr; }
   .szamok b { font-size: 38px; }
@@ -365,3 +379,18 @@ td.nev { font-weight: 700; }
   .hv-arnyek { background: linear-gradient(0deg, rgba(20,14,12,.9) 0%, rgba(20,14,12,.5) 40%, rgba(20,14,12,0) 70%); }
   .hv-jelenet { font-size: 12px; } .hv-jelenet b { font-size: 16px; }
 }
+.gomb.gomb-vonal { background: transparent; color: var(--piros-szoveg); }
+.gomb.gomb-vonal:hover { background: var(--piros); color: #fff; }
+.video.hamarosan .v-cim { color: var(--halvany); }
+.hamarosan-kep { display: grid; place-items: center; aspect-ratio: 16 / 9; background: repeating-linear-gradient(135deg, var(--krem-vilagos) 0 14px, var(--puder) 14px 28px); border: 1px dashed var(--vonal); }
+.hamarosan-kep span { font-family: var(--kez); font-size: 28px; color: var(--barna-2); background: var(--krem-vilagos); padding: 2px 14px; border-radius: 999px; }
+/* Médiatár fülek */
+.media-fulek { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; }
+.media-fulek button { display: inline-flex; align-items: center; gap: 10px; border: 2px solid var(--barna); background: var(--krem-vilagos); color: var(--barna); border-radius: 999px; padding: 8px 16px 8px 20px; font: inherit; font-weight: 700; cursor: pointer; transition: all .2s; }
+.media-fulek .mf-db { font-size: 12.5px; background: var(--puder); color: var(--barna-2); border-radius: 999px; padding: 2px 9px; }
+.media-fulek button:hover { border-color: var(--piros); }
+.media-fulek [aria-selected='true'] { background: var(--piros); border-color: var(--piros); color: #fff; box-shadow: 0 6px 16px rgba(216,30,37,.25); }
+.media-fulek [aria-selected='true'] .mf-db { background: rgba(255,255,255,.25); color: #fff; }
+.media-fej { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.media-fej p { margin: 0; }
+.media-blokk[hidden] { display: none; }

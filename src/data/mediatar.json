@@ -1,0 +1,37 @@
+{
+  "bevezeto": "Válogatás ötven év fotóiból. Kattints egy képre a nagyításhoz; a nyilakkal vagy húzással lapozhatsz.",
+  "galeriak": [
+    {
+      "id": "archiv",
+      "cim": "Archív",
+      "alcim": "1976-tól napjainkig",
+      "forras": "fotok",
+      "kategoriak": [
+        "Archív",
+        "Ma"
+      ],
+      "osszesLink": ""
+    },
+    {
+      "id": "borkostolok",
+      "cim": "Borkóstolók",
+      "alcim": "2026. augusztus · öt város, Czirmai Family Winery",
+      "mappa": "mediatar/bork",
+      "osszesLink": ""
+    },
+    {
+      "id": "gala",
+      "cim": "Gála",
+      "alcim": "2026. október 1. · Redut, Brassó",
+      "mappa": "mediatar/gala",
+      "osszesLink": ""
+    },
+    {
+      "id": "desag",
+      "cim": "Deság",
+      "alcim": "2026. október 16–18. · nagytalálkozó",
+      "mappa": "mediatar/desag",
+      "osszesLink": ""
+    }
+  ]
+}

@@ -1,10 +1,29 @@
 [
   {
-    "nev": "Ivacsony László",
-    "szerep": "Vezető · 1990–1993",
-    "youtube": "n6SczqXp6eE",
+    "nev": "Kelemen-Fehér Dénes és Éva",
+    "szerep": "Alapítók · 1976–1980",
+    "youtube": "edx4pyczQYE",
     "tagok": [
-      "Ivácson László"
+      "Kelemen Dénes",
+      "Fehér Éva"
+    ]
+  },
+  {
+    "nev": "Bálint Ferenc",
+    "szerep": "Rendező, filmes · 1976 óta",
+    "youtube": "338d9y5NgtM",
+    "tagok": [
+      "Bálint Ferenc"
+    ]
+  },
+  {
+    "nev": "A Bokréta zenészei II.",
+    "szerep": "Darvas Béla, Simon Csaba, Dászkel László",
+    "youtube": "",
+    "tagok": [
+      "Simon Csaba",
+      "Dászkel László",
+      "Darvas Béla"
     ]
   },
   {
@@ -18,49 +37,8 @@
     ]
   },
   {
-    "nev": "Bálint Ferenc",
-    "szerep": "Rendező, filmes · 1976 óta",
-    "youtube": "338d9y5NgtM",
-    "tagok": [
-      "Bálint Ferenc"
-    ]
-  },
-  {
-    "nev": "Magyar Árpád",
-    "szerep": "Táncos · 2010–2013",
-    "youtube": "RBknhkAqYAw",
-    "tagok": [
-      "Magyar Árpád"
-    ]
-  },
-  {
-    "nev": "Lőrincz Anna",
-    "szerep": "Vezető",
-    "youtube": "BVTs_TDcuHY",
-    "tagok": [
-      "Palkó Anna-Mária"
-    ]
-  },
-  {
-    "nev": "Vitályos Dorottya",
-    "szerep": "",
-    "youtube": "",
-    "tagok": [
-      "Vitályos Dorottya"
-    ]
-  },
-  {
-    "nev": "Kelemen-Fehér Dénes és Éva",
-    "szerep": "Alapítók · 1976–1980",
-    "youtube": "edx4pyczQYE",
-    "tagok": [
-      "Kelemen Dénes",
-      "Fehér Éva"
-    ]
-  },
-  {
     "nev": "Domokos Tamás és Ilona",
-    "szerep": "",
+    "szerep": "Vezető · 1990–1991",
     "youtube": "",
     "tagok": [
       "Domokos Tamás",
@@ -68,12 +46,27 @@
     ]
   },
   {
-    "nev": "Balázs Nándor és Benedek Zsófia",
-    "szerep": "",
-    "youtube": "",
+    "nev": "Ivácson László",
+    "szerep": "Vezető · 1990–1993",
+    "youtube": "n6SczqXp6eE",
     "tagok": [
-      "Balázs Nándor",
-      "Benedek Zsófia"
+      "Ivácson László"
+    ]
+  },
+  {
+    "nev": "Fazakas Levente",
+    "szerep": "Zenekarvezető",
+    "youtube": "G--nNlEKLl8",
+    "tagok": [
+      "Fazakas Levente"
+    ]
+  },
+  {
+    "nev": "Lőrincz Anna",
+    "szerep": "Vezető · 2006–2007",
+    "youtube": "BVTs_TDcuHY",
+    "tagok": [
+      "Palkó Anna-Mária"
     ]
   },
   {
@@ -86,21 +79,28 @@
     ]
   },
   {
-    "nev": "A Bokréta zenészei II.",
-    "szerep": "",
-    "youtube": "",
+    "nev": "Magyar Árpád",
+    "szerep": "Táncos · 2010–2013",
+    "youtube": "RBknhkAqYAw",
     "tagok": [
-      "Simon Csaba",
-      "Dászkel László",
-      "Darvas Béla"
+      "Magyar Árpád"
     ]
   },
   {
-    "nev": "Fazakas Levente",
-    "szerep": "Zenekarvezető",
-    "youtube": "G--nNlEKLl8",
+    "nev": "Vitályos Dorottya",
+    "szerep": "Vezető · 2021–2022",
+    "youtube": "",
     "tagok": [
-      "Fazakas Levente"
+      "Vitályos Dorottya"
+    ]
+  },
+  {
+    "nev": "Balázs Nándor és Benedek Zsófia",
+    "szerep": "",
+    "youtube": "",
+    "tagok": [
+      "Balázs Nándor",
+      "Benedek Zsófia"
     ]
   }
 ]

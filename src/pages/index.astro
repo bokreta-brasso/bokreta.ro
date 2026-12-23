@@ -18,15 +18,16 @@ import vezetok from '../data/vezetok.json';
 const merfoldkovek = tortenet.filter((e) => !e.piszkozat && e.ev && e.szoveg);
 const kiemelt = fotok.filter((f) => f.kezdolap);
 const film = videok.find((v) => v.tipus === 'film' && v.youtube);
-const keszVideok = videok.filter((v) => v.youtube && v.tipus !== 'film');
+const elozetes = videok.find((v) => v.tipus === 'elozetes' && v.youtube);
+const keszVideok = videok.filter((v) => v.youtube && v.tipus !== 'film' && v.tipus !== 'elozetes');
 const keszInterjuk = interjuk.filter((i) => i.youtube);
 const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
 
 const jubileumKartyak = [
-  { mikor: 'Augusztus 19–30.', cim: 'Borkóstolók', kep: 'borkostolo-koszonto.jpg', link: '/otven-ev/#borkostolok', szoveg: 'Öt erdélyi városban koccintottunk a Bokrétára a Czirmai Family Winery Küküllő-menti boraival.' },
-  { mikor: 'Október 1.', cim: 'Jubileumi gála', kep: 'gala-legenyes.jpg', link: '/otven-ev/#gala', szoveg: 'Telt házas ünnepi est a brassói Redutban, a Heveder zenekarral.' },
-  { mikor: 'Október 16–18.', cim: 'Desági nagytalálkozó', kep: 'desag-csoportkep.jpg', link: '/otven-ev/#desag', szoveg: 'Három nap Deságon, a Bokréta minden nemzedékével. Erre a hétvégére esett a film premierje is.' },
-  { mikor: 'Október 17. · November 14.', cim: 'Csokorba kötve', kep: 'csokorba-kotve-borito.jpg', link: '/otven-ev/#film', szoveg: 'A jubileumi dokumentumfilm premierje Deságon, majd vetítés Sepsiszentgyörgyön, a 36. NNT keretében.' },
+  { mikor: 'Augusztus 19–30.', cim: 'Borkóstolók', kep: 'borkostolo-koszonto.jpg', diak: ['borkostolo-elso-pohar.jpg', 'borkostolo-tortenetek.jpg'], szamok: ['5 város', '5 bor', '90 vendég'], link: '/otven-ev/#borkostolok', szoveg: 'Öt erdélyi városban koccintottunk a Bokrétára a Czirmai Family Winery Küküllő-menti boraival.' },
+  { mikor: 'Október 1.', cim: 'Jubileumi gála', kep: 'gala-legenyes.jpg', video: '/video/jub-gala.mp4', szamok: ['350 néző', 'telt ház'], link: '/otven-ev/#gala', szoveg: 'Ünnepi est a brassói Redutban, a Heveder zenekarral.' },
+  { mikor: 'Október 16–18.', cim: 'Desági nagytalálkozó', kep: 'mediatar/desag/desag-278.jpg', diak: ['mediatar/desag/desag-326.jpg', 'mediatar/desag/desag-374.jpg'], szamok: ['170+ résztvevő', '3 nap'], link: '/otven-ev/#desag', szoveg: 'A Bokréta minden nemzedéke egy helyen. Erre a hétvégére esett a film premierje is.' },
+  { mikor: 'Október 17. · November 14.', cim: 'Csokorba kötve', kep: 'mediatar/desag/desag-268.jpg', video: '/video/jub-film.mp4', szamok: ['2 vetítés', '12 interjú'], link: '/otven-ev/#film', szoveg: 'A jubileumi dokumentumfilm premierje Deságon, majd vetítés Sepsiszentgyörgyön, a 36. NNT keretében.' },
 ];
 ---
 <Alap>
@@ -111,16 +112,27 @@ const jubileumKartyak = [
       </div>
       <div class="kartyak">
         {jubileumKartyak.map((k) => (
-          <a class="kartya" href={k.link}>
-            <Image src={kep(k.kep)} alt="" widths={[400, 800]} sizes="(max-width: 600px) 92vw, 300px" class={k.kep.startsWith("csokorba") ? "poszter" : undefined} />
+          <a class="kartya" href={k.link} data-media={k.video ? 'video' : 'diak'}>
+            <span class="k-media">
+              <Image src={kep(k.kep)} alt="" widths={[400, 800]} sizes="(max-width: 600px) 92vw, 300px" class={`k-dia aktiv ${k.kep.startsWith('csokorba') ? 'poszter' : ''}`} />
+              {k.diak?.map((d) => <Image src={kep(d)} alt="" widths={[400, 800]} sizes="(max-width: 600px) 92vw, 300px" class="k-dia" loading="lazy" />)}
+              {k.video && <video class="k-video" src={k.video} muted loop playsinline preload="none" aria-hidden="true"></video>}
+              {k.video && <span class="k-lejatszas" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>}
+            </span>
             <span class="k-szoveg">
               <span class="mikor">{k.mikor}</span>
               <span class="k-cim">{k.cim}</span>
+              <span class="k-szamok">{k.szamok.map((x) => <span>{x}</span>)}</span>
               <p>{k.szoveg}</p>
             </span>
           </a>
         ))}
       </div>
+      <a class="boraszat" href="https://czwine.ro/" target="_blank" rel="noopener">
+        <span class="b-ikon" aria-hidden="true">🍷</span>
+        <span>A jubileumi borkóstolók borait a <b>Czirmai Family Winery</b> adta. Tulajdonosa, Czirmai Levente maga is bokrétás.</span>
+        <span class="b-link">czwine.ro →</span>
+      </a>
     </div>
   </section>
 
@@ -139,7 +151,9 @@ const jubileumKartyak = [
     <div class="kont szakasz">
       <div class="film">
         <div class="borito">
-          {film ? (
+          {elozetes ? (
+            <YouTube id={elozetes.youtube} cim={elozetes.cim} />
+          ) : film ? (
             <YouTube id={film.youtube} cim={film.cim} poszter="csokorba-kotve-borito.jpg" />
           ) : (
             <Image src={kep('csokorba-kotve-borito.jpg')} alt="Csokorba kötve – a Bokréta 50 éves jubileumi dokumentumfilmje" widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
@@ -151,23 +165,23 @@ const jubileumKartyak = [
           <p class="idezet">{jub.film.idezet}</p>
           <p class="lead">Alapítók, zenészek, táncosok és a Bokrétában született családok mesélnek arról, mit jelent nekik az együttes.</p>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-            <a class="gomb" href="/otven-ev/#film">A film története</a>
-            <a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">A teljes interjúk a YouTube-on →</a>
+            {film && <a class="gomb" href={`https://www.youtube.com/watch?v=${film.youtube}`} target="_blank" rel="noopener">▶ A teljes film</a>}
+            <a class="gomb gomb-vonal" href="/otven-ev/#film">A film története</a>
           </div>
           <span class="halvany" style="font-size:14px">Készítette: {jub.film.keszitette}</span>
         </div>
       </div>
 
-      {keszInterjuk.length > 0 && (
+      {interjuk.length > 0 && (
         <div style="margin-top:56px">
           <div class="fej-sor" style="margin-bottom:20px">
             <h3>A teljes interjúk</h3>
             <a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">Lejátszási lista →</a>
           </div>
           <div class="videok">
-            {keszInterjuk.map((it) => (
-              <div class="video">
-                <YouTube id={it.youtube} cim={it.nev} />
+            {interjuk.map((it) => (
+              <div class={`video ${it.youtube ? '' : 'hamarosan'}`}>
+                {it.youtube ? <YouTube id={it.youtube} cim={it.nev} /> : <span class="hamarosan-kep" aria-hidden="true"><span>Hamarosan</span></span>}
                 <span class="v-cim">{it.nev}</span>
                 {it.szerep && <span class="halvany">{it.szerep}</span>}
               </div>
@@ -282,6 +296,30 @@ const jubileumKartyak = [
       mutat((n + 1) % kepek.length);
     });
   });
+  // Jubileumi kártyák: mozgókép egérre / telefonon láthatóság szerint
+  const csend = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kartyak = [...document.querySelectorAll<HTMLElement>('.kartya[data-media]')];
+  const indit = (k: HTMLElement) => {
+    if (csend) return;
+    k.classList.add('megy');
+    const v = k.querySelector<HTMLVideoElement>('video');
+    if (v) { v.preload = 'auto'; v.play().catch(() => {}); return; }
+    const diak = [...k.querySelectorAll<HTMLElement>('.k-dia')];
+    if (diak.length < 2 || (k as any)._t) return;
+    let n = 0;
+    (k as any)._t = setInterval(() => { diak[n].classList.remove('aktiv'); n = (n + 1) % diak.length; diak[n].classList.add('aktiv'); }, 2600);
+  };
+  const megallit = (k: HTMLElement) => {
+    k.classList.remove('megy');
+    k.querySelector<HTMLVideoElement>('video')?.pause();
+    clearInterval((k as any)._t); (k as any)._t = 0;
+  };
+  if (matchMedia('(hover: hover)').matches) {
+    kartyak.forEach((k) => { k.addEventListener('mouseenter', () => indit(k)); k.addEventListener('mouseleave', () => megallit(k)); });
+  } else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? indit(e.target as HTMLElement) : megallit(e.target as HTMLElement))), { threshold: 0.6 });
+    kartyak.forEach((k) => io.observe(k));
+  }
   const panelek = [...document.querySelectorAll<HTMLElement>('.merfoldko')];
   let akt = 0;
   const valt = (i: number, fokusz = false) => {
