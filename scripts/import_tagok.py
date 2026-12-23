@@ -9,6 +9,12 @@ import openpyxl, difflib
 
 # nyilvánvaló elírások javítása (eredeti -> javított)
 JAVITAS = {'Fhér Éva': 'Fehér Éva'}
+# a táblázatból hiányzó tagok (név, év, szerep)
+PLUSZ = [('Bálint Ferenc', 1976, 'Filmes, producer'), ('Magyar Árpád', 2010, 'Táncos')]
+# mai (házassági) név: a lista a lánykori néven tartja, de erre is lehet keresni
+MAI_NEV = {'Palkó Anna-Mária': 'Lőrincz Anna'}
+# vezetőlista-név -> taglista-név, ahol az automatikus párosítás nem megy
+VEZETO_ALIAS = {'Márton Katinka': 'Márton Katalin'}
 
 def norm(s):
     s = unicodedata.normalize('NFD', s or '').encode('ascii', 'ignore').decode().lower()
@@ -52,11 +58,16 @@ def tagok(path):
             if y and y not in t['evek']: t['evek'].append(y)
             for s in szerepek(r[4]):
                 if s not in t['szerep']: t['szerep'].append(s)
+    for nev, y, sz in PLUSZ:
+        if ' '.join(norm(nev)) + '#0' not in by:
+            by[' '.join(norm(nev)) + '#0'] = {'nev': nev, 'evek': [y], 'szerep': [sz]}
     out = []
     for t in by.values():
         t['evek'].sort()
-        out.append({'nev': t['nev'], 'ev': t['evek'][0] if t['evek'] else None,
-                    'evek': t['evek'], 'szerep': ', '.join(sorted(t['szerep'], key=lambda x: (x != 'Táncos', x)))})
+        d = {'nev': t['nev'], 'ev': t['evek'][0] if t['evek'] else None,
+             'evek': t['evek'], 'szerep': ', '.join(sorted(t['szerep'], key=lambda x: (x != 'Táncos', x)))}
+        if t['nev'] in MAI_NEV: d['ma'] = MAI_NEV[t['nev']]
+        out.append(d)
     out.sort(key=lambda t: (t['ev'] or 9999, norm(t['nev'])))
     return out
 
@@ -85,7 +96,7 @@ def parosit(v, t):
     for p in v:
         p['tagok'] = []
         for n in p['nevek']:
-            k = ' '.join(norm(n))
+            k = ' '.join(norm(VEZETO_ALIAS.get(n, n)))
             m = kulcs.get(k) or (lambda c: kulcs[c[0]] if c else '')(difflib.get_close_matches(k, kulcs.keys(), 1, 0.86))
             if not m:
                 c = [kk for kk in kulcs if kk.startswith(k) or k.startswith(kk)]
