@@ -9,8 +9,10 @@ const { id, cim, poszter } = Astro.props;
 const elonezet = poszter
   ? (await getImage({ src: kep(poszter), width: 1400, format: 'webp' })).src
   : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+import { nyelvUrl, forditas } from '../i18n/i18n';
+const t = forditas(nyelvUrl(Astro.url));
 ---
-<button type="button" class="yt" data-yt={id} aria-label={`${cim} – lejátszás`} style={`background-image:url(${elonezet})`}>
+<button type="button" class="yt" data-yt={id} aria-label={`${cim} – ${t('lejátszás')}`} style={`background-image:url(${elonezet})`}>
   <span class="play" aria-hidden="true">
     <svg width="26" height="26" viewBox="0 0 14 14" fill="currentColor"><path d="M4 1.5v11l9-5.5z" /></svg>
   </span>

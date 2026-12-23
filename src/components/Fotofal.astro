@@ -13,11 +13,13 @@ const elemek = await Promise.all(
     nagy: (await getImage({ src: kep(f.kep), width: 1800, format: 'webp' })).src,
   }))
 );
+import { nyelvUrl, forditas } from '../i18n/i18n';
+const t = forditas(nyelvUrl(Astro.url));
 ---
 {szurokkel && kategoriak.length > 2 && (
-  <div class="szurok" role="group" aria-label="Szűrés" data-szurok={galeria}>
+  <div class="szurok" role="group" aria-label={t('Szűrés')} data-szurok={galeria}>
     {kategoriak.map((k, i) => (
-      <button type="button" class="szuro" aria-pressed={i === 0 ? 'true' : 'false'} data-kat={k}>{k}</button>
+      <button type="button" class="szuro" aria-pressed={i === 0 ? 'true' : 'false'} data-kat={k}>{t(k)}</button>
     ))}
   </div>
 )}

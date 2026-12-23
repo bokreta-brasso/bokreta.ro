@@ -517,3 +517,11 @@ td.nev { font-weight: 700; }
 [data-panel][hidden] { display: none !important; }
 [data-panel] { scroll-margin-top: 150px; }
 .film-linkek { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; }
+
+/* Nyelvválasztó */
+.nyelvvalaszto { display: inline-flex; gap: 2px; margin-left: 8px; padding: 3px; border: 1px solid var(--vonal); border-radius: 999px; }
+.nyelvvalaszto a { font-size: 12.5px; font-weight: 700; letter-spacing: .5px; padding: 4px 8px; border-radius: 999px; color: var(--barna-2); text-decoration: none; }
+.nyelvvalaszto a:hover { color: var(--piros); }
+.nyelvvalaszto a[aria-current='true'] { background: var(--barna); color: #fff; }
+.menu .nyelvvalaszto { flex: none; align-self: center; }
+@media (max-width: 900px) { .menu .nyelvvalaszto { align-self: flex-start; margin: 10px 0 4px; } }

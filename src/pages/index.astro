@@ -4,13 +4,20 @@ import Alap from '../layouts/Alap.astro';
 import Fotofal from '../components/Fotofal.astro';
 import YouTube from '../components/YouTube.astro';
 import { kep } from '../lib/kepek';
-import site from '../data/site.json';
-import tortenet from '../data/tortenet.json';
+import siteHu from '../data/site.json';
+import tortenetHu from '../data/tortenet.json';
 import fotok from '../data/fotok.json';
 import videok from '../data/videok.json';
 import interjuk from '../data/interjuk.json';
 import albumok from '../data/albumok.json';
-import jub from '../data/jubileum.json';
+import jubHu from '../data/jubileum.json';
+import { nyelvUrl, forditas, link, adat } from '../i18n/i18n';
+const ny = nyelvUrl(Astro.url);
+const t = forditas(ny);
+const L = (h: string) => link(ny, h);
+const site = adat(ny, 'site', siteHu);
+const tortenet = adat(ny, 'tortenet', tortenetHu);
+const jub = adat(ny, 'jubileum', jubHu);
 import tagok from '../data/tagok.json';
 import vezetok from '../data/vezetok.json';
 
@@ -24,51 +31,57 @@ const keszInterjuk = interjuk.filter((i) => i.youtube);
 const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
 
 const jubileumKartyak = [
-  { mikor: 'Augusztus 19–30.', cim: 'Borkóstolók', kep: 'borkostolo-koszonto.jpg', diak: ['borkostolo-elso-pohar.jpg', 'borkostolo-tortenetek.jpg'], szamok: ['5 város', '5 bor', '90 vendég'], link: '/otven-ev/#borkostolok', szoveg: 'Öt erdélyi városban koccintottunk a Bokrétára a Czirmai Family Winery Küküllő-menti boraival.' },
-  { mikor: 'Október 1.', cim: 'Jubileumi gála', kep: 'gala-legenyes.jpg', video: '/video/jub-gala.mp4', szamok: ['350 néző', 'telt ház'], link: '/otven-ev/#gala', szoveg: 'Ünnepi est a brassói Redutban, a Heveder zenekarral.' },
-  { mikor: 'Október 16–18.', cim: 'Desági nagytalálkozó', kep: 'mediatar/desag/desag-278.jpg', diak: ['mediatar/desag/desag-326.jpg', 'mediatar/desag/desag-374.jpg'], szamok: ['170+ résztvevő', '3 nap'], link: '/otven-ev/#desag', szoveg: 'A Bokréta minden nemzedéke egy helyen. Erre a hétvégére esett a film premierje is.' },
-  { mikor: 'Október 17. · November 14.', cim: 'Csokorba kötve', kep: 'mediatar/desag/desag-268.jpg', video: '/video/jub-film.mp4', szamok: ['2 vetítés', '12 interjú'], link: '/csokorba-kotve/', szoveg: 'A jubileumi dokumentumfilm premierje Deságon, majd vetítés Sepsiszentgyörgyön, a 36. NNT keretében.' },
+  { mikor: t('Augusztus 19–30.'), cim: t('Borkóstolók'), kep: 'borkostolo-koszonto.jpg', diak: ['borkostolo-elso-pohar.jpg', 'borkostolo-tortenetek.jpg'], szamok: [t('5 város'), t('5 bor'), t('90 vendég')], link: L('/otven-ev/#borkostolok'), szoveg: t('Öt erdélyi városban koccintottunk a Bokrétára a Czirmai Family Winery Küküllő-menti boraival.') },
+  { mikor: t('Október 1.'), cim: t('Jubileumi gála'), kep: 'gala-legenyes.jpg', video: '/video/jub-gala.mp4', szamok: [t('350 néző'), t('telt ház')], link: L('/otven-ev/#gala'), szoveg: t('Ünnepi est a brassói Redutban, a Heveder zenekarral.') },
+  { mikor: t('Október 16–18.'), cim: t('Desági nagytalálkozó'), kep: 'mediatar/desag/desag-278.jpg', diak: ['mediatar/desag/desag-326.jpg', 'mediatar/desag/desag-374.jpg'], szamok: [t('170+ résztvevő'), t('3 nap')], link: L('/otven-ev/#desag'), szoveg: t('A Bokréta minden nemzedéke egy helyen. Erre a hétvégére esett a film premierje is.') },
+  { mikor: t('Október 17. · November 14.'), cim: 'Csokorba kötve', kep: 'mediatar/desag/desag-268.jpg', video: '/video/jub-film.mp4', szamok: [t('2 vetítés'), t('12 interjú')], link: L('/csokorba-kotve/'), szoveg: t('A jubileumi dokumentumfilm premierje Deságon, majd vetítés Sepsiszentgyörgyön, a 36. NNT keretében.') },
+];
+const jelenetek = [
+  ['1991', t('Ünnepi műsor')], ['1992', t('Páros tánc')], ['1995', t('Emike és a Bokréta')], ['1996', t('Legényes')],
+  ['2001', t('Stúdióterem')], ['2003', 'Ez a kicsi szeglet'], ['2008', t('Széchenyi-bál, palotás')], ['2012', 'Székelyderzs'],
+  ['2015', 'Etnovember'], ['2016', 'Etnovember'], ['2019', t('Március 15.')],
+  ['2026', 'Lélekindulás'], ['2026', t('Közös kör – minden nemzedék')],
 ];
 ---
 <Alap>
-  <section class="hero-video" aria-label="Bokréta – 50 év">
+  <section class="hero-video" aria-label={t('Bokréta – 50 év')} data-jelenetek={JSON.stringify(jelenetek)} data-szunet={t('Háttérvideó megállítása')} data-indit={t('Háttérvideó indítása')}>
     <video id="hero-v" class="hv-video" muted loop playsinline preload="metadata" poster="/video/bokreta-hero-poszter.jpg" aria-hidden="true"></video>
     <div class="hv-arnyek" aria-hidden="true"></div>
-    <p class="hv-jelenet" aria-hidden="true"><span class="hv-vonal"><i></i></span><b id="hv-ev">1991</b> <span id="hv-cim">Ünnepi műsor</span></p>
+    <p class="hv-jelenet" aria-hidden="true"><span class="hv-vonal"><i></i></span><b id="hv-ev">1991</b> <span id="hv-cim">{t('Ünnepi műsor')}</span></p>
     <div class="kont hv-szoveg">
       <span class="hv-evek hv-be" style="--k:.3s">1976–2026</span>
       <h1 class="hv-cimsor">
         <span class="hv-50 hv-be" style="--k:.6s" data-cel="50">50</span>
-        <span class="hv-eve" aria-label="éve Bokréta">
-          <span class="hv-sor"><span class="hv-betuk" style="--k:1.3s">éve</span></span>
+        <span class="hv-eve" aria-label={t('éve Bokréta')}>
+          <span class="hv-sor"><span class="hv-betuk" style="--k:1.3s">{t('éve')}</span></span>
           <span class="hv-sor"><span class="hv-betuk" style="--k:1.5s">Bokréta</span></span>
         </span>
       </h1>
-      <span class="hv-al hv-be" style="--k:1.9s">Brassói Magyar Egyetemisták Néptáncegyüttese</span>
-      <a class="gomb hv-be" style="--k:2.2s" href="#tortenet">Fedezd fel az 50 évet</a>
+      <span class="hv-al hv-be" style="--k:1.9s">{site.teljesNev}</span>
+      <a class="gomb hv-be" style="--k:2.2s" href="#tortenet">{t('Fedezd fel az 50 évet')}</a>
     </div>
-    <button type="button" class="hv-szunet" id="hv-szunet" aria-label="Háttérvideó megállítása" aria-pressed="false">
+    <button type="button" class="hv-szunet" id="hv-szunet" aria-label={t('Háttérvideó megállítása')} aria-pressed="false">
       <svg class="ii" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
       <svg class="pp" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z" fill="currentColor"/></svg>
     </button>
   </section>
 
-  <section class="szamok" aria-label="Számokban">
+  <section class="szamok" aria-label={t('Számokban')}>
     <div class="kont">
-      {site.szamok.map((s) => <div><b>{s.felirat === 'bokrétás' ? `${tagok.length}+` : s.felirat === 'vezető' ? new Set(vezetok.filter((v) => v.kategoria === 'egyuttes').flatMap((v) => v.nevek)).size : s.szam}</b><span>{s.felirat}</span></div>)}
+      {siteHu.szamok.map((s, i) => <div><b>{s.felirat === 'bokrétás' ? `${tagok.length}+` : s.felirat === 'vezető' ? new Set(vezetok.filter((v) => v.kategoria === 'egyuttes').flatMap((v) => v.nevek)).size : s.szam}</b><span>{site.szamok[i].felirat}</span></div>)}
     </div>
   </section>
 
   <section id="tortenet" class="kont szakasz">
     <div class="fej">
-      <span class="felso">Történetünk</span>
-      <h2>Ötven év, mérföldkőről mérföldkőre</h2>
+      <span class="felso">{t('Történetünk')}</span>
+      <h2>{t('Ötven év, mérföldkőről mérföldkőre')}</h2>
     </div>
     <div class="roviden">
       {site.tortenetRoviden.map((b) => <p>{b}</p>)}
     </div>
-    <p class="halvany roviden-tipp">Kattints egy évszámra az idővonalon.</p>
-    <div class="idovonal-fulek" role="tablist" aria-label="Idővonal">
+    <p class="halvany roviden-tipp">{t('Kattints egy évszámra az idővonalon.')}</p>
+    <div class="idovonal-fulek" role="tablist" aria-label={t('Idővonal')}>
       {merfoldkovek.map((e, i) => (
         <button type="button" role="tab" id={`tab-${i}`} aria-controls={`mk-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
           <span class="ev"><svg class="virag" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.5" cy="12" r="4"/><circle cx="12" cy="18.5" r="4"/><circle cx="5.5" cy="12" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--piros)"/></svg>{e.ev}</span>
@@ -87,7 +100,7 @@ const jubileumKartyak = [
           <figcaption>{e.kepek[0]?.felirat}</figcaption>
           {e.kepek.length > 1 && (
             <div class="kep-pottyok">
-              {e.kepek.map((k, j) => <button type="button" data-kep={j} aria-label={`${j + 1}. kép: ${k.felirat}`} class={j === 0 ? 'aktiv' : ''}></button>)}
+              {e.kepek.map((k, j) => <button type="button" data-kep={j} aria-label={`${j + 1}. ${t('kép')}: ${k.felirat}`} class={j === 0 ? 'aktiv' : ''}></button>)}
             </div>
           )}
         </figure>
@@ -96,8 +109,8 @@ const jubileumKartyak = [
           <h3>{e.cim}</h3>
           <p class="lead">{e.szoveg}</p>
           <div class="lapozo">
-            <button type="button" data-lep="-1" aria-label="Előző mérföldkő"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-            <button type="button" class="kov" data-lep="1" aria-label="Következő mérföldkő"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+            <button type="button" data-lep="-1" aria-label={t('Előző mérföldkő')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <button type="button" class="kov" data-lep="1" aria-label={t('Következő mérföldkő')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
           </div>
         </div>
       </div>
@@ -108,10 +121,10 @@ const jubileumKartyak = [
     <div class="kont szakasz">
       <div class="fej-sor">
         <div class="fej" style="margin:0">
-          <span class="felso">2026 · A jubileumi év</span>
-          <h2>Így ünnepeltük az ötvenet</h2>
+          <span class="felso">{t('2026 · A jubileumi év')}</span>
+          <h2>{t('Így ünnepeltük az ötvenet')}</h2>
         </div>
-        <a class="link-nyil" style="color:#fff" href="/otven-ev/">A teljes történet: Fél évszázados Bokréta →</a>
+        <a class="link-nyil" style="color:#fff" href={L('/otven-ev/')}>{t('A teljes történet: Fél évszázados Bokréta →')}</a>
       </div>
       <div class="kartyak">
         {jubileumKartyak.map((k) => (
@@ -133,21 +146,21 @@ const jubileumKartyak = [
       </div>
       <a class="boraszat" href="https://czwine.ro/" target="_blank" rel="noopener">
         <span class="b-ikon" aria-hidden="true">🍷</span>
-        <span>A jubileumi borkóstolók borait a <b>Czirmai Family Winery</b> adta. Tulajdonosa, Czirmai Levente maga is bokrétás.</span>
+        <span set:html={t('A jubileumi borkóstolók borait a <b>Czirmai Family Winery</b> adta. Tulajdonosa, Czirmai Levente maga is bokrétás.')} />
         <span class="b-link">czwine.ro →</span>
       </a>
     </div>
   </section>
 
-  <section class="idezet-sav" aria-label="A bokrétások szavaival">
+  <section class="idezet-sav" aria-label={t('A bokrétások szavaival')}>
     <div class="kont">
-      <span class="felso">A bokrétások szavaival · az emlékkönyvből, Deság 2026</span>
+      <span class="felso">{t('A bokrétások szavaival · az emlékkönyvből, Deság 2026')}</span>
       <div class="idezet-forgo" data-forgo>
         {jub.emlekkonyv.idezetek.map((q, i) => (
           <figure class={i === 0 ? 'aktiv' : undefined}><p>„{q.szoveg}”</p><figcaption>{q.nev}</figcaption></figure>
         ))}
       </div>
-      <a class="link-nyil" href="/otven-ev/">A jubileumi év →</a>
+      <a class="link-nyil" href={L('/otven-ev/')}>{t('A jubileumi év →')}</a>
     </div>
   </section>
   <script>
@@ -162,10 +175,10 @@ const jubileumKartyak = [
   <section id="fotofal" class="kont szakasz">
     <div class="fej-sor">
       <div class="fej" style="margin:0">
-        <span class="felso">Fotófal</span>
-        <h2>Pillanatok ötven évből</h2>
+        <span class="felso">{t('Fotófal')}</span>
+        <h2>{t('Pillanatok ötven évből')}</h2>
       </div>
-      <a class="link-nyil" href="/mediatar/">Összes fotó a Médiatárban →</a>
+      <a class="link-nyil" href="/mediatar/">{t('Összes fotó a Médiatárban →')}</a>
     </div>
     <Fotofal fotok={kiemelt} galeria="kezdolap" />
   </section>
@@ -179,22 +192,22 @@ const jubileumKartyak = [
           ) : film ? (
             <YouTube id={film.youtube} cim={film.cim} poszter="csokorba-kotve-borito.jpg" />
           ) : (
-            <Image src={kep('csokorba-kotve-borito.jpg')} alt="Csokorba kötve – a Bokréta 50 éves jubileumi dokumentumfilmje" widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
+            <Image src={kep('csokorba-kotve-borito.jpg')} alt={t('Csokorba kötve – a Bokréta 50 éves jubileumi dokumentumfilmje')} widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 680px" />
           )}
         </div>
         <div class="szoveg">
-          <span class="felso">A jubileumi film</span>
+          <span class="felso">{t('A jubileumi film')}</span>
           <h2>Csokorba kötve</h2>
           <p class="idezet">{jub.film.idezet}</p>
-          <p class="lead">Alapítók, zenészek, táncosok és a Bokrétában született családok mesélnek arról, mit jelent nekik az együttes.</p>
+          <p class="lead">{t('Alapítók, zenészek, táncosok és a Bokrétában született családok mesélnek arról, mit jelent nekik az együttes.')}</p>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-            {film && <a class="gomb" href={`https://www.youtube.com/watch?v=${film.youtube}`} target="_blank" rel="noopener">▶ A teljes film</a>}
-            <a class="gomb gomb-vonal" href="/csokorba-kotve/">A filmről bővebben</a>
+            {film && <a class="gomb" href={`https://www.youtube.com/watch?v=${film.youtube}`} target="_blank" rel="noopener">▶ {t('A teljes film')}</a>}
+            <a class="gomb gomb-vonal" href={L('/csokorba-kotve/')}>{t('A filmről bővebben')}</a>
           </div>
-          <span class="halvany" style="font-size:14px">Készítette: {jub.film.keszitette}</span>
+          <span class="halvany" style="font-size:14px">{t('Készítette:')} {jub.film.keszitette}</span>
           <div class="film-linkek">
-            <a class="link-nyil" href="/csokorba-kotve/#interjuk">A {interjuk.length} teljes interjú →</a>
-            <a class="link-nyil" href="/mediatar/#videok">Az ötvenedik év videói →</a>
+            <a class="link-nyil" href={L('/csokorba-kotve/#interjuk')}>{t('A {n} teljes interjú →', { n: interjuk.length })}</a>
+            <a class="link-nyil" href="/mediatar/#videok">{t('Az ötvenedik év videói →')}</a>
           </div>
         </div>
       </div>
@@ -206,18 +219,18 @@ const jubileumKartyak = [
   <section class="kont szakasz">
     <div class="fej-sor">
       <div class="fej" style="margin:0;max-width:640px">
-        <span class="felso">Albumok</span>
-        <h2>A Bokréta albumai</h2>
-        <p class="lead">1976 óta szinte minden korszakról van egy album. Mind a {albumok.length} albumot beszkenneltük, és online lapozhatók.</p>
+        <span class="felso">{t('Albumok')}</span>
+        <h2>{t('A Bokréta albumai')}</h2>
+        <p class="lead">{t('1976 óta szinte minden korszakról van egy album. Mind a {n} albumot beszkenneltük, és online lapozhatók.', { n: albumok.length })}</p>
       </div>
-      <a class="link-nyil" href="/mediatar/#albumok">Mind a {albumok.length} album →</a>
+      <a class="link-nyil" href="/mediatar/#albumok">{t('Mind a {n} album →', { n: albumok.length })}</a>
     </div>
     <div class="albumpolc">
       {albumok.filter((a) => a.kezdolap).map((a) => (
-        <a class="polc-album" href={a.link} target="_blank" rel="noopener" title={`${a.cim} ${a.evek} – lapozd online`}>
-          <span class="pa-borito"><Image src={kep(a.borito)} alt={`${a.cim} ${a.evek} – borító`} widths={[300, 600]} sizes="220px" /></span>
+        <a class="polc-album" href={a.link} target="_blank" rel="noopener" title={`${t(a.cim)} ${a.evek} – ${t('lapozd online')}`}>
+          <span class="pa-borito"><Image src={kep(a.borito)} alt={`${t(a.cim)} ${a.evek} – ${t('borító')}`} widths={[300, 600]} sizes="220px" /></span>
           <span class="pa-ev">{a.evek}</span>
-          <span class="pa-meta">Lapozd online ↗</span>
+          <span class="pa-meta">{t('Lapozd online ↗')}</span>
         </a>
       ))}
     </div>
@@ -226,15 +239,15 @@ const jubileumKartyak = [
   <section class="nevsor-csik">
     <div class="kont">
       <div>
-        <span class="felso">Bokrétások · 1976–2026</span>
-        <h2>{tagok.length} név, ötven év. Te is köztük vagy?</h2>
-        <p class="lead">Keresd meg magad, a táncpárodat vagy a régi évfolyamodat, és nézd meg, kik vezették az együttest és a zenekart.</p>
+        <span class="felso">{t('Bokrétások · 1976–2026')}</span>
+        <h2>{t('{n} név, ötven év. Te is köztük vagy?', { n: tagok.length })}</h2>
+        <p class="lead">{t('Keresd meg magad, a táncpárodat vagy a régi évfolyamodat, és nézd meg, kik vezették az együttest és a zenekart.')}</p>
       </div>
       <form action="/bokretasok/" method="get" class="mini-kereso" role="search">
-        <label class="sr-only" for="mini-q">Név keresése</label>
-        <input id="mini-q" name="q" type="search" placeholder="Írd be a neved…" autocomplete="off" />
-        <button class="gomb" type="submit">Keresés</button>
-        <a class="link-nyil" href="/bokretasok/">vagy böngészd évfolyamonként →</a>
+        <label class="sr-only" for="mini-q">{t('Név keresése')}</label>
+        <input id="mini-q" name="q" type="search" placeholder={t('Írd be a neved…')} autocomplete="off" />
+        <button class="gomb" type="submit">{t('Keresés')}</button>
+        <a class="link-nyil" href="/bokretasok/">{t('vagy böngészd évfolyamonként →')}</a>
       </form>
     </div>
   </section>
@@ -242,9 +255,9 @@ const jubileumKartyak = [
   <section id="kapcsolat" class="kapcsolat-blokk">
     <div class="kont">
       <div class="kapcsolat-szoveg">
-        <span class="felso">Kapcsolat</span>
-        <h2>Bokrétás voltál? Maradjunk kapcsolatban!</h2>
-        <p class="lead">Az archívum a bokrétások emlékeiből épül. Ha van egy régi fotód, albumod, plakátod vagy történeted, ha hiányzol a névsorból, vagy csak jelentkeznél a következő találkozóra, írj nekünk.</p>
+        <span class="felso">{t('Kapcsolat')}</span>
+        <h2>{t('Bokrétás voltál? Maradjunk kapcsolatban!')}</h2>
+        <p class="lead">{t('Az archívum a bokrétások emlékeiből épül. Ha van egy régi fotód, albumod, plakátod vagy történeted, ha hiányzol a névsorból, vagy csak jelentkeznél a következő találkozóra, írj nekünk.')}</p>
       </div>
       <div class="kapcsolat-csatornak">
         {site.email && (
@@ -253,13 +266,13 @@ const jubileumKartyak = [
           </a>
         )}
         <a class="csatorna" href={site.kozossegi.facebook} target="_blank" rel="noopener">
-          <b>Facebook</b><span>Bokréta Néptáncegyüttes – üzenj nekünk</span>
+          <b>Facebook</b><span>{t('Bokréta Néptáncegyüttes – üzenj nekünk')}</span>
         </a>
         <a class="csatorna" href={site.kozossegi.instagram} target="_blank" rel="noopener">
           <b>Instagram</b><span>@brassoi.bokreta</span>
         </a>
         <a class="csatorna" href={site.kozossegi.youtube} target="_blank" rel="noopener">
-          <b>YouTube</b><span>Interjúk, film, előadások</span>
+          <b>YouTube</b><span>{t('Interjúk, film, előadások')}</span>
         </a>
       </div>
     </div>
@@ -329,12 +342,8 @@ const jubileumKartyak = [
 
 <script>
   // Háttérvideó: jelenetfeliratok a montázs idővonalához igazítva (8 jelenet, 3,6 mp, 0,6 mp áttűnés)
-  const JELENETEK = [
-    ['1991','Ünnepi műsor'],['1992','Páros tánc'],['1995','Emike és a Bokréta'],['1996','Legényes'],
-    ['2001','Stúdióterem'],['2003','Ez a kicsi szeglet'],['2008','Széchenyi-bál, palotás'],['2012','Székelyderzs'],
-    ['2015','Etnovember'],['2016','Etnovember'],['2019','Március 15.'],
-    ['2026','Lélekindulás'],['2026','Közös kör – minden nemzedék']
-  ];
+  const hero = document.querySelector<HTMLElement>('.hero-video')!;
+  const JELENETEK: string[][] = JSON.parse(hero.dataset.jelenetek || '[]');
   const LEPES = 3.0, HOSSZ = 3.6;
   const v = document.getElementById('hero-v') as HTMLVideoElement;
   const evEl = document.getElementById('hv-ev')!, cimEl = document.getElementById('hv-cim')!;
@@ -359,8 +368,8 @@ const jubileumKartyak = [
   };
   v.addEventListener('playing', () => { document.querySelector('.hero-video')!.classList.add('megy'); requestAnimationFrame(frissit); });
   szunet.addEventListener('click', () => {
-    if (v.paused) { v.play(); szunet.setAttribute('aria-pressed', 'false'); szunet.setAttribute('aria-label', 'Háttérvideó megállítása'); }
-    else { v.pause(); szunet.setAttribute('aria-pressed', 'true'); szunet.setAttribute('aria-label', 'Háttérvideó indítása'); }
+    if (v.paused) { v.play(); szunet.setAttribute('aria-pressed', 'false'); szunet.setAttribute('aria-label', hero.dataset.szunet!); }
+    else { v.pause(); szunet.setAttribute('aria-pressed', 'true'); szunet.setAttribute('aria-label', hero.dataset.indit!); }
   });
   // 50 felszámlálás
   const ot = document.querySelector('.hv-50') as HTMLElement;
@@ -371,6 +380,6 @@ const jubileumKartyak = [
   // betűnkénti beúszás
   document.querySelectorAll<HTMLElement>('.hv-betuk').forEach((el) => {
     const k = parseFloat(el.style.getPropertyValue('--k')) || 0;
-    el.innerHTML = [...el.textContent!].map((c, i) => `<span style="animation-delay:${(k + i * 0.04).toFixed(2)}s">${c}</span>`).join('');
+    el.innerHTML = [...el.textContent!].map((c, i) => `<span style="animation-delay:${(k + i * 0.04).toFixed(2)}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
   });
 </script>

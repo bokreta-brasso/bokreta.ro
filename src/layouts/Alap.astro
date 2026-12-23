@@ -4,31 +4,38 @@ import { Image, getImage } from 'astro:assets';
 import site from '../data/site.json';
 import { kep } from '../lib/kepek';
 import Lightbox from '../components/Lightbox.astro';
+import { nyelvUrl, forditas, link, alapUt, NYELVEK, FORDITOTT, adat } from '../i18n/i18n';
 
 interface Props {
   cim?: string;
   leiras?: string;
   ogKep?: string;
 }
-const { cim, leiras = site.leiras, ogKep = 'gala-finale.jpg' } = Astro.props;
-const teljesCim = cim ? `${cim} · Bokréta` : `Bokréta – ${site.teljesNev} · 1976–2026`;
+const ny = nyelvUrl(Astro.url);
+const t = forditas(ny);
+const s = adat(ny, 'site', site);
+const { cim, leiras = s.leiras, ogKep = 'gala-finale.jpg' } = Astro.props;
+const teljesCim = cim ? `${cim} · Bokréta` : `Bokréta – ${s.teljesNev} · 1976–2026`;
+const hu = alapUt(Astro.url);
+const vanForditas = FORDITOTT.includes(hu);
+const valtozat = (kod: string) => (kod === 'hu' ? hu : vanForditas ? `/${kod}${hu}` : `/${kod}/`);
 const og = await getImage({ src: kep(ogKep), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site).href;
 const kanonikus = new URL(Astro.url.pathname, Astro.site).href;
 const ut = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const menu = [
-  { href: '/#tortenet', felirat: 'Történetünk' },
-  { href: '/otven-ev/', felirat: 'Fél évszázad' },
-  { href: '/mediatar/', felirat: 'Médiatár' },
-  { href: '/bokretasok/', felirat: 'Bokrétások' },
-  { href: '/csokorba-kotve/', felirat: 'Csokorba kötve' },
+  { href: link(ny, '/#tortenet'), felirat: t('Történetünk') },
+  { href: link(ny, '/otven-ev/'), felirat: t('Fél évszázad') },
+  { href: '/mediatar/', felirat: t('Médiatár') },
+  { href: '/bokretasok/', felirat: t('Bokrétások') },
+  { href: link(ny, '/csokorba-kotve/'), felirat: t('Csokorba kötve') },
 ];
-const aktiv = (href: string) => href !== '/' && !href.startsWith('/#') && ut === href.replace(/\/$/, '');
+const aktiv = (href: string) => !href.includes('#') && ut === href.replace(/\/$/, '') && href !== `/${ny}/`;
 const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
 ---
 <!doctype html>
-<html lang="hu">
+<html lang={ny}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,7 +46,9 @@ const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#D81E25" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:locale" content={NYELVEK.find((n) => n.kod === ny)!.locale} />
+    {vanForditas && NYELVEK.map((n) => <link rel="alternate" hreflang={n.kod} href={new URL(valtozat(n.kod), Astro.site).href} />)}
+    {vanForditas && <link rel="alternate" hreflang="x-default" href={new URL(hu, Astro.site).href} />}
     <meta property="og:site_name" content="Bokréta" />
     <meta property="og:title" content={teljesCim} />
     <meta property="og:description" content={leiras} />
@@ -51,7 +60,7 @@ const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'PerformingGroup',
-      name: `Bokréta – ${site.teljesNev}`,
+      name: `Bokréta – ${s.teljesNev}`,
       foundingDate: String(site.alapitva),
       url: 'https://bokreta.ro/',
       logo: new URL('/favicon.png', Astro.site).href,
@@ -60,18 +69,19 @@ const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
     })} />
   </head>
   <body>
-    <a class="sr-only" href="#tartalom">Ugrás a tartalomra</a>
+    <a class="sr-only" href="#tartalom">{t('Ugrás a tartalomra')}</a>
     <header class="fejlec">
       <div class="kont">
-        <a class="logo" href="/" aria-label="Bokréta – kezdőlap">
-          <Image src={kep('logo-fej.png')} alt={`Bokréta – ${site.teljesNev}`} height={180} loading="eager" />
+        <a class="logo" href={link(ny, '/')} aria-label={t('Bokréta – kezdőlap')}>
+          <Image src={kep('logo-fej.png')} alt={`Bokréta – ${s.teljesNev}`} height={180} loading="eager" />
         </a>
-        <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="fomenu" aria-label="Menü">
+        <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="fomenu" aria-label={t('Menü')}>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <nav id="fomenu" class="menu" aria-label="Főmenü">
+        <nav id="fomenu" class="menu" aria-label={t('Főmenü')}>
           {menu.map((m) => <a href={m.href} aria-current={aktiv(m.href) ? 'page' : undefined}>{m.felirat}</a>)}
-          <a class="kapcsolat" href="/#kapcsolat">Kapcsolat</a>
+          <a class="kapcsolat" href={link(ny, '/#kapcsolat')}>{t('Kapcsolat')}</a>
+          <span class="nyelvvalaszto" aria-label={t('Nyelv')}>{NYELVEK.map((n) => <a href={valtozat(n.kod)} hreflang={n.kod} lang={n.kod} title={n.nev} aria-current={n.kod === ny ? 'true' : undefined}>{n.kod.toUpperCase()}</a>)}</span>
         </nav>
       </div>
     </header>
@@ -86,13 +96,13 @@ const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
           <Image src={kep('logo-feher.png')} alt="" height={160} />
           <span>
           <span class="nev">Bokréta</span>
-          {site.teljesNev} · {site.alapitva} óta · {site.domain}</span>
+          {s.teljesNev} · {t('{ev} óta', { ev: site.alapitva })} · {site.domain}</span>
         </div>
-        <nav aria-label="Közösségi oldalak">
+        <nav aria-label={t('Közösségi oldalak')}>
           <a href={site.kozossegi.facebook} rel="noopener">Facebook</a>
           <a href={site.kozossegi.instagram} rel="noopener">Instagram</a>
           <a href={site.kozossegi.youtube} rel="noopener">YouTube</a>
-          <a href={kapcsolat} rel="noopener">Írj nekünk</a>
+          <a href={kapcsolat} rel="noopener">{t('Írj nekünk')}</a>
         </nav>
       </div>
     </footer>

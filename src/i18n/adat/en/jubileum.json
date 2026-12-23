@@ -1,0 +1,169 @@
+{
+ "bevezeto": "One year, four big gatherings: wine tastings in five towns, a festive gala at the Reduta, a documentary and the reunion in Deság. This is how we celebrated fifty years.",
+ "borkostolo": {
+  "cim": "Five towns, one glass, the story of half a century",
+  "hogyan": "The idea came from a questionnaire sent to members. In his reply, Levente Czirmai, owner of Czirmai Family Winery and a former Bokréta member himself, offered to celebrate with his wines. This became the first series of events of the anniversary year.",
+  "zajlas": "Between 19 and 30 August we raised our glasses at five venues in Szeklerland and Brașov. Everyone was welcome: Bokréta members and anyone interested in the ensemble’s fifty-year story. Selected white wines from the Târnava valley, good conversations, old stories and news about the anniversary events in October. The proceeds supported the anniversary year.",
+  "varosok": [
+   {
+    "nev": "Sfântu Gheorghe",
+    "datum": "19 August · 19:00"
+   },
+   {
+    "nev": "Brașov",
+    "datum": "20 August · 19:30"
+   },
+   {
+    "nev": "Târgu Secuiesc",
+    "datum": "21 August · 19:00"
+   },
+   {
+    "nev": "Miercurea Ciuc",
+    "datum": "29 August · 19:00"
+   },
+   {
+    "nev": "Odorheiu Secuiesc",
+    "datum": "30 August · 18:00"
+   }
+  ],
+  "borok": [
+   {
+    "leiras": "Fresh and delicately aromatic, goes well with many dishes."
+   },
+   {
+    "leiras": "Straw yellow with green hints; young and fresh."
+   },
+   {
+    "leiras": "Balanced, with lively aromas and the character of the wine region."
+   },
+   {
+    "leiras": "Citrus and tropical fruit, elderflower and acacia notes, lively acidity."
+   },
+   {
+    "leiras": "Of Austrian origin, rooted in Transylvania; fresh and elegant."
+   }
+  ],
+  "plakatok": [
+   {
+    "varos": "Sfântu Gheorghe"
+   },
+   {
+    "varos": "Brașov"
+   },
+   {
+    "varos": "Târgu Secuiesc"
+   },
+   {
+    "varos": "Miercurea Ciuc"
+   },
+   {
+    "varos": "Odorheiu Secuiesc"
+   }
+  ],
+  "szamok": [
+   "5 towns",
+   "5 wines",
+   "90 guests"
+  ],
+  "gondolat": [
+   "After fifty years you would think old friendships are nothing but memories. Then you sit down at a table, someone pours you a glass of wine, and it turns out nothing has faded.",
+   "At the tastings it did not matter who danced in which year. Old generations and today’s team sat side by side and laughed at the same stories. Five evenings, five towns, and everywhere the same feeling: we were home."
+  ]
+ },
+ "gala": {
+  "cim": "The anniversary gala at the Reduta",
+  "hogyan": "The idea of the gala was born in a wine garden, over a glass of wine.",
+  "este": "On 1 October 2026 we took the stage at the Reduta Cultural Centre in Brașov in front of a full house, accompanied by the Heveder band.",
+  "cimkek": [
+   "Reduta Cultural Centre",
+   "Heveder band",
+   "Sold out"
+  ],
+  "szamok": [
+   "350 spectators",
+   "sold out"
+  ],
+  "gondolat": [
+   "Taking the stage as a fifty-year-old ensemble is different from doing it at twenty. Today’s dancers performed at the gala, but many in the audience had once learned the very same steps.",
+   "Behind every spin was the work of those who came before: the rehearsal rooms, the cold basements, the long journeys. The title of the show is no accident: that evening something really did set off. The next fifty years."
+  ]
+ },
+ "film": {
+  "cim": "Csokorba kötve – the film",
+  "hogyan": "The idea came up at the first gathering after the pandemic, at the Csíki pub in Brașov: the anniversary needed something lasting. It started out as a printed publication and ended up as a documentary.",
+  "film": "The film follows three storylines: the musicians, the dancers and the families born within Bokréta. From the founders to today’s young members, from amateurs to professional dancers, they tell what the ensemble meant to them. It premiered on 17 October, on the weekend of the Deság reunion, and on 14 November it was screened in Sfântu Gheorghe at the 36th NNT, in the conference hall of the Sepsi Aréna, with the support of the Háromszék Dance Theatre and the Lajtha László Foundation.",
+  "idezet": "“…we went to university dancing, or we went to university and danced…”",
+  "alcim": "The documentary of 50 years of Bokréta",
+  "leiras": [
+   "In 1976 a few Hungarian university students in Brașov founded a folk dance ensemble. Over fifty years, more than four hundred young people have danced, played music and grown up in Bokréta. Some stayed only a few years, some it accompanied for a lifetime, and some found their partner here.",
+   "Csokorba kötve (“Tied into a bouquet”) tells their story. In twelve interviews we hear from the founders, and from leaders, dancers and musicians of different periods, all the way to today’s young members. Amateurs and professional dancers talk about what the ensemble meant to them as students, and what it means today."
+  ],
+  "szalak": [
+   {
+    "cim": "Musicians",
+    "szoveg": "The musicians without whom there is no dance: members of Bokréta’s bands from different decades."
+   },
+   {
+    "cim": "Dancers",
+    "szoveg": "From the founders to today’s team: how the rehearsal room became a second home, and what the stage gave them."
+   },
+   {
+    "cim": "Families",
+    "szoveg": "Those who found each other in Bokréta and today belong to the community as families."
+   }
+  ],
+  "utvonal": [
+   {
+    "mikor": "After the pandemic",
+    "mi": "At the first gathering, at the Csíki pub in Brașov, the idea comes up to create something lasting for the anniversary."
+   },
+   {
+    "mikor": "The idea",
+    "mi": "It starts out as a printed publication and ends up as a documentary."
+   },
+   {
+    "mikor": "The filming",
+    "mi": "Twelve interviews are recorded with founders, leaders, dancers and musicians."
+   },
+   {
+    "mikor": "17 October 2026",
+    "mi": "Premiere in Deság, on the weekend of the reunion, in a full hall."
+   },
+   {
+    "mikor": "14 November 2026",
+    "mi": "Screening in Sfântu Gheorghe at the 36th NNT, in the conference hall of the Sepsi Aréna."
+   }
+  ],
+  "gondolat": [
+   "You cannot fit a fifty-year story into a single film, but you can try to tie it into a bouquet.",
+   "In the interviews everyone told the story of their own Bokréta, and yet they all spoke about the same thing: the community that welcomed them as students and has stayed with them ever since. The film is not an ending. It is rather a reminder that we are all part of this story."
+  ]
+ },
+ "desag": {
+  "cim": "The Deság reunion",
+  "szoveg": "From 16 to 18 October we gathered in Deság, in the commune of Zetea. A great many of us came, from every generation of Bokréta: founders, dancers from the 1980s and 1990s, today’s team, and many with their families. The premiere of Csokorba kötve took place on the same weekend, on 17 October.",
+  "szamok": [
+   "170+ participants",
+   "3 days"
+  ],
+  "gondolat": [
+   "In Deság there was no stage and no audience. There was a big hall, a band and more than a hundred and seventy people bound together by a single word: Bokréta.",
+   "On Friday evening we were still reading each other’s name tags; by Saturday we no longer needed them. After decades, former dance partners danced together again, and the little ones danced among their parents and grandparents. Perhaps this weekend showed best that Bokréta is not just an ensemble, but one big family."
+  ]
+ },
+ "zaro": {
+  "cim": "After fifty years",
+  "szoveg": [
+   "Fifty years ago a few university students in Brașov decided to dance. They could not have known that what they started would last half a century, pass from generation to generation and become part of the lives of more than four hundred people.",
+   "2026 was about stopping for a moment and looking back. We raised our glasses, took the stage, joined hands in the circle again and told our story.",
+   "Thank you to everyone who has built Bokréta over the past fifty years, and to everyone who will build it from now on. The circle does not close, it only grows bigger."
+  ]
+ },
+ "emlekkonyv": {
+  "cim": "In our members’ words",
+  "bevezeto": "From the memory book, Deság, 2026 (in Hungarian)",
+  "vers": {
+   "szerzo": "János Arany – written in by K. Dénes"
+  }
+ }
+}

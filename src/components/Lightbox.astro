@@ -2,17 +2,19 @@
 // Egyetlen közös képnagyító az egész oldalon.
 // Bármely <a data-galeria="nev" href="nagy-kep.webp" data-felirat="..."> link megnyitja;
 // az azonos data-galeria értékű, éppen látható linkek között lehet lapozni.
+import { nyelvUrl, forditas } from '../i18n/i18n';
+const t = forditas(nyelvUrl(Astro.url));
 ---
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Kép nagyítva" hidden>
-  <button class="lb-zar" type="button" aria-label="Bezárás">
+<div class="lightbox" role="dialog" aria-modal="true" aria-label={t('Kép nagyítva')} hidden>
+  <button class="lb-zar" type="button" aria-label={t('Bezárás')}>
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
   </button>
   <div class="lb-sor">
-    <button class="lb-elo" type="button" aria-label="Előző kép">
+    <button class="lb-elo" type="button" aria-label={t('Előző kép')}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
     </button>
     <div class="lb-kep"><img alt="" /></div>
-    <button class="lb-kov" type="button" aria-label="Következő kép">
+    <button class="lb-kov" type="button" aria-label={t('Következő kép')}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
     </button>
   </div>

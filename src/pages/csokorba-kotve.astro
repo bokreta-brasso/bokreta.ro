@@ -3,9 +3,15 @@ import { Image, getImage } from 'astro:assets';
 import Alap from '../layouts/Alap.astro';
 import YouTube from '../components/YouTube.astro';
 import { kep } from '../lib/kepek';
-import jub from '../data/jubileum.json';
-import videok from '../data/videok.json';
-import interjuk from '../data/interjuk.json';
+import jubHu from '../data/jubileum.json';
+import videokHu from '../data/videok.json';
+import interjukHu from '../data/interjuk.json';
+import { nyelvUrl, forditas, adat } from '../i18n/i18n';
+const ny = nyelvUrl(Astro.url);
+const t = forditas(ny);
+const jub = adat(ny, 'jubileum', jubHu);
+const videok = adat(ny, 'videok', videokHu);
+const interjuk = adat(ny, 'interjuk', interjukHu);
 import site from '../data/site.json';
 
 const f = jub.film;
@@ -16,17 +22,17 @@ const premierNagy = (await getImage({ src: kep('mediatar/desag/desag-268.jpg'), 
 const plakatNagy = (await getImage({ src: kep('csokorba-kotve-plakat.jpg'), width: 1400, format: 'webp' })).src;
 const nntNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 1800, format: 'webp' })).src;
 ---
-<Alap cim="Csokorba kötve – a Bokréta 50 éves dokumentumfilmje" leiras="Tizenkét beszélgetés, három történetszál, ötven év: a brassói Bokréta Néptáncegyüttes jubileumi dokumentumfilmje." ogKep="csokorba-kotve-borito.jpg">
+<Alap cim={t('Csokorba kötve – a Bokréta 50 éves dokumentumfilmje')} leiras={t('Tizenkét beszélgetés, három történetszál, ötven év: a brassói Bokréta Néptáncegyüttes jubileumi dokumentumfilmje.')} ogKep="csokorba-kotve-borito.jpg">
   <section class="sotet ck-hero">
     <Image class="ck-hatter" src={kep('mediatar/desag/desag-268.jpg')} alt="" widths={[900, 1800]} sizes="100vw" loading="eager" />
     <div class="kont szakasz">
-      <span class="felso">Dokumentumfilm · 2026</span>
+      <span class="felso">{t('Dokumentumfilm · 2026')}</span>
       <h1>Csokorba kötve</h1>
       <p class="ck-alcim">{f.alcim}</p>
-      <p class="ck-meta">3 történetszál · 12 interjú · 2 vetítés · Készítette: {f.keszitoLink ? <a href={f.keszitoLink} target="_blank" rel="noopener">{f.keszitette}</a> : f.keszitette}</p>
+      <p class="ck-meta">{t('3 történetszál · 12 interjú · 2 vetítés · Készítette:')} {f.keszitoLink ? <a href={f.keszitoLink} target="_blank" rel="noopener">{f.keszitette}</a> : f.keszitette}</p>
       <div class="ck-gombok">
-        {film && <a class="gomb" href="#film">▶ A teljes film</a>}
-        {elozetes && <a class="gomb gomb-vonal ck-vilagos" href={`https://www.youtube.com/watch?v=${elozetes.youtube}`} target="_blank" rel="noopener">Az előzetes</a>}
+        {film && <a class="gomb" href="#film">{t('▶ A teljes film')}</a>}
+        {elozetes && <a class="gomb gomb-vonal ck-vilagos" href={`https://www.youtube.com/watch?v=${elozetes.youtube}`} target="_blank" rel="noopener">{t('Az előzetes')}</a>}
       </div>
     </div>
   </section>
@@ -34,15 +40,15 @@ const nntNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 
   <section class="kont szakasz">
     <div class="ck-leiras">
       <div>
-        <span class="felso">A filmről</span>
+        <span class="felso">{t('A filmről')}</span>
         {f.leiras.map((b, i) => {
           const m = i === 0 ? b.match(/^(\d{4})(\S*)(.*)$/s) : null;
           return m ? <p class="lead"><span class="ck-ev-sor"><span class="ck-ev">{m[1]}</span>{m[2]}</span>{m[3]}</p> : <p class="lead">{b}</p>;
         })}
         <p class="idezet">{f.idezet}</p>
       </div>
-      <a class="ck-plakat" href={plakatNagy} data-galeria="ck" data-felirat="A Csokorba kötve plakátja">
-        <Image src={kep('csokorba-kotve-plakat.jpg')} alt="A Csokorba kötve plakátja" widths={[400, 800]} sizes="(max-width: 900px) 70vw, 380px" />
+      <a class="ck-plakat" href={plakatNagy} data-galeria="ck" data-felirat={t('A Csokorba kötve plakátja')}>
+        <Image src={kep('csokorba-kotve-plakat.jpg')} alt={t('A Csokorba kötve plakátja')} widths={[400, 800]} sizes="(max-width: 900px) 70vw, 380px" />
       </a>
     </div>
   </section>
@@ -59,7 +65,7 @@ const nntNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 
   )}
 
   <section class="kont szakasz">
-    <div class="fej"><span class="felso">Három szálon</span><h2>Akik mesélnek</h2></div>
+    <div class="fej"><span class="felso">{t('Három szálon')}</span><h2>{t('Akik mesélnek')}</h2></div>
     <div class="ck-szalak">
       {f.szalak.map((s, i) => (
         <div class="ck-szal"><span class="ck-szam">{i + 1}</span><h3>{s.cim}</h3><p>{s.szoveg}</p></div>
@@ -69,22 +75,22 @@ const nntNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 
 
   <section class="puder">
     <div class="kont szakasz">
-      <div class="fej"><span class="felso">A film története</span><h2>Egy söröző asztalától a vászonig</h2></div>
+      <div class="fej"><span class="felso">{t('A film története')}</span><h2>{t('Egy söröző asztalától a vászonig')}</h2></div>
       <ol class="ck-ut">
         {f.utvonal.map((u) => <li><b>{u.mikor}</b><span>{u.mi}</span></li>)}
       </ol>
       <div class="ck-vetitesek">
         <figure>
-          <a href={premierNagy} data-galeria="ck" data-felirat="Tele terem a premier előtt, Deság, 2026. október 17.">
-            <Image src={kep('mediatar/desag/desag-268.jpg')} alt="Tele terem a premier előtt" widths={[600, 1200]} sizes="(max-width: 760px) 92vw, 560px" />
+          <a href={premierNagy} data-galeria="ck" data-felirat={t('Tele terem a premier előtt, Deság, 2026. október 17.')}>
+            <Image src={kep('mediatar/desag/desag-268.jpg')} alt={t('Tele terem a premier előtt')} widths={[600, 1200]} sizes="(max-width: 760px) 92vw, 560px" />
           </a>
-          <figcaption><b>Premier</b> · Deság, 2026. október 17.</figcaption>
+          <figcaption><b>{t('Premier')}</b> · {t('Deság, 2026. október 17.')}</figcaption>
         </figure>
         <figure>
-          <a href={nntNagy} data-galeria="ck" data-felirat="Vetítés a 36. NNT-n, Sepsiszentgyörgy">
-            <Image src={kep('csokorba-kotve-borito.jpg')} alt="A sepsiszentgyörgyi vetítés plakátja" widths={[600, 1200]} sizes="(max-width: 760px) 92vw, 560px" />
+          <a href={nntNagy} data-galeria="ck" data-felirat={t('Vetítés a 36. NNT-n, Sepsiszentgyörgy')}>
+            <Image src={kep('csokorba-kotve-borito.jpg')} alt={t('A sepsiszentgyörgyi vetítés plakátja')} widths={[600, 1200]} sizes="(max-width: 760px) 92vw, 560px" />
           </a>
-          <figcaption><b>36. NNT</b> · Sepsiszentgyörgy, 2026. november 14.</figcaption>
+          <figcaption><b>{t('36. NNT')}</b> · {t('Sepsiszentgyörgy, 2026. november 14.')}</figcaption>
         </figure>
       </div>
     </div>
@@ -92,13 +98,13 @@ const nntNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 
 
   <section class="kont szakasz" id="interjuk">
     <div class="fej-sor">
-      <div class="fej" style="margin:0;max-width:680px"><span class="felso">Teljes hosszban</span><h2>A tizenkét interjú</h2><p class="lead">A filmhez készült beszélgetések vágatlanul is megnézhetők, időrendben.{keszInterju < interjuk.length && ` Eddig ${keszInterju} érhető el, a többi hamarosan.`}</p></div>
-      <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">Lejátszási lista →</a>
+      <div class="fej" style="margin:0;max-width:680px"><span class="felso">{t('Teljes hosszban')}</span><h2>{t('A tizenkét interjú')}</h2><p class="lead">{t('A filmhez készült beszélgetések vágatlanul is megnézhetők, időrendben.')}{keszInterju < interjuk.length && ' ' + t('Eddig {n} érhető el, a többi hamarosan.', { n: keszInterju })}</p></div>
+      <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">{t('Lejátszási lista →')}</a>
     </div>
     <div class="videok">
       {interjuk.map((v) => (
         <div class={v.youtube ? 'video' : 'video hamarosan'}>
-          {v.youtube ? <YouTube id={v.youtube} cim={v.nev} /> : <span class="hamarosan-kep"><span>Hamarosan</span></span>}
+          {v.youtube ? <YouTube id={v.youtube} cim={v.nev} /> : <span class="hamarosan-kep"><span>{t('Hamarosan')}</span></span>}
           <span class="v-cim">{v.nev}</span>
           {v.szerep && <span class="halvany">{v.szerep}</span>}
         </div>
@@ -110,10 +116,10 @@ const nntNagy = (await getImage({ src: kep('csokorba-kotve-borito.jpg'), width: 
     <div class="kont szakasz">
       <a class="boraszat" href={f.keszitoLink || undefined} target={f.keszitoLink ? '_blank' : undefined} rel="noopener">
         <span class="b-ikon" aria-hidden="true">🎬</span>
-        <span>A filmet a <b>{f.keszitette}</b> készítette. Köszönjük a munkájukat, és mindenkinek, aki mesélt nekünk.</span>
+        <span set:html={t('A filmet a <b>{k}</b> készítette. Köszönjük a munkájukat, és mindenkinek, aki mesélt nekünk.', { k: f.keszitette })} />
         {f.keszitoLink && <span class="b-link">{f.keszitette} →</span>}
       </a>
-      <p class="ck-koszonet">A sepsiszentgyörgyi vetítés a Háromszék Táncszínház és a Lajtha László Alapítvány közreműködésével valósult meg.</p>
+      <p class="ck-koszonet">{t('A sepsiszentgyörgyi vetítés a Háromszék Táncszínház és a Lajtha László Alapítvány közreműködésével valósult meg.')}</p>
     </div>
   </section>
 </Alap>

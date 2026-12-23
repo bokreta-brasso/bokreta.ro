@@ -1,0 +1,169 @@
+{
+ "bevezeto": "Un an, patru mari întâlniri: degustări de vin în cinci orașe, o gală festivă la Reduta, un documentar și marea reîntâlnire de la Deság. Așa am sărbătorit cei cincizeci de ani.",
+ "borkostolo": {
+  "cim": "Cinci orașe, un pahar, povestea unei jumătăți de secol",
+  "hogyan": "Ideea a pornit de la un chestionar trimis membrilor. Czirmai Levente, proprietarul Czirmai Family Winery, el însuși fost membru Bokréta, s-a oferit în răspunsul său să sărbătorim alături de vinurile lui. Așa s-a născut primul șir de evenimente al anului aniversar.",
+  "zajlas": "Între 19 și 30 august am ciocnit un pahar în cinci locuri din Secuime și din Brașov. I-am așteptat pe toți membrii Bokréta și pe toți cei interesați de povestea de cincizeci de ani a ansamblului: vinuri albe alese de pe Târnave, discuții bune, povești vechi și vești despre evenimentele aniversare din octombrie. Încasările au susținut anul aniversar.",
+  "varosok": [
+   {
+    "nev": "Sfântu Gheorghe",
+    "datum": "19 august · 19:00"
+   },
+   {
+    "nev": "Brașov",
+    "datum": "20 august · 19:30"
+   },
+   {
+    "nev": "Târgu Secuiesc",
+    "datum": "21 august · 19:00"
+   },
+   {
+    "nev": "Miercurea Ciuc",
+    "datum": "29 august · 19:00"
+   },
+   {
+    "nev": "Odorheiu Secuiesc",
+    "datum": "30 august · 18:00"
+   }
+  ],
+  "borok": [
+   {
+    "leiras": "Proaspăt, ușor aromat, se potrivește cu multe feluri de mâncare."
+   },
+   {
+    "leiras": "Galben-pai cu reflexe verzui; tânăr și proaspăt."
+   },
+   {
+    "leiras": "Echilibrat, cu arome vii și caracterul podgoriei."
+   },
+   {
+    "leiras": "Citrice și fructe tropicale, note de soc și salcâm, aciditate vie."
+   },
+   {
+    "leiras": "De origine austriacă, înrădăcinat în Transilvania; proaspăt și elegant."
+   }
+  ],
+  "plakatok": [
+   {
+    "varos": "Sfântu Gheorghe"
+   },
+   {
+    "varos": "Brașov"
+   },
+   {
+    "varos": "Târgu Secuiesc"
+   },
+   {
+    "varos": "Miercurea Ciuc"
+   },
+   {
+    "varos": "Odorheiu Secuiesc"
+   }
+  ],
+  "szamok": [
+   "5 orașe",
+   "5 vinuri",
+   "90 de invitați"
+  ],
+  "gondolat": [
+   "După cincizeci de ani ai crede că din vechile prietenii n-au rămas decât amintiri. Apoi te așezi la o masă, cineva îți toarnă un pahar de vin și se dovedește că nimic nu s-a tocit.",
+   "La degustări n-a contat cine în ce an a dansat. Vechile generații și echipa de azi au stat una lângă alta și au râs la aceleași povești. Cinci seri, cinci orașe și peste tot același sentiment: am ajuns acasă."
+  ]
+ },
+ "gala": {
+  "cim": "Gala aniversară de la Reduta",
+  "hogyan": "Ideea galei s-a născut într-o grădină de vară, la un pahar de vin.",
+  "este": "Pe 1 octombrie 2026 am urcat pe scena Centrului Cultural Reduta din Brașov în fața unei săli pline, acompaniați de formația Heveder.",
+  "cimkek": [
+   "Centrul Cultural Reduta",
+   "Formația Heveder",
+   "Sală plină"
+  ],
+  "szamok": [
+   "350 de spectatori",
+   "sală plină"
+  ],
+  "gondolat": [
+   "E altceva să urci pe scenă ca ansamblu de cincizeci de ani decât la douăzeci. La gală au dansat membrii de azi, dar în sală stăteau mulți dintre cei care învățaseră cândva aceiași pași.",
+   "În spatele fiecărei învârtiri se afla munca înaintașilor: sălile de repetiții, subsolurile reci, drumurile lungi. Titlul spectacolului nu e întâmplător: în seara aceea chiar a pornit ceva. Următorii cincizeci de ani."
+  ]
+ },
+ "film": {
+  "cim": "Csokorba kötve – filmul",
+  "hogyan": "Ideea a apărut la prima întâlnire de după pandemie, la Csíki Söröző din Brașov: pentru aniversare trebuia să facem ceva durabil. A pornit ca o publicație tipărită și a devenit un documentar.",
+  "film": "Filmul urmează trei fire: muzicienii, dansatorii și familiile născute în Bokréta. De la fondatori până la tinerii de azi, de la amatori la dansatori profesioniști, povestesc ce a însemnat ansamblul pentru ei. Premiera a avut loc pe 17 octombrie, în weekendul reîntâlnirii de la Deság, iar pe 14 noiembrie l-am proiectat și la Sfântu Gheorghe, în cadrul celei de-a 36-a ediții NNT, în sala de conferințe a Sepsi Aréna, cu sprijinul Teatrului de Dans Háromszék și al Fundației Lajtha László.",
+  "idezet": "„…mergeam la facultate dansând, sau mergeam la facultate și dansam…”",
+  "alcim": "Documentarul celor 50 de ani Bokréta",
+  "leiras": [
+   "În 1976, câțiva studenți maghiari din Brașov au înființat un ansamblu de dansuri populare. În cincizeci de ani, peste patru sute de tineri au dansat, au cântat și au crescut în Bokréta. Unii au rămas doar câțiva ani, pe alții i-a însoțit toată viața, iar alții și-au găsit aici perechea.",
+   "Csokorba kötve („Legați într-un buchet”) le spune povestea. În douăsprezece interviuri vorbesc fondatorii, conducătorii, dansatorii și muzicienii diferitelor perioade, până la tinerii de azi. Amatori și dansatori profesioniști povestesc ce a însemnat ansamblul pentru ei ca studenți și ce înseamnă astăzi."
+  ],
+  "szalak": [
+   {
+    "cim": "Muzicienii",
+    "szoveg": "Muzicanții fără de care nu există dans: membrii formațiilor Bokréta din decenii diferite."
+   },
+   {
+    "cim": "Dansatorii",
+    "szoveg": "De la fondatori până la echipa de azi: cum a devenit sala de repetiții a doua casă și ce le-a dat scena."
+   },
+   {
+    "cim": "Familiile",
+    "szoveg": "Cei care s-au găsit în Bokréta și astăzi aparțin comunității ca familie."
+   }
+  ],
+  "utvonal": [
+   {
+    "mikor": "După pandemie",
+    "mi": "La prima întâlnire, la Csíki Söröző din Brașov, apare ideea de a face ceva durabil pentru aniversare."
+   },
+   {
+    "mikor": "Ideea",
+    "mi": "Pornește ca publicație tipărită și devine, în final, un documentar."
+   },
+   {
+    "mikor": "Filmările",
+    "mi": "Se realizează douăsprezece interviuri cu fondatori, conducători, dansatori și muzicieni."
+   },
+   {
+    "mikor": "17 octombrie 2026",
+    "mi": "Premiera la Deság, în weekendul reîntâlnirii, cu sala plină."
+   },
+   {
+    "mikor": "14 noiembrie 2026",
+    "mi": "Proiecție la Sfântu Gheorghe, în cadrul celei de-a 36-a ediții NNT, în sala de conferințe a Sepsi Aréna."
+   }
+  ],
+  "gondolat": [
+   "O poveste de cincizeci de ani nu încape într-un singur film, dar poți încerca să o legi într-un buchet.",
+   "În interviuri, fiecare și-a povestit propria Bokréta și totuși toți vorbeau despre același lucru: comunitatea care i-a primit ca studenți și care îi însoțește de atunci. Filmul nu este un final. Mai degrabă o amintire că toți facem parte din această poveste."
+  ]
+ },
+ "desag": {
+  "cim": "Marea reîntâlnire de la Deság",
+  "szoveg": "Între 16 și 18 octombrie ne-am adunat la Deság, în comuna Zetea. Am venit foarte mulți, din toate generațiile Bokréta: fondatori, dansatori din anii ’80 și ’90, echipa de azi și mulți împreună cu familiile lor. Tot în acest weekend, pe 17 octombrie, a avut loc și premiera filmului Csokorba kötve.",
+  "szamok": [
+   "170+ participanți",
+   "3 zile"
+  ],
+  "gondolat": [
+   "La Deság nu a existat scenă și public. A fost o sală mare, o formație și peste o sută șaptezeci de oameni legați de un singur cuvânt: Bokréta.",
+   "Vineri seara încă citeam ecusoanele cu nume, sâmbătă nu mai era nevoie de ele. După decenii, foști parteneri de dans au dansat din nou împreună, iar cei mici au dansat printre părinți și bunici. Poate acest weekend a arătat cel mai bine că Bokréta nu este doar un ansamblu, ci o mare familie."
+  ]
+ },
+ "zaro": {
+  "cim": "După cincizeci de ani",
+  "szoveg": [
+   "Acum cincizeci de ani, câțiva studenți din Brașov au hotărât să danseze. Nu aveau de unde să știe că ceea ce începeau va dura o jumătate de secol, va trece din generație în generație și va face parte din viața a peste patru sute de oameni.",
+   "2026 a fost despre a ne opri o clipă și a privi înapoi. Am ciocnit un pahar, am urcat pe scenă, ne-am prins din nou în horă și ne-am spus povestea.",
+   "Mulțumim tuturor celor care au construit Bokréta în ultimii cincizeci de ani și tuturor celor care o vor construi de acum înainte. Hora nu se închide, doar devine tot mai mare."
+  ]
+ },
+ "emlekkonyv": {
+  "cim": "În cuvintele membrilor",
+  "bevezeto": "Din cartea de amintiri, Deság, 2026 (în maghiară)",
+  "vers": {
+   "szerzo": "Arany János – scris de K. Dénes"
+  }
+ }
+}
