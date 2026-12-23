@@ -3,106 +3,394 @@ import Alap from '../layouts/Alap.astro';
 import site from '../data/site.json';
 import tagok from '../data/tagok.json';
 import vezetok from '../data/vezetok.json';
+import interjuk from '../data/interjuk.json';
 
-// Adatvédelem: a nyilvános névsorban csak név, évek, szerep és forrás szerepel – elérhetőség soha.
-const evtizedek = ['Mind', ...[...new Set(tagok.map((t) => t.evtized))].sort()];
-const rendezett = [...tagok].sort((a, b) => a.evtized.localeCompare(b.evtized) || a.nev.localeCompare(b.nev, 'hu'));
+// Adatvédelem: a nyilvános névsorban csak név, csatlakozás éve és szerep szerepel – elérhetőség soha.
+// A névsor a scripts/import_tagok.py szkripttel frissíthető a Bokréta-táblázatból.
+
+type Tag = { nev: string; ev: number | null; evek: number[]; szerep: string };
+const lista = tagok as Tag[];
+
 const kapcsolat = site.email ? `mailto:${site.email}?subject=Névsor` : site.kozossegi.facebook;
-const monogram = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
----
-<Alap cim="A bokrétások névsora" leiras="Mindenki, aki valaha a Bokrétában táncolt vagy zenélt. Keresd meg magad, a párodat, a régi csapatodat." ogKep="alapitok.jpg">
-  <section class="kont szakasz">
-    <div class="fej" style="max-width:780px">
-      <span class="felso">Névsor · 1976 óta</span>
-      <h1 style="font-size:clamp(40px,7vw,64px)">A bokrétások névsora</h1>
-      <p class="lead">Mindenki, aki valaha a Bokrétában táncolt vagy zenélt. Keresd meg magad, a párodat, a régi csapatodat. A lista folyamatosan bővül – az első nevek az alapítók csoportképéről valók.</p>
-    </div>
 
-    <div class="kereso">
-      <label class="sr-only" for="kereses">Keresés név szerint</label>
-      <input id="kereses" type="search" placeholder="Keresés név szerint…" autocomplete="off" />
-      <span class="halvany" id="talalat">{tagok.length} név</span>
-    </div>
-    {evtizedek.length > 2 && (
-      <div class="szurok" role="group" aria-label="Évtized" id="evtized">
-        {evtizedek.map((d, i) => <button type="button" class="szuro" aria-pressed={i === 0 ? 'true' : 'false'} data-d={d}>{d === 'Mind' ? 'Mind' : `${d}-es évek`}</button>)}
+// Vezetői szerepek tagonként
+const vezetoje = new Map<string, { kat: string; idoszak: string }[]>();
+for (const v of vezetok) {
+  v.tagok.forEach((t, i) => {
+    const kulcs = t || v.nevek[i];
+    if (!vezetoje.has(kulcs)) vezetoje.set(kulcs, []);
+    vezetoje.get(kulcs)!.push({ kat: v.kategoria, idoszak: v.idoszak });
+  });
+}
+// Interjúk tagonként
+const interjuja = new Map<string, { cim: string; youtube: string }>();
+for (const i of interjuk) for (const t of i.tagok ?? []) interjuja.set(t, { cim: i.nev, youtube: i.youtube });
+
+// Évfolyamok
+const evek = [...new Set(lista.map((t) => t.ev).filter(Boolean) as number[])].sort((a, b) => a - b);
+const elso = evek[0], utolso = evek[evek.length - 1];
+const szamlalo = new Map<number, number>();
+lista.forEach((t) => t.ev && szamlalo.set(t.ev, (szamlalo.get(t.ev) ?? 0) + 1));
+const max = Math.max(...szamlalo.values());
+const osszesEv = Array.from({ length: utolso - elso + 1 }, (_, i) => elso + i);
+const csoport = evek.map((ev) => ({ ev, tagok: lista.filter((t) => t.ev === ev).sort((a, b) => a.nev.localeCompare(b.nev, 'hu')) }));
+const evfolyamVezetoi = (ev: number) =>
+  vezetok.filter((v) => v.kategoria === 'egyuttes' && parseInt(v.idoszak) === ev).flatMap((v) => v.nevek);
+
+const evtizedek = [...new Set(evek.map((e) => Math.floor(e / 10) * 10))];
+const szerepek = ['Táncos', 'Zenész', 'Szólista', 'Balladamondó', 'Bemondó', 'Szervező'];
+
+const egyuttesV = vezetok.filter((v) => v.kategoria === 'egyuttes');
+const zenekarV = vezetok.filter((v) => v.kategoria === 'zenekar');
+const vezetoSzam = new Set(egyuttesV.flatMap((v) => v.tagok.map((t, i) => t || v.nevek[i]))).size;
+const zenekarSzam = new Set(zenekarV.flatMap((v) => v.nevek)).size;
+
+const monogram = (n: string) => n.split(/[\s-]+/).map((w) => w[0]).join('').slice(0, 2);
+const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+---
+<Alap cim="A bokrétások névsora" leiras={`${lista.length} név, ${elso}-tól ${utolso}-ig. Keresd meg magad, a párodat, a régi évfolyamodat – és nézd meg, kik vezették a Bokrétát ötven év alatt.`} ogKep="alapitok.jpg">
+  <section class="nevsor-hero">
+    <div class="kont">
+      <span class="felso">Névsor · {elso} óta</span>
+      <h1>Akik a Bokrétában<br /><em>táncoltak és zenéltek</em></h1>
+      <p class="lead">Ötven év alatt több száz egyetemista fordult meg a Bokrétában. Keresd meg magad, a táncpárodat, a régi évfolyamodat.</p>
+      <div class="nagy-szamok">
+        <div><b data-szamlal={lista.length}>{lista.length}</b><span>bokrétás a listán</span></div>
+        <div><b data-szamlal={evek.length}>{evek.length}</b><span>évfolyam</span></div>
+        <div><b data-szamlal={vezetoSzam}>{vezetoSzam}</b><span>együttesvezető</span></div>
+        <div><b data-szamlal={zenekarSzam}>{zenekarSzam}</b><span>zenekarvezető</span></div>
       </div>
-    )}
-    <div class="tablazat-doboz">
-      <table>
-        <thead><tr><th scope="col">Név</th><th scope="col">Időszak</th><th scope="col">Szerep</th><th scope="col">Forrás</th></tr></thead>
-        <tbody>
-          {rendezett.map((t) => (
-            <tr data-nev={t.nev.toLowerCase()} data-d={t.evtized}>
-              <td class="nev">{t.nev}</td>
-              <td>{t.csatlakozott || `${t.evtized}-es évek`}</td>
-              <td>{t.szerep || '–'}</td>
-              <td class="halvany">{t.forras}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
-    <p id="nincs" class="lead" style="padding:20px 0" hidden>Nincs találat. Próbálj más névrészletet, vagy jelezd nekünk, ha hiányzik valaki.</p>
   </section>
 
-  {vezetok.length > 0 && (
-    <section class="sotet">
-      <div class="kont szakasz">
-        <div class="fej" style="max-width:760px">
-          <span class="felso">Akik vezették</span>
-          <h2>A Bokréta vezetői</h2>
-          <p class="lead">Elnökök, művészeti vezetők, koreográfusok és zenekarvezetők. A lista bővül.</p>
-        </div>
-        <div class="vezetok">
-          {vezetok.map((v) => (
-            <div class="vezeto">
-              <span class="mono" aria-hidden="true">{monogram(v.nev)}</span>
-              <div>
-                <small>{v.szerep}{v.idoszak && ` · ${v.idoszak}`}</small>
-                <b>{v.nev}</b>
-                {v.megjegyzes && <p>{v.megjegyzes}</p>}
-              </div>
-            </div>
-          ))}
-        </div>
+  <section class="kont kereso-blokk" id="kereso">
+    <div class="kereso nagy">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <label class="sr-only" for="kereses">Keresés név szerint</label>
+      <input id="kereses" type="search" placeholder="Írd be a neved vagy egy évszámot…" autocomplete="off" />
+      <span class="halvany" id="talalat" aria-live="polite">{lista.length} név</span>
+    </div>
+
+    <div class="evdiagram" aria-label="Csatlakozók évenként – kattints egy évre">
+      <div class="oszlopok" id="oszlopok">
+        {osszesEv.map((ev) => {
+          const n = szamlalo.get(ev) ?? 0;
+          return (
+            <button type="button" class="oszlop" data-ev={ev} disabled={n === 0} title={`${ev}: ${n} új bokrétás`} aria-label={`${ev}: ${n} új bokrétás`} aria-pressed="false">
+              <span style={`height:${n ? Math.max(8, (n / max) * 100) : 3}%`}></span>
+            </button>
+          );
+        })}
       </div>
-    </section>
-  )}
+      <div class="evcimkek" aria-hidden="true">
+        <span style="left:0">{elso}</span>
+        {evtizedek.filter((d) => d - elso >= 6 && utolso - d >= 6).map((d) => <span style={`left:${((d - elso) / (osszesEv.length - 1)) * 100}%`}>{d}</span>)}
+        <span style="left:100%">{utolso}</span>
+      </div>
+    </div>
+
+    <div class="szuro-sor">
+      <div class="szurok" role="group" aria-label="Évtized" id="evtized">
+        <button type="button" class="szuro" aria-pressed="true" data-d="">Minden évtized</button>
+        {evtizedek.map((d) => <button type="button" class="szuro" aria-pressed="false" data-d={d}>{`${String(d).slice(2)}-es évek`}</button>)}
+      </div>
+      <div class="szurok" role="group" aria-label="Szerep" id="szerep">
+        <button type="button" class="szuro kicsi" aria-pressed="true" data-sz="">Mindenki</button>
+        {szerepek.map((s) => <button type="button" class="szuro kicsi" aria-pressed="false" data-sz={s}>{s}</button>)}
+        <button type="button" class="szuro kicsi" aria-pressed="false" data-sz="vezeto">★ Vezetők</button>
+        <button type="button" class="szuro kicsi" aria-pressed="false" data-sz="interju">▶ Interjúval</button>
+      </div>
+      <div class="szuro-gombok">
+        <button type="button" class="link-gomb" id="veletlen">🎲 Véletlen évfolyam</button>
+        <button type="button" class="link-gomb" id="torles" hidden>✕ Szűrők törlése</button>
+      </div>
+    </div>
+
+    <div id="evfolyamok">
+      {csoport.map(({ ev, tagok: tt }) => {
+        const vez = evfolyamVezetoi(ev);
+        return (
+          <section class="evfolyam" data-ev={ev} id={`ev-${ev}`}>
+            <header>
+              <h2><span>{ev}</span></h2>
+              <p><b data-db>{tt.length}</b> új bokrétás{vez.length > 0 && <> · vezető: {vez.join(', ')}</>}</p>
+            </header>
+            <ul class="tablo">
+              {tt.map((t) => {
+                const v = vezetoje.get(t.nev) ?? [];
+                const iv = interjuja.get(t.nev);
+                const kereso = ekezet(`${t.nev} ${t.evek.join(' ')}`);
+                return (
+                  <li class:list={['tag', { vez: v.length > 0 }]} data-k={kereso} data-sz={t.szerep} data-v={v.length ? '1' : ''} data-i={iv ? '1' : ''}>
+                    <span class="mono" aria-hidden="true">{monogram(t.nev)}</span>
+                    <div>
+                      <b>{t.nev}</b>
+                      <small>{t.szerep}{t.evek.length > 1 && ` · ${t.evek.join(', ')}`}</small>
+                      {(v.length > 0 || iv) && (
+                        <span class="jelvenyek">
+                          {v.map((x) => <span class="jel">★ {x.kat === 'zenekar' ? 'Zenekarvezető' : 'Vezető'} {x.idoszak}</span>)}
+                          {iv && (iv.youtube
+                            ? <a class="jel piros" href={`https://www.youtube.com/watch?v=${iv.youtube}`} target="_blank" rel="noopener">▶ Interjú</a>
+                            : <span class="jel halv">Interjú hamarosan</span>)}
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+    <div id="nincs" class="nincs" hidden>
+      <p class="lead">Nincs találat. Próbálj más névrészletet (ékezet nélkül is működik), vagy írd meg nekünk, ha hiányzik valaki.</p>
+      <a class="gomb" href={kapcsolat} rel="noopener">Hiányzó név beküldése</a>
+    </div>
+  </section>
+
+  <section class="sotet" id="vezetok">
+    <div class="kont szakasz">
+      <div class="fej" style="max-width:760px">
+        <span class="felso">Akik vezették</span>
+        <h2>Ötven év, {egyuttesV.length} vezetői időszak</h2>
+        <p class="lead">A Bokréta élén évről évre egyetemisták álltak: ők szervezték a próbákat, a fellépéseket és a táborokat. Kattints egy névre, és megmutatjuk az évfolyamát.</p>
+      </div>
+      <div class="vonal-tabla">
+        <h3>Az együttes vezetői</h3>
+        <ol class="vezeto-idovonal">
+          {egyuttesV.map((v) => (
+            <li>
+              <span class="idoszak">{v.idoszak}</span>
+              <span class="nevek">{v.nevek.map((n, i) => <button type="button" class="nev-link" data-nev={v.tagok[i] || n}>{n}</button>)}</span>
+            </li>
+          ))}
+        </ol>
+        <h3>A zenekar vezetői</h3>
+        <ol class="vezeto-idovonal zenekar">
+          {zenekarV.map((v) => (
+            <li>
+              <span class="idoszak">{v.idoszak}</span>
+              <span class="nevek">{v.nevek.map((n, i) => <button type="button" class="nev-link" data-nev={v.tagok[i] || n}>{n}</button>)}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
 
   <section class="kont szakasz">
     <div class="felhivas">
-      <h2>Hiányzol a listáról?</h2>
-      <p class="lead">Ha nem találod magad, rossz az adat, vagy nem szeretnéd, hogy a neved szerepeljen, írj nekünk, és javítjuk.</p>
+      <h2>Hiányzol, vagy elírtuk a neved?</h2>
+      <p class="lead">A névsort régi jegyzékekből és emlékezetből állítottuk össze, ezért biztosan van benne hiány és hiba. Ha nem találod magad, rossz az évszám, a neved azóta megváltozott, vagy nem szeretnéd, hogy szerepelj, írj nekünk, és javítjuk.</p>
       <a class="gomb" href={kapcsolat} rel="noopener">Adat beküldése vagy javítása</a>
     </div>
   </section>
 </Alap>
 
+<style>
+  .nevsor-hero { background: var(--krem); border-bottom: 1px solid var(--vonal); background-image: radial-gradient(circle at 85% 20%, rgba(216,30,37,.08), transparent 45%); }
+  .nevsor-hero .kont { padding-top: clamp(40px, 7vw, 80px); padding-bottom: clamp(32px, 5vw, 56px); }
+  .nevsor-hero h1 { font-family: var(--serif); font-size: clamp(40px, 6.5vw, 72px); line-height: 1.02; margin: 10px 0 16px; color: var(--barna); }
+  .nevsor-hero h1 em { color: var(--piros); font-weight: 600; }
+  .nevsor-hero .lead { max-width: 640px; }
+  .nagy-szamok { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; max-width: 820px; }
+  .nagy-szamok div { border-left: 3px solid var(--piros); padding: 4px 0 4px 14px; }
+  .nagy-szamok b { display: block; font-family: var(--serif); font-size: clamp(36px, 5vw, 54px); font-style: italic; color: var(--piros); line-height: 1.05; }
+  .nagy-szamok span { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--barna-2); }
+
+  .kereso-blokk { padding-top: 32px; padding-bottom: clamp(48px, 8vw, 88px); }
+  .kereso.nagy { position: sticky; top: 84px; z-index: 20; display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--barna); border-radius: 40px; padding: 6px 22px; box-shadow: 0 10px 30px rgba(35,26,23,.12); }
+  .kereso.nagy svg { color: var(--piros); flex: none; }
+  .kereso.nagy input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: 19px; padding: 12px 0; background: transparent; font-family: var(--sans); color: var(--barna); }
+  .kereso.nagy #talalat { white-space: nowrap; font-weight: 600; font-size: 15px; }
+  .kereso.nagy:focus-within { border-color: var(--piros); }
+
+  .evdiagram { margin: 28px 0 8px; }
+  .oszlopok { display: flex; align-items: flex-end; gap: 2px; height: 110px; }
+  .oszlop { flex: 1; height: 100%; display: flex; align-items: flex-end; background: none; border: 0; padding: 0; cursor: pointer; }
+  .oszlop span { display: block; width: 100%; background: #D7BDB3; border-radius: 3px 3px 0 0; transition: background .15s, transform .15s; transform-origin: bottom; }
+  .oszlop:hover span, .oszlop:focus-visible span { background: var(--piros-sotet); }
+  .oszlop[aria-pressed='true'] span { background: var(--piros); }
+  .oszlop:disabled { cursor: default; }
+  .oszlopok.szur .oszlop:not([aria-pressed='true']) span { opacity: .45; }
+  .evcimkek { position: relative; height: 22px; border-top: 2px solid var(--barna); margin-top: 0; }
+  .evcimkek span { position: absolute; top: 4px; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: var(--barna-2); }
+  .evcimkek span:first-child { transform: none; }
+  .evcimkek span:last-child { transform: translateX(-100%); }
+
+  .szuro-sor { display: flex; flex-direction: column; gap: 4px; margin: 18px 0 8px; }
+  .szuro-sor .szurok { margin-bottom: 6px; }
+  .szuro.kicsi { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  .szuro-gombok { display: flex; gap: 18px; flex-wrap: wrap; }
+  .link-gomb { background: none; border: 0; padding: 8px 0; font: inherit; font-weight: 700; color: var(--piros-szoveg); cursor: pointer; }
+  .link-gomb:hover { text-decoration: underline; }
+
+  .evfolyam { padding-top: 36px; scroll-margin-top: 170px; }
+  .evfolyam[hidden] { display: none; }
+  .evfolyam header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--vonal); padding-bottom: 10px; margin-bottom: 14px; }
+  .evfolyam h2 { font-family: var(--serif); font-size: clamp(34px, 4.5vw, 48px); font-style: italic; color: var(--piros); line-height: 1; margin: 0; }
+  .evfolyam header p { color: var(--barna-2); font-size: 15px; }
+  .tablo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .tag { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--vonal); border-radius: 4px; padding: 12px 14px; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .tag[hidden] { display: none; }
+  .tag:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(35,26,23,.1); border-color: #D7BDB3; }
+  .tag.vez { border-color: var(--piros); box-shadow: inset 3px 0 0 var(--piros); }
+  .tag.kiemel { outline: 3px solid var(--piros); outline-offset: 2px; }
+  .tag .mono { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--puder); color: var(--piros-sotet); display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 700; font-size: 16px; }
+  .tag.vez .mono { background: var(--piros); color: #fff; }
+  .tag b { display: block; font-size: 16px; line-height: 1.3; color: var(--barna); }
+  .tag small { display: block; font-size: 13px; color: var(--halvany); margin-top: 2px; }
+  .jelvenyek { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .jel { white-space: nowrap; font-size: 11.5px; font-weight: 700; letter-spacing: .3px; padding: 3px 8px; border-radius: 12px; background: var(--krem); color: var(--piros-sotet); text-decoration: none; }
+  .jel.piros { background: var(--piros); color: #fff; }
+  .jel.piros:hover { background: var(--piros-sotet); }
+  .jel.halv { color: var(--halvany); }
+  .nincs[hidden] { display: none; }
+  .nincs { padding: 32px 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+
+  .vonal-tabla h3 { font-family: var(--serif); font-size: 26px; font-style: italic; margin: 30px 0 14px; color: #fff; }
+  .vezeto-idovonal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 24px; }
+  .vezeto-idovonal li { display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #4A3833; }
+  .vezeto-idovonal .idoszak { flex: none; width: 92px; font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--rozsa); font-size: 17px; }
+  .vezeto-idovonal .nevek { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+  .nev-link { background: none; border: 0; padding: 2px 0; font: inherit; font-weight: 600; color: #fff; cursor: pointer; text-align: left; }
+  .nev-link:hover { color: var(--rozsa); text-decoration: underline; }
+
+  @media (max-width: 700px) {
+    .nagy-szamok { grid-template-columns: repeat(2, 1fr); }
+    .kereso.nagy { top: 78px; padding: 4px 16px; }
+    .kereso.nagy input { font-size: 17px; }
+    .oszlopok { height: 80px; gap: 1px; }
+    .tablo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tag > div { min-width: 0; }
+    .tag b { overflow-wrap: anywhere; }
+    .jel { white-space: normal; }
+    .szuro-sor .szurok { flex-wrap: nowrap; overflow-x: auto; margin-left: -24px; margin-right: -24px; padding: 2px 24px 6px; scrollbar-width: none; }
+    .szuro-sor .szurok::-webkit-scrollbar { display: none; }
+    .szuro-sor .szuro { flex: none; min-height: 38px; padding: 0 14px; font-size: 14px; }
+    .jel { font-size: 10.5px; padding: 2px 6px; }
+    .tag { padding: 10px; gap: 8px; }
+    .tag .mono { width: 32px; height: 32px; font-size: 13px; }
+    .tag b { font-size: 14.5px; }
+  }
+  @media (max-width: 360px) { .tablo { grid-template-columns: 1fr; } }
+</style>
+
 <script>
+  const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const input = document.getElementById('kereses') as HTMLInputElement;
-  const sorok = [...document.querySelectorAll<HTMLTableRowElement>('tbody tr')];
   const talalat = document.getElementById('talalat')!;
   const nincs = document.getElementById('nincs')!;
-  let d = 'Mind';
-  const ekezet = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const szur = () => {
-    const q = ekezet(input.value.trim());
+  const torles = document.getElementById('torles')!;
+  const oszlopok = document.getElementById('oszlopok')!;
+  const evfolyamok = [...document.querySelectorAll<HTMLElement>('.evfolyam')];
+  const allapot = { q: '', d: '', sz: '', ev: '' };
+
+  const pressed = (csoport: Element, gomb: Element | null) =>
+    csoport.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === gomb)));
+
+  function szur(frissitUrl = true) {
+    const q = ekezet(allapot.q.trim());
     let n = 0;
-    sorok.forEach((s) => {
-      const ok = (d === 'Mind' || s.dataset.d === d) && (!q || ekezet(s.dataset.nev || '').includes(q));
-      s.hidden = !ok;
-      if (ok) n++;
-    });
+    for (const sec of evfolyamok) {
+      const ev = sec.dataset.ev!;
+      const evOk = (!allapot.ev || allapot.ev === ev) && (!allapot.d || ev.startsWith(allapot.d.slice(0, 3)));
+      let db = 0;
+      sec.querySelectorAll<HTMLElement>('.tag').forEach((t) => {
+        let ok = evOk && (!q || t.dataset.k!.includes(q) || ev.includes(q));
+        if (ok && allapot.sz) {
+          ok = allapot.sz === 'vezeto' ? !!t.dataset.v : allapot.sz === 'interju' ? !!t.dataset.i : t.dataset.sz!.includes(allapot.sz);
+        }
+        t.hidden = !ok;
+        if (ok) db++;
+      });
+      sec.hidden = db === 0;
+      n += db;
+    }
     talalat.textContent = `${n} név`;
     nincs.hidden = n > 0;
-  };
-  input.addEventListener('input', szur);
-  document.getElementById('evtized')?.addEventListener('click', (e) => {
+    const aktiv = !!(allapot.q || allapot.d || allapot.sz || allapot.ev);
+    torles.hidden = !aktiv;
+    oszlopok.classList.toggle('szur', !!allapot.ev);
+    oszlopok.querySelectorAll<HTMLButtonElement>('.oszlop').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ev === allapot.ev)));
+    if (frissitUrl) {
+      const p = new URLSearchParams();
+      Object.entries(allapot).forEach(([k, v]) => v && p.set(k, v));
+      history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+    }
+  }
+
+  input.addEventListener('input', () => { allapot.q = input.value; szur(); });
+  document.getElementById('evtized')!.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-d]');
     if (!b) return;
-    d = b.dataset.d!;
-    b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    allapot.d = b.dataset.d!; allapot.ev = '';
+    pressed(b.parentElement!, b); szur();
+  });
+  document.getElementById('szerep')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-sz]');
+    if (!b) return;
+    allapot.sz = b.dataset.sz!;
+    pressed(b.parentElement!, b); szur();
+  });
+  oszlopok.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.oszlop');
+    if (!b || b.disabled) return;
+    allapot.ev = allapot.ev === b.dataset.ev ? '' : b.dataset.ev!;
+    allapot.d = '';
+    pressed(document.getElementById('evtized')!, document.querySelector('#evtized [data-d=""]'));
+    szur();
+    if (allapot.ev) document.getElementById(`ev-${allapot.ev}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('veletlen')!.addEventListener('click', () => {
+    const e = evfolyamok[Math.floor(Math.random() * evfolyamok.length)].dataset.ev!;
+    Object.assign(allapot, { q: '', d: '', sz: '', ev: e });
+    input.value = '';
+    pressed(document.getElementById('evtized')!, document.querySelector('#evtized [data-d=""]'));
+    pressed(document.getElementById('szerep')!, document.querySelector('#szerep [data-sz=""]'));
+    szur();
+    document.getElementById(`ev-${e}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  torles.addEventListener('click', () => {
+    Object.assign(allapot, { q: '', d: '', sz: '', ev: '' });
+    input.value = '';
+    pressed(document.getElementById('evtized')!, document.querySelector('#evtized [data-d=""]'));
+    pressed(document.getElementById('szerep')!, document.querySelector('#szerep [data-sz=""]'));
     szur();
   });
+  // Vezető nevére kattintva: rákeres és kiemeli
+  document.querySelectorAll<HTMLButtonElement>('.nev-link').forEach((b) =>
+    b.addEventListener('click', () => {
+      Object.assign(allapot, { q: b.dataset.nev!, d: '', sz: '', ev: '' });
+      input.value = b.dataset.nev!;
+      szur();
+      const elso = document.querySelector<HTMLElement>('.tag:not([hidden])');
+      document.getElementById('kereso')!.scrollIntoView({ behavior: 'smooth' });
+      if (elso) { elso.classList.add('kiemel'); setTimeout(() => elso.classList.remove('kiemel'), 2500); }
+    })
+  );
+
+  // Megosztható link: ?q=név&ev=1987&d=1980&sz=Zenész
+  const p = new URLSearchParams(location.search);
+  allapot.q = p.get('q') ?? ''; allapot.d = p.get('d') ?? ''; allapot.sz = p.get('sz') ?? ''; allapot.ev = p.get('ev') ?? '';
+  if (allapot.q) input.value = allapot.q;
+  if (allapot.d) pressed(document.getElementById('evtized')!, document.querySelector(`#evtized [data-d="${allapot.d}"]`));
+  if (allapot.sz) pressed(document.getElementById('szerep')!, document.querySelector(`#szerep [data-sz="${allapot.sz}"]`));
+  if (allapot.q || allapot.d || allapot.sz || allapot.ev) {
+    szur(false);
+    if (allapot.ev) document.getElementById(`ev-${allapot.ev}`)?.scrollIntoView({ block: 'start' });
+  }
+
+  // Számláló animáció
+  const szamok = document.querySelectorAll<HTMLElement>('[data-szamlal]');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target as HTMLElement, cel = +el.dataset.szamlal!, t0 = performance.now();
+      const lep = (t: number) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = String(Math.round(cel * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(lep); };
+      requestAnimationFrame(lep); io.unobserve(el);
+    }), { threshold: .4 });
+    szamok.forEach((s) => io.observe(s));
+  }
 </script>

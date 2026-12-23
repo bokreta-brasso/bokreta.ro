@@ -11,6 +11,8 @@ import videok from '../data/videok.json';
 import interjuk from '../data/interjuk.json';
 import albumok from '../data/albumok.json';
 import jub from '../data/jubileum.json';
+import tagok from '../data/tagok.json';
+import vezetok from '../data/vezetok.json';
 
 // Ami piszkozat vagy hiányos, az nem jelenik meg (a JSON-ban "piszkozat": true).
 const merfoldkovek = tortenet.filter((e) => !e.piszkozat && e.ev && e.szoveg);
@@ -64,7 +66,7 @@ const jubileumKartyak = [
 
   <section class="szamok" aria-label="Számokban">
     <div class="kont">
-      {site.szamok.map((s) => <div><b>{s.szam}</b><span>{s.felirat}</span></div>)}
+      {site.szamok.map((s) => <div><b>{s.felirat === 'bokrétás' ? `${tagok.length}+` : s.szam}</b><span>{s.felirat}</span></div>)}
     </div>
   </section>
 
@@ -222,6 +224,22 @@ const jubileumKartyak = [
       <div class="album hamarosan">
         <span class="a-borito">További albumok hamarosan, évtizedenként</span>
       </div>
+    </div>
+  </section>
+
+  <section class="nevsor-csik">
+    <div class="kont">
+      <div>
+        <span class="felso">Bokrétások · 1976–2026</span>
+        <h2>{tagok.length} név, ötven év. Te is köztük vagy?</h2>
+        <p class="lead">Keresd meg magad, a táncpárodat vagy a régi évfolyamodat, és nézd meg, kik vezették az együttest és a zenekart.</p>
+      </div>
+      <form action="/bokretasok/" method="get" class="mini-kereso" role="search">
+        <label class="sr-only" for="mini-q">Név keresése</label>
+        <input id="mini-q" name="q" type="search" placeholder="Írd be a neved…" autocomplete="off" />
+        <button class="gomb" type="submit">Keresés</button>
+        <a class="link-nyil" href="/bokretasok/">vagy böngészd évfolyamonként →</a>
+      </form>
     </div>
   </section>
 
