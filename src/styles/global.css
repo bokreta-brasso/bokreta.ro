@@ -525,3 +525,4 @@ td.nev { font-weight: 700; }
 .nyelvvalaszto a[aria-current='true'] { background: var(--barna); color: #fff; }
 .menu .nyelvvalaszto { flex: none; align-self: center; }
 @media (max-width: 900px) { .menu .nyelvvalaszto { align-self: flex-start; margin: 10px 0 4px; } }
+.videok .video[hidden] { display: none; }
