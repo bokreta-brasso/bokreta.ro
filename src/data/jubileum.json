@@ -286,56 +286,68 @@
     ]
   },
   "emlekkonyv": {
-    "cim": "Az emlékkönyvből",
-    "bevezeto": "Deságon egy emlékkönyv járt körbe az asztalok között. Ezeket írták bele a bokrétások.",
+    "cim": "A bokrétások szavaival",
+    "bevezeto": "Az emlékkönyvből, Deság, 2026",
     "idezetek": [
       {
         "szoveg": "A néptánc „varázsbirodalom” a rohanó világban, valódi emberi kapcsolódások, az önkifejezés színtere.",
-        "nev": "K. Éva"
+        "nev": "K. Éva",
+        "fejezet": "gala"
       },
       {
         "szoveg": "A Bokréta nemcsak közösség, lelke van.",
-        "nev": "I. Emőke, 1999–2003"
+        "nev": "I. Emőke, 1999–2003",
+        "fejezet": "gala"
       },
       {
         "szoveg": "50 év ide vagy oda, de én most mondtam el egy órája az esküt :)",
-        "nev": "Zsófi, a legfrissebb bokrétás"
+        "nev": "Zsófi, a legfrissebb bokrétás",
+        "fejezet": "desag"
       },
       {
         "szoveg": "Tánc, zene, ének, barátság, szerelem és család! Éljen és viruljon még nagyon sokáig a Bokréta!",
-        "nev": "K. Dénes"
+        "nev": "K. Dénes",
+        "fejezet": "gala"
       },
       {
         "szoveg": "Köszönjük a Bokrétának a sok táncot, a közösségi élményt és mindannyiunk életére tett pozitív hatását! Kívánjuk, hogy még számtalan generáció tapasztalja meg a Bokrétához való tartozás örömét.",
-        "nev": "S. Gabi és Gyuszi, 1985–1990"
+        "nev": "S. Gabi és Gyuszi, 1985–1990",
+        "fejezet": "film"
       },
       {
         "szoveg": "Ahogy számolom, a 100. szülinapon én 94 esztendős leszek. Addig még sok találkozón örvendhessünk egymásnak!",
-        "nev": "P. Gabriella, 2000–2004"
+        "nev": "P. Gabriella, 2000–2004",
+        "fejezet": "film"
       },
       {
         "szoveg": "A Bokréta önállósodásunk elején értékeket, tartást, kitartást, barátságokat adott. Csak így tovább! Évről évre.",
-        "nev": "Cs. Hajnalka, 1996–2000"
+        "nev": "Cs. Hajnalka, 1996–2000",
+        "fejezet": "borkostolo"
       },
       {
         "szoveg": "Amikor indultunk, a lányom megkérdezte: Ti egy évben 50 évente mentek szülinapozni?",
-        "nev": "O. Sanyi, 1999–2005"
+        "nev": "O. Sanyi, 1999–2005",
+        "fejezet": "desag"
       },
       {
         "szoveg": "Nagyon szerencsésnek érzem magam, hogy ennek a csapatnak részese lehettem.",
-        "nev": "Cz. Levente, harmonikás, 1980–1985"
+        "nev": "Cz. Levente, harmonikás, 1980–1985",
+        "fejezet": "borkostolo"
       },
       {
         "szoveg": "Hálát adok, hogy én is e család tagja lehetek. Legyünk büszkék az elmúlt 50 évre!",
-        "nev": "M. Árpi"
+        "nev": "M. Árpi",
+        "fejezet": "borkostolo"
       },
       {
         "szoveg": "Boldog szülinapot, Bokréta! Megtiszteltetés, hogy a részesed lehetek.",
-        "nev": "D. Csaba (Depi), 1985–1990"
+        "nev": "D. Csaba (Depi), 1985–1990",
+        "fejezet": "desag"
       },
       {
         "szoveg": "Szeretlek, Bokréta!!! Boldog szülinapot! És még nagyon sokat…",
-        "nev": "Fetti"
+        "nev": "Fetti",
+        "fejezet": "desag"
       }
     ],
     "vers": {
