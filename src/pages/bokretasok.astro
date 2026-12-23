@@ -8,7 +8,7 @@ import interjuk from '../data/interjuk.json';
 // Adatvédelem: a nyilvános névsorban csak név, csatlakozás éve és szerep szerepel – elérhetőség soha.
 // A névsor a scripts/import_tagok.py szkripttel frissíthető a Bokréta-táblázatból.
 
-type Tag = { nev: string; ev: number | null; evek: number[]; szerep: string };
+type Tag = { nev: string; ev: number | null; evek: number[]; szerep: string; ma?: string };
 const lista = tagok as Tag[];
 
 const kapcsolat = site.email ? `mailto:${site.email}?subject=Névsor` : site.kozossegi.facebook;
@@ -119,13 +119,13 @@ const ekezet = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
               {tt.map((t) => {
                 const v = vezetoje.get(t.nev) ?? [];
                 const iv = interjuja.get(t.nev);
-                const kereso = ekezet(`${t.nev} ${t.evek.join(' ')}`);
+                const kereso = ekezet(`${t.nev} ${t.ma ?? ''} ${t.evek.join(' ')}`);
                 return (
                   <li class:list={['tag', { vez: v.length > 0 }]} data-k={kereso} data-sz={t.szerep} data-v={v.length ? '1' : ''} data-i={iv ? '1' : ''}>
                     <span class="mono" aria-hidden="true">{monogram(t.nev)}</span>
                     <div>
                       <b>{t.nev}</b>
-                      <small>{t.szerep}{t.evek.length > 1 && ` · ${t.evek.join(', ')}`}</small>
+                      <small>{t.ma && <>ma: {t.ma} · </>}{t.szerep}{t.evek.length > 1 && ` · ${t.evek.join(', ')}`}</small>
                       {(v.length > 0 || iv) && (
                         <span class="jelvenyek">
                           {v.map((x) => <span class="jel">★ {x.kat === 'zenekar' ? 'Zenekarvezető' : 'Vezető'} {x.idoszak}</span>)}
