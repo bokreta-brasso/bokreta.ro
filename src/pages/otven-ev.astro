@@ -67,7 +67,7 @@ const fejezetek = [
 
     <h3 style="margin:48px 0 18px">{t('Pillanatok a borkóstolókról')}</h3>
     <Fotofal fotok={borFotok} galeria="borkostolo" szurokkel={false} />
-    <p class="tobb-foto"><a class="link-nyil" href="/mediatar/#borkostolok">{t('Az összes válogatott fotó a Médiatárban →')}</a></p>
+    <p class="tobb-foto"><a class="link-nyil" href={link(ny, "/mediatar/#borkostolok")}>{t('Az összes válogatott fotó a Médiatárban →')}</a></p>
     <figure class="gondolat">
       <span class="gondolat-jel">{t('Gondolatok')}</span>
       {jub.borkostolo.gondolat.map((b) => <p>{b}</p>)}
@@ -110,7 +110,7 @@ const fejezetek = [
         </div>
       )}
       <Fotofal fotok={galaFotok} galeria="gala" szurokkel={false} />
-      <p class="tobb-foto"><a class="link-nyil" href="/mediatar/#gala">{t('Az összes válogatott fotó a Médiatárban →')}</a></p>
+      <p class="tobb-foto"><a class="link-nyil" href={link(ny, "/mediatar/#gala")}>{t('Az összes válogatott fotó a Médiatárban →')}</a></p>
       <figure class="gondolat gondolat-sotet">
         <span class="gondolat-jel">{t('Gondolatok')}</span>
         {jub.gala.gondolat.map((b) => <p>{b}</p>)}
@@ -129,7 +129,7 @@ const fejezetek = [
         </div>
       )}
       <Fotofal fotok={desagFotok} galeria="desag" szurokkel={false} />
-      <p class="tobb-foto"><a class="link-nyil" href="/mediatar/#desag">{t('Az összes válogatott fotó a Médiatárban →')}</a></p>
+      <p class="tobb-foto"><a class="link-nyil" href={link(ny, "/mediatar/#desag")}>{t('Az összes válogatott fotó a Médiatárban →')}</a></p>
       <figure class="gondolat">
         <span class="gondolat-jel">{t('Gondolatok')}</span>
         {jub.desag.gondolat.map((b) => <p>{b}</p>)}
@@ -190,7 +190,7 @@ const fejezetek = [
       </div>
       <div class="felhivas" style="margin-top:56px">
         <h2>{t('Köszönjük mindenkinek, aki velünk ünnepelt!')}</h2>
-        <a class="gomb" href="/mediatar/">{t('Összes jubileumi fotó →')}</a>
+        <a class="gomb" href={link(ny, "/mediatar/")}>{t('Összes jubileumi fotó →')}</a>
       </div>
     </div>
   </section>

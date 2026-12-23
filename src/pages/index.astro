@@ -178,7 +178,7 @@ const jelenetek = [
         <span class="felso">{t('Fotófal')}</span>
         <h2>{t('Pillanatok ötven évből')}</h2>
       </div>
-      <a class="link-nyil" href="/mediatar/">{t('Összes fotó a Médiatárban →')}</a>
+      <a class="link-nyil" href={link(ny, "/mediatar/")}>{t('Összes fotó a Médiatárban →')}</a>
     </div>
     <Fotofal fotok={kiemelt} galeria="kezdolap" />
   </section>
@@ -207,7 +207,7 @@ const jelenetek = [
           <span class="halvany" style="font-size:14px">{t('Készítette:')} {jub.film.keszitette}</span>
           <div class="film-linkek">
             <a class="link-nyil" href={L('/csokorba-kotve/#interjuk')}>{t('A {n} teljes interjú →', { n: interjuk.length })}</a>
-            <a class="link-nyil" href="/mediatar/#videok">{t('Az ötvenedik év videói →')}</a>
+            <a class="link-nyil" href={link(ny, "/mediatar/#videok")}>{t('Az ötvenedik év videói →')}</a>
           </div>
         </div>
       </div>
@@ -223,7 +223,7 @@ const jelenetek = [
         <h2>{t('A Bokréta albumai')}</h2>
         <p class="lead">{t('1976 óta szinte minden korszakról van egy album. Mind a {n} albumot beszkenneltük, és online lapozhatók.', { n: albumok.length })}</p>
       </div>
-      <a class="link-nyil" href="/mediatar/#albumok">{t('Mind a {n} album →', { n: albumok.length })}</a>
+      <a class="link-nyil" href={link(ny, "/mediatar/#albumok")}>{t('Mind a {n} album →', { n: albumok.length })}</a>
     </div>
     <div class="albumpolc">
       {albumok.filter((a) => a.kezdolap).map((a) => (
@@ -243,11 +243,11 @@ const jelenetek = [
         <h2>{t('{n} név, ötven év. Te is köztük vagy?', { n: tagok.length })}</h2>
         <p class="lead">{t('Keresd meg magad, a táncpárodat vagy a régi évfolyamodat, és nézd meg, kik vezették az együttest és a zenekart.')}</p>
       </div>
-      <form action="/bokretasok/" method="get" class="mini-kereso" role="search">
+      <form action={link(ny, "/bokretasok/")} method="get" class="mini-kereso" role="search">
         <label class="sr-only" for="mini-q">{t('Név keresése')}</label>
         <input id="mini-q" name="q" type="search" placeholder={t('Írd be a neved…')} autocomplete="off" />
         <button class="gomb" type="submit">{t('Keresés')}</button>
-        <a class="link-nyil" href="/bokretasok/">{t('vagy böngészd évfolyamonként →')}</a>
+        <a class="link-nyil" href={link(ny, "/bokretasok/")}>{t('vagy böngészd évfolyamonként →')}</a>
       </form>
     </div>
   </section>
