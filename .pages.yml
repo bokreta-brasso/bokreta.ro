@@ -1,0 +1,96 @@
+# Pages CMS (https://pagescms.org) – böngészős szerkesztő a nem programozó kezelőknek.
+media:
+  input: src/assets/kepek
+  output: ""
+content:
+  - name: site
+    label: Általános adatok
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: email, label: Kapcsolati e-mail, type: string }
+      - { name: leiras, label: Oldal leírása (Google), type: text }
+  - name: fotok
+    label: Fotók
+    type: file
+    path: src/data/fotok.json
+    list: true
+    fields:
+      - { name: kep, label: Kép, type: image }
+      - { name: felirat, label: Felirat, type: string }
+      - { name: kategoria, label: Kategória, type: select, options: { values: [Archív, Borkóstolók, Gála, Deság, Ma] } }
+      - { name: kezdolap, label: Kezdőlapon is, type: boolean }
+      - { name: meret, label: Méret a fotófalon, type: select, options: { values: ["", szeles, magas, nagy] } }
+  - name: tortenet
+    label: Történet (idővonal)
+    type: file
+    path: src/data/tortenet.json
+    list: true
+    fields:
+      - { name: ev, label: Évszám, type: string }
+      - { name: rovid, label: Rövid cím, type: string }
+      - { name: cim, label: Cím, type: string }
+      - { name: tanev, label: "Tanév kezdő éve (a vezetők kiírásához, pl. 1990)", type: number }
+      - name: kepek
+        label: Képek
+        type: object
+        list: true
+        fields:
+          - { name: kep, label: Kép, type: image }
+          - { name: illesztes, label: Képillesztés, type: select, options: { values: [cover, contain] } }
+          - { name: felirat, label: Képaláírás, type: string }
+      - { name: szoveg, label: Szöveg, type: text }
+      - { name: piszkozat, label: Piszkozat (rejtve), type: boolean }
+      - { name: hianyzik, label: Mi hiányzik még, type: string }
+  - name: tagok
+    label: Névsor
+    type: file
+    path: src/data/tagok.json
+    list: true
+    fields:
+      - { name: nev, label: Név, type: string }
+      - { name: evtized, label: Évtized (pl. 1980), type: string }
+      - { name: csatlakozott, label: Időszak (pl. 1984–1989), type: string }
+      - { name: szerep, label: Szerep, type: string }
+      - { name: forras, label: Forrás, type: string }
+  - name: vezetok
+    label: Vezetők
+    type: file
+    path: src/data/vezetok.json
+    list: true
+    fields:
+      - { name: kategoria, label: Kategória, type: string }
+      - { name: szerep, label: Szerep, type: string }
+      - { name: nev, label: Név, type: string }
+      - { name: idoszak, label: Időszak, type: string }
+      - { name: megjegyzes, label: Megjegyzés, type: string }
+  - name: videok
+    label: Videók (YouTube)
+    type: file
+    path: src/data/videok.json
+    list: true
+    fields:
+      - { name: cim, label: Cím, type: string }
+      - { name: leiras, label: Leírás, type: string }
+      - { name: youtube, label: YouTube-azonosító (a link v= utáni része), type: string }
+  - name: interjuk
+    label: Interjúk (Csokorba kötve)
+    type: file
+    path: src/data/interjuk.json
+    list: true
+    fields:
+      - { name: nev, label: Név, type: string }
+      - { name: szerep, label: "Szerep, évek", type: string }
+      - { name: youtube, label: YouTube-azonosító, type: string }
+  - name: albumok
+    label: Albumok
+    type: file
+    path: src/data/albumok.json
+    list: true
+    fields:
+      - { name: cim, label: Cím, type: string }
+      - { name: evek, label: Évek, type: string }
+      - { name: borito, label: Borítókép, type: image }
+      - { name: gerinc, label: Gerinc színe, type: string }
+      - { name: link, label: Lapozható album linkje (pl. Heyzine), type: string }
+      - { name: leiras, label: Leírás, type: string }
