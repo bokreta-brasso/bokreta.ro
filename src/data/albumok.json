@@ -1,10 +1,154 @@
 [
   {
-    "cim": "Bokrétás Album 1987–1989",
+    "cim": "Bokrétás Album",
+    "evek": "1976–1984",
+    "borito": "albumok/album-1976-1984.jpg",
+    "link": "https://heyzine.com/flip-book/a6e3e89e57.html",
+    "oldal": 68,
+    "kezdolap": true
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "1985–1986",
+    "borito": "albumok/album-1985-1986.jpg",
+    "link": "https://heyzine.com/flip-book/9e19a4f637.html",
+    "oldal": 21,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "1986–1987",
+    "borito": "albumok/album-1986-1987.jpg",
+    "link": "https://heyzine.com/flip-book/434072d51d.html",
+    "oldal": 21,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
     "evek": "1987–1989",
-    "borito": "archiv-uton-hoban.jpg",
-    "gerinc": "#262E24",
+    "borito": "albumok/album-1987-1989.jpg",
     "link": "https://heyzine.com/flip-book/ee38b1ad56.html",
-    "leiras": "Lapozható online album"
+    "oldal": 36,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "1990–1991",
+    "borito": "albumok/album-1990-1991.jpg",
+    "link": "https://heyzine.com/flip-book/90d049926c.html",
+    "oldal": 34,
+    "kezdolap": true
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "1993–1994",
+    "borito": "albumok/album-1993-1994.jpg",
+    "link": "https://heyzine.com/flip-book/b1a49fc63c.html",
+    "oldal": 41,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2000–2003",
+    "borito": "albumok/album-2000-2003.jpg",
+    "link": "https://heyzine.com/flip-book/751044709c.html",
+    "oldal": 34,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2003–2007",
+    "borito": "albumok/album-2003-2007.jpg",
+    "link": "https://heyzine.com/flip-book/5da5fb8236.html",
+    "oldal": 59,
+    "kezdolap": true
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2007–2008",
+    "borito": "albumok/album-2007-2008.jpg",
+    "link": "https://heyzine.com/flip-book/1fa8949a36.html",
+    "oldal": 46,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2008–2009",
+    "borito": "albumok/album-2008-2009.jpg",
+    "link": "https://heyzine.com/flip-book/e0af4dd2f7.html",
+    "oldal": 54,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2009–2011",
+    "borito": "albumok/album-2009-2011.jpg",
+    "link": "https://heyzine.com/flip-book/3fcd449eec.html",
+    "oldal": 71,
+    "kezdolap": true
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2011–2013",
+    "borito": "albumok/album-2011-2013.jpg",
+    "link": "https://heyzine.com/flip-book/87bccaa10d.html",
+    "oldal": 85,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2013–2014",
+    "borito": "albumok/album-2013-2014.jpg",
+    "link": "https://heyzine.com/flip-book/b945281913.html",
+    "oldal": 55,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2014–2015",
+    "borito": "albumok/album-2014-2015.jpg",
+    "link": "https://heyzine.com/flip-book/ad6cf555ad.html",
+    "oldal": 34,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2015–2016",
+    "borito": "albumok/album-2015-2016.jpg",
+    "link": "https://heyzine.com/flip-book/84079bce76.html",
+    "oldal": 39,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2017–2018",
+    "borito": "albumok/album-2017-2018.jpg",
+    "link": "https://heyzine.com/flip-book/91372466fc.html",
+    "oldal": 65,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2018–2019",
+    "borito": "albumok/album-2018-2019.jpg",
+    "link": "https://heyzine.com/flip-book/79a3f0afca.html",
+    "oldal": 43,
+    "kezdolap": false
+  },
+  {
+    "cim": "Bokrétás Album",
+    "evek": "2019–2021",
+    "borito": "albumok/album-2019-2021.jpg",
+    "link": "https://heyzine.com/flip-book/5d3484f80c.html",
+    "oldal": 94,
+    "kezdolap": true
+  },
+  {
+    "cim": "Zenei kíséret",
+    "evek": "1991",
+    "borito": "albumok/album-zenei_kiseret.jpg",
+    "link": "https://heyzine.com/flip-book/f5a21ed89a.html",
+    "oldal": 41,
+    "kezdolap": false
   }
 ]

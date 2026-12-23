@@ -234,24 +234,19 @@ const jubileumKartyak = [
     <div class="fej-sor">
       <div class="fej" style="margin:0;max-width:640px">
         <span class="felso">Albumok</span>
-        <h2>A tagok albumai</h2>
-        <p class="lead">Minden korszak bokrétásai összeállították a maguk albumát. Folyamatosan töltjük fel őket, hogy mindenki lapozhasson bennük.</p>
+        <h2>A Bokréta albumai</h2>
+        <p class="lead">1976 óta szinte minden korszakról van egy album. Mind a {albumok.length} albumot beszkenneltük, és online lapozhatók.</p>
       </div>
-      <a class="link-nyil" href="/mediatar/#albumok">Összes album →</a>
+      <a class="link-nyil" href="/mediatar/#albumok">Mind a {albumok.length} album →</a>
     </div>
-    <div class="albumok">
-      {albumok.map((a) => (
-        <a class="album" href={a.link} rel="noopener" target="_blank">
-          <span class="a-borito" style={`border-left-color:${a.gerinc}`}>
-            <Image src={kep(a.borito)} alt="" widths={[400, 800]} sizes="300px" />
-          </span>
-          <span class="a-cim">{a.cim}</span>
-          <span class="a-meta">Lapozd online ↗</span>
+    <div class="albumpolc">
+      {albumok.filter((a) => a.kezdolap).map((a) => (
+        <a class="polc-album" href={a.link} target="_blank" rel="noopener" title={`${a.cim} ${a.evek} – lapozd online`}>
+          <span class="pa-borito"><Image src={kep(a.borito)} alt={`${a.cim} ${a.evek} – borító`} widths={[300, 600]} sizes="220px" /></span>
+          <span class="pa-ev">{a.evek}</span>
+          <span class="pa-meta">Lapozd online ↗</span>
         </a>
       ))}
-      <div class="album hamarosan">
-        <span class="a-borito">További albumok hamarosan, évtizedenként</span>
-      </div>
     </div>
   </section>
 

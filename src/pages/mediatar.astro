@@ -12,10 +12,11 @@ import videok from '../data/videok.json';
 import interjuk from '../data/interjuk.json';
 import albumok from '../data/albumok.json';
 
-const keszVideok = [
-  ...videok.filter((v) => v.youtube).map((v) => ({ cim: v.cim, leiras: v.leiras, youtube: v.youtube })),
-];
-const keszInterjuk = interjuk.filter((i) => i.youtube);
+const vid = (t: string) => videok.find((v) => v.tipus === t && v.youtube);
+const film = vid('film'), elozetes = vid('elozetes');
+const nagyVideok = [vid('gala'), vid('desag')].filter(Boolean);
+const archiv = videok.filter((v) => v.tipus === 'archiv' && v.youtube);
+const albumLapok = albumok.reduce((n, a) => n + (a.oldal || 0), 0);
 const galeriak = media.galeriak.map((g) => ({
   ...g,
   elemek: g.forras === 'fotok'
@@ -63,60 +64,81 @@ const osszesFoto = galeriak.reduce((n, g) => n + g.elemek.length, 0);
   <section id="videok" class="puder">
     <div class="kont szakasz">
       <div class="fej-sor">
-        <div class="fej" style="margin:0"><span class="felso">Videók</span><h2>Színpadon, próbán, úton</h2></div>
-        <a class="link-nyil" href={site.lejatszasiListak.jubileum} rel="noopener">Lejátszási lista a YouTube-on →</a>
+        <div class="fej" style="margin:0"><span class="felso">Videók</span><h2>Az ötvenedik év videói</h2></div>
+        <a class="link-nyil" href={site.lejatszasiListak.jubileum} target="_blank" rel="noopener">Lejátszási lista a YouTube-on →</a>
       </div>
-      {keszVideok.length > 0 ? (
-        <div class="videok">
-          {keszVideok.map((v) => (
-            <div class="video">
-              <YouTube id={v.youtube} cim={v.cim} />
-              <span class="v-cim">{v.cim}</span>
-              {v.leiras && <span class="halvany">{v.leiras}</span>}
-            </div>
-          ))}
+      {film && (
+        <div class="video-fo">
+          <YouTube id={film.youtube} cim={film.cim} />
+          <div class="video-fo-szoveg">
+            <span class="felso">Dokumentumfilm</span>
+            <h3>{film.cim}</h3>
+            <p class="halvany">{film.leiras}</p>
+            {elozetes && <a class="gomb gomb-vonal" href={`https://www.youtube.com/watch?v=${elozetes.youtube}`} target="_blank" rel="noopener">▶ Az előzetes</a>}
+          </div>
         </div>
-      ) : (
-        <p class="lead">A jubileumi év videói és a Csokorba kötve interjúi hamarosan itt is megnézhetők. Addig a YouTube-csatornánkon és az Instagramon (<a href={site.kozossegi.instagram} rel="noopener">@brassoi.bokreta</a>) találod őket.</p>
       )}
+      <div class="videok videok-ket">
+        {nagyVideok.map((v) => (
+          <div class="video">
+            <YouTube id={v!.youtube} cim={v!.cim} />
+            <span class="v-cim">{v!.cim}</span>
+            {v!.leiras && <span class="halvany">{v!.leiras}</span>}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  {keszInterjuk.length > 0 && (
-    <section id="interjuk" class="kont szakasz">
-      <div class="fej-sor">
-        <div class="fej" style="margin:0"><span class="felso">Csokorba kötve</span><h2>A teljes interjúk</h2></div>
-        <a class="link-nyil" href={site.lejatszasiListak.interjuk} rel="noopener">Lejátszási lista →</a>
-      </div>
-      <div class="videok">
-        {keszInterjuk.map((v) => (
-          <div class="video">
-            <YouTube id={v.youtube} cim={v.nev} />
-            <span class="v-cim">{v.nev}</span>
-            {v.szerep && <span class="halvany">{v.szerep}</span>}
-          </div>
-        ))}
+  <section id="interjuk" class="kont szakasz">
+    <div class="fej-sor">
+      <div class="fej" style="margin:0;max-width:680px"><span class="felso">Csokorba kötve</span><h2>A teljes interjúk</h2><p class="lead">A film tizenkét beszélgetése teljes hosszban, a Bokréta indulásától napjainkig, időrendben.</p></div>
+      <a class="link-nyil" href={site.lejatszasiListak.interjuk} target="_blank" rel="noopener">Lejátszási lista →</a>
+    </div>
+    <div class="videok">
+      {interjuk.map((v) => (
+        <div class={v.youtube ? 'video' : 'video hamarosan'}>
+          {v.youtube ? <YouTube id={v.youtube} cim={v.nev} /> : <span class="hamarosan-kep"><span>Hamarosan</span></span>}
+          <span class="v-cim">{v.nev}</span>
+          {v.szerep && <span class="halvany">{v.szerep}</span>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {archiv.length > 0 && (
+    <section id="archiv-videok" class="puder">
+      <div class="kont szakasz">
+        <div class="fej-sor">
+          <div class="fej" style="margin:0;max-width:680px"><span class="felso">Archív felvételek</span><h2>Régi előadások</h2><p class="lead">Válogatás a Bokréta régi színpadi felvételeiből, a kilencvenes évektől.</p></div>
+          {site.lejatszasiListak.archiv && <a class="link-nyil" href={site.lejatszasiListak.archiv} target="_blank" rel="noopener">Lejátszási lista →</a>}
+        </div>
+        <div class="videok">
+          {archiv.map((v) => (
+            <div class="video">
+              <YouTube id={v.youtube} cim={v.cim} />
+              <span class="v-cim">{v.cim}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )}
 
   <section id="albumok" class="kont szakasz">
-    <div class="fej" style="max-width:640px">
+    <div class="fej" style="max-width:680px">
       <span class="felso">Albumok</span>
-      <h2>A tagok albumai</h2>
-      <p class="lead">Minden korszak bokrétásai összeállították a maguk albumát. A beszkennelt albumokat folyamatosan tesszük fel lapozható formában.</p>
+      <h2>A Bokréta albumai</h2>
+      <p class="lead">A Bokrétának 1976 óta szinte minden korszakáról van albuma, tele fotókkal, emlékekkel és aláírásokkal. Mind a {albumok.length} albumot beszkenneltük, ez összesen {albumLapok} oldal. Kattints egy borítóra, és lapozz bele online.</p>
     </div>
-    <div class="albumok">
+    <div class="albumpolc">
       {albumok.map((a) => (
-        <a class="album" href={a.link} rel="noopener" target="_blank">
-          <span class="a-borito" style={`border-left-color:${a.gerinc}`}>
-            <Image src={kep(a.borito)} alt="" widths={[400, 800]} sizes="300px" />
-          </span>
-          <span class="a-cim">{a.cim}</span>
-          <span class="a-meta">{a.leiras} ↗</span>
+        <a class="polc-album" href={a.link} target="_blank" rel="noopener" title={`${a.cim} ${a.evek} – lapozd online`}>
+          <span class="pa-borito"><Image src={kep(a.borito)} alt={`${a.cim} ${a.evek} – borító`} widths={[300, 600]} sizes="220px" /></span>
+          <span class="pa-ev">{a.evek}</span>
+          <span class="pa-meta">{a.cim === 'Bokrétás Album' ? '' : `${a.cim} · `}{a.oldal} oldal ↗</span>
         </a>
       ))}
-      <div class="album hamarosan"><span class="a-borito">További albumok hamarosan, évtizedenként</span></div>
     </div>
   </section>
 </Alap>
