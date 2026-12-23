@@ -17,6 +17,7 @@ const fal = (lista: { kep: string; felirat: string; meret: string }[], kat: stri
 const borFotok = fal(jub.borkostolo.fotok, 'Borkóstolók');
 const galaFotok = fal(jub.gala.fotok, 'Gála');
 const desagFotok = fal(jub.desag.fotok, 'Deság');
+const ek = (f: string) => jub.emlekkonyv.idezetek.filter((q) => q.fejezet === f);
 const elozetes = videok.find((v) => v.tipus === 'elozetes' && v.youtube);
 const fejezetek = [
   { id: 'borkostolok', sorszam: 'I. · Augusztus', cim: 'Borkóstolók' },
@@ -62,6 +63,7 @@ const fejezetek = [
       <span class="gondolat-jel">Gondolatok</span>
       {jub.borkostolo.gondolat.map((b) => <p>{b}</p>)}
     </figure>
+    <div class="ek-sor"><span class="ek-cim">{jub.emlekkonyv.cim} <small>· {jub.emlekkonyv.bevezeto}</small></span><div class="ek-lapok">{ek('borkostolo').map((q) => <figure class="ek-lap"><p>{q.szoveg}</p><figcaption>{q.nev}</figcaption></figure>)}</div></div>
 
     <div class="fej" style="margin:56px 0 18px">
       <h3>A borok – Küküllő mentéről</h3>
@@ -104,6 +106,7 @@ const fejezetek = [
         <span class="gondolat-jel">Gondolatok</span>
         {jub.gala.gondolat.map((b) => <p>{b}</p>)}
       </figure>
+      <div class="ek-sor ek-sotet"><span class="ek-cim">{jub.emlekkonyv.cim} <small>· {jub.emlekkonyv.bevezeto}</small></span><div class="ek-lapok">{ek('gala').map((q) => <figure class="ek-lap"><p>{q.szoveg}</p><figcaption>{q.nev}</figcaption></figure>)}</div></div>
     </div>
   </section>
 
@@ -122,29 +125,7 @@ const fejezetek = [
         <span class="gondolat-jel">Gondolatok</span>
         {jub.desag.gondolat.map((b) => <p>{b}</p>)}
       </figure>
-    </div>
-  </section>
-  <section id="emlekkonyv" class="emlekkonyv">
-    <div class="kont szakasz">
-      <div class="ek-fej">
-        <figure class="ek-kep">
-          <Image src={kep('mediatar/desag/desag-272.jpg')} alt="Bejegyzés az emlékkönyvbe" widths={[400, 800]} sizes="(max-width: 760px) 80vw, 320px" />
-        </figure>
-        <div>
-          <span class="felso">Deság, 2026. október 16–18.</span>
-          <h2>{jub.emlekkonyv.cim}</h2>
-          <p class="lead">{jub.emlekkonyv.bevezeto}</p>
-          <blockquote class="ek-vers">
-            {jub.emlekkonyv.vers.sorok.map((s) => <span>{s}</span>)}
-            <cite>{jub.emlekkonyv.vers.szerzo}</cite>
-          </blockquote>
-        </div>
-      </div>
-      <div class="ek-lapok">
-        {jub.emlekkonyv.idezetek.map((q) => (
-          <figure class="ek-lap"><p>{q.szoveg}</p><figcaption>{q.nev}</figcaption></figure>
-        ))}
-      </div>
+      <div class="ek-sor"><span class="ek-cim">{jub.emlekkonyv.cim} <small>· {jub.emlekkonyv.bevezeto}</small></span><div class="ek-lapok">{ek('desag').map((q) => <figure class="ek-lap"><p>{q.szoveg}</p><figcaption>{q.nev}</figcaption></figure>)}</div></div>
     </div>
   </section>
   <section id="film" class="kont szakasz">
@@ -183,6 +164,7 @@ const fejezetek = [
       <span class="gondolat-jel">Gondolatok</span>
       {jub.film.gondolat.map((b) => <p>{b}</p>)}
     </figure>
+    <div class="ek-sor"><span class="ek-cim">{jub.emlekkonyv.cim} <small>· {jub.emlekkonyv.bevezeto}</small></span><div class="ek-lapok">{ek('film').map((q) => <figure class="ek-lap"><p>{q.szoveg}</p><figcaption>{q.nev}</figcaption></figure>)}</div></div>
   </section>
 
   <section class="zaro-szoveg puder">
@@ -190,6 +172,10 @@ const fejezetek = [
       <div class="zaro-belso">
         <span class="felso">2026</span>
         <h2>{jub.zaro.cim}</h2>
+        <blockquote class="ek-vers">
+          {jub.emlekkonyv.vers.sorok.map((s) => <span>{s}</span>)}
+          <cite>{jub.emlekkonyv.vers.szerzo}</cite>
+        </blockquote>
         {jub.zaro.szoveg.map((b) => <p>{b}</p>)}
         <p class="zaro-alairas">A Bokréta Néptáncegyüttes</p>
       </div>

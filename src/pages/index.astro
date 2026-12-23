@@ -136,6 +136,26 @@ const jubileumKartyak = [
     </div>
   </section>
 
+  <section class="idezet-sav" aria-label="A bokrétások szavaival">
+    <div class="kont">
+      <span class="felso">A bokrétások szavaival · az emlékkönyvből, Deság 2026</span>
+      <div class="idezet-forgo" data-forgo>
+        {jub.emlekkonyv.idezetek.map((q, i) => (
+          <figure class={i === 0 ? 'aktiv' : undefined}><p>„{q.szoveg}”</p><figcaption>{q.nev}</figcaption></figure>
+        ))}
+      </div>
+      <a class="link-nyil" href="/otven-ev/">A jubileumi év →</a>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-forgo]').forEach((d) => {
+      const f = [...d.querySelectorAll('figure')];
+      if (f.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let i = 0;
+      setInterval(() => { f[i].classList.remove('aktiv'); i = (i + 1) % f.length; f[i].classList.add('aktiv'); }, 6500);
+    });
+  </script>
+
   <section id="fotofal" class="kont szakasz">
     <div class="fej-sor">
       <div class="fej" style="margin:0">
