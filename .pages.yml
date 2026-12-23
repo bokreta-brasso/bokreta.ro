@@ -73,6 +73,7 @@ content:
       - { name: cim, label: Cím, type: string }
       - { name: leiras, label: Leírás, type: string }
       - { name: youtube, label: YouTube-azonosító (a link v= utáni része), type: string }
+      - { name: tipus, label: Típus, type: select, options: { values: [elozetes, film, gala, desag, archiv] } }
   - name: interjuk
     label: Interjúk (Csokorba kötve)
     type: file
@@ -91,6 +92,6 @@ content:
       - { name: cim, label: Cím, type: string }
       - { name: evek, label: Évek, type: string }
       - { name: borito, label: Borítókép, type: image }
-      - { name: gerinc, label: Gerinc színe, type: string }
       - { name: link, label: Lapozható album linkje (pl. Heyzine), type: string }
-      - { name: leiras, label: Leírás, type: string }
+      - { name: oldal, label: Oldalak száma, type: number }
+      - { name: kezdolap, label: Megjelenjen a nyitóoldalon, type: boolean }
