@@ -64,7 +64,7 @@ const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
     <header class="fejlec">
       <div class="kont">
         <a class="logo" href="/" aria-label="Bokréta – kezdőlap">
-          <Image src={kep('logo.png')} alt={`Bokréta – ${site.teljesNev}`} height={128} loading="eager" />
+          <Image src={kep('logo-fej.png')} alt={`Bokréta – ${site.teljesNev}`} height={180} loading="eager" />
         </a>
         <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="fomenu" aria-label="Menü">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -82,9 +82,11 @@ const kapcsolat = site.email ? `mailto:${site.email}` : site.kozossegi.facebook;
 
     <footer class="lablec">
       <div class="kont">
-        <div>
+        <div class="lablec-logo">
+          <Image src={kep('logo-feher.png')} alt="" height={160} />
+          <span>
           <span class="nev">Bokréta</span>
-          <span>{site.teljesNev} · {site.alapitva} óta · {site.domain}</span>
+          {site.teljesNev} · {site.alapitva} óta · {site.domain}</span>
         </div>
         <nav aria-label="Közösségi oldalak">
           <a href={site.kozossegi.facebook} rel="noopener">Facebook</a>
