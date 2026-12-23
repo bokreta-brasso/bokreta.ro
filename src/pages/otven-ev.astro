@@ -124,6 +124,29 @@ const fejezetek = [
       </figure>
     </div>
   </section>
+  <section id="emlekkonyv" class="emlekkonyv">
+    <div class="kont szakasz">
+      <div class="ek-fej">
+        <figure class="ek-kep">
+          <Image src={kep('mediatar/desag/desag-272.jpg')} alt="Bejegyzés az emlékkönyvbe" widths={[400, 800]} sizes="(max-width: 760px) 80vw, 320px" />
+        </figure>
+        <div>
+          <span class="felso">Deság, 2026. október 16–18.</span>
+          <h2>{jub.emlekkonyv.cim}</h2>
+          <p class="lead">{jub.emlekkonyv.bevezeto}</p>
+          <blockquote class="ek-vers">
+            {jub.emlekkonyv.vers.sorok.map((s) => <span>{s}</span>)}
+            <cite>{jub.emlekkonyv.vers.szerzo}</cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="ek-lapok">
+        {jub.emlekkonyv.idezetek.map((q) => (
+          <figure class="ek-lap"><p>{q.szoveg}</p><figcaption>{q.nev}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
   <section id="film" class="kont szakasz">
     <div class="fej"><span class="felso">IV. fejezet</span><h2>{jub.film.cim}</h2></div>
     <div class="film">
